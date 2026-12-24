@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MC BUMS</title>
+<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. Shows how to join on Java or on a phone, with buttons that copy the address, a block to punch and pictures of the world. Bright pixel-art rainbow beams, a red present and a night sky. A Minecraft server website or landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Welcome home. One block. Endless magic.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e0a48">
+<meta property="og:title" content="MC BUMS">
+<meta property="og:description" content="Welcome home. One block. Endless magic.">
+<meta property="og:image" content="https://mcbums.net/share.jpg">
+<meta property="og:url" content="https://mcbums.net/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#2c083a;--night:#1e0a48;--gold:#ffc842;--pale:#ffeab0;--red:#ce2638;--cream:#fffaf0;--snow:#ecf4ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;font:400 19px/1.4 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font:400 clamp(36px,6vw,60px)/1.05 Lucky,Lilita,sans-serif;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #6ad2ff;outline-offset:4px}
+section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
+
+/* the present */
+#top{padding:0;min-height:min(100svh,920px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#top h1{position:relative;padding:34px 16px 0;text-align:center;font:400 clamp(40px,8.4vw,88px)/1 Lucky,Lilita,sans-serif;color:var(--cream);-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .09em 0 var(--ink));margin-top:auto}
+.logo{position:relative;display:block;width:min(80vw,500px,max(250px,48svh));height:auto;margin:14px 0 -8px;filter:drop-shadow(0 0 3px #fff6d6) drop-shadow(0 0 5px #fff6d6);animation:rise .9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes rise{from{transform:translateY(55%) scale(.7)}}
+.box{position:relative;width:min(92vw,820px);z-index:1}
+.lid{height:clamp(26px,4vw,38px);margin:0 -12px;background:linear-gradient(var(--pale) 0 24%,var(--gold) 24% 78%,#d68c28 78%);box-shadow:0 0 0 6px var(--ink)}
+.addr{display:block;width:100%;padding:clamp(20px,3.4vw,34px) 8px clamp(18px,2.6vw,28px);background:linear-gradient(90deg,transparent 4%,var(--pale) 4% 5%,var(--gold) 5% 9%,transparent 9% 91%,var(--pale) 91% 92%,var(--gold) 92% 96%,transparent 96%),linear-gradient(var(--red) 0 84%,#961630 84%);box-shadow:0 0 0 6px var(--ink);text-align:center}
+.addr b{display:block;font:400 clamp(46px,11.4vw,112px)/1 Lilita,sans-serif;color:var(--pale);-webkit-text-stroke:.14em #4a0824;paint-order:stroke fill;filter:drop-shadow(0 .06em 0 #4a0824)}
+.addr span{display:inline-block;margin-top:12px;padding:5px 16px 7px;background:#4a0824;color:#fff;font-size:18px}
+.addr:hover b{color:#fff}.addr:active{transform:translateY(3px)}
+.snow{position:relative;width:100%;background:var(--snow);color:#48105c;text-align:center;padding:26px 16px 30px;font-size:clamp(20px,2.8vw,28px);line-height:1.25;margin-top:-22px;padding-top:46px}
+
+/* one block */
+#one{background:linear-gradient(#ff8a3c,#ff6a8f 78%,#e24fae);color:var(--ink);text-align:center;display:grid;justify-items:center;gap:14px;overflow:hidden}
+#block{position:relative;width:230px;height:250px;perspective:900px;margin-top:10px}
+.cube{position:absolute;left:45px;top:58px;width:140px;height:140px;transform-style:preserve-3d;transform:rotateX(-28deg) rotateY(45deg);animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotateX(-28deg) rotateY(45deg)}}
+.cube i{position:absolute;inset:0;background-size:100% 100%;image-rendering:pixelated}
+.cube i:nth-child(1){transform:translateZ(70px)}
+.cube i:nth-child(2){transform:rotateY(-90deg) translateZ(70px)}
+.cube i:nth-child(3){transform:rotateX(90deg) translateZ(70px)}
+#block:active{transform:scale(.93)}
+#say{min-height:1.3em;font-size:clamp(22px,3vw,30px);line-height:1.25;max-width:22em;text-wrap:balance}
+.bit{position:fixed;left:0;top:0;pointer-events:none;z-index:9}
+
+/* pictures */
+#world h2{color:var(--pale);margin-bottom:clamp(24px,4vw,44px)}
+.pics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;max-width:1240px;margin:auto}
+figure{margin:0;position:relative;grid-column:span 2;border:6px solid var(--gold);background:var(--ink)}
+figure:nth-child(1){grid-column:span 6}
+figure:nth-child(2),figure:nth-child(3){grid-column:span 3}
+figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+figure:nth-child(1) img{aspect-ratio:21/9;object-position:50% 88%}
+figcaption{position:absolute;left:-6px;bottom:-6px;max-width:92%;background:var(--gold);color:var(--ink);padding:8px 16px 9px;font-size:clamp(19px,2vw,24px);line-height:1.15}
+.more{max-width:1240px;margin:40px auto 0;font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:#d9ccff;text-wrap:balance}
+
+/* come in */
+#join{background:var(--red)}
+#join>*{max-width:1240px;margin-inline:auto}
+#join h2{color:var(--pale)}
+.friend{text-wrap:balance;font-size:clamp(21px,2.6vw,28px);line-height:1.3;margin:16px auto 34px}
+code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;white-space:nowrap}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px}
+.way{background:var(--cream);color:var(--ink);padding:clamp(20px,3vw,34px);box-shadow:0 0 0 6px var(--ink),0 0 0 12px var(--gold);margin:12px}
+.way h3{font-size:clamp(28px,3.4vw,36px);line-height:1.1}
+.way p{color:#5a3c68;margin-top:6px}
+.f{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:14px;color:#5a3c68}
+.f output{background:#1b1b26;color:#ffe04a;box-shadow:inset 0 0 0 3px #8b8b9c;padding:9px 14px 11px;font-size:clamp(17px,2.3vw,24px);overflow-wrap:anywhere;user-select:all}
+.f button{background:#3c8527;color:#fff;box-shadow:inset 0 -5px 0 #1d4d13;min-height:48px;min-width:84px;padding:6px 14px 10px}
+.f button:hover{background:#469a2e}
+footer{padding:44px max(5vw,16px) 52px;text-align:center;color:#d9ccff}
+footer p:first-child{font-size:clamp(24px,3.4vw,34px);color:var(--pale);margin-bottom:18px}
+footer small{font-size:15px}
+@media(max-width:700px){#top{min-height:0}#top h1{font-size:12.6vw;padding-top:56px}.logo{margin-top:26px}.pics{gap:20px}figure,figure:nth-child(n){grid-column:span 6}figure:nth-child(1) img{aspect-ratio:4/3}.way{margin:12px 6px}.f{grid-template-columns:minmax(0,1fr) auto}.f label{grid-column:1/-1;margin-bottom:-6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <h1>Welcome home.</h1>
+  <img class="logo" src="logo.webp" width="711" height="564" alt="MC BUMS">
+  <div class="box">
+    <div class="lid"></div>
+    <button class="addr" data-copy="mcbums.net"><b>mcbums.net</b><span aria-live="polite">Tap to copy</span></button>
+  </div>
+  <p class="snow">Minecraft Java 26.4.1. No mods needed.</p>
+</section>
+
+<section id="one">
+  <h2>One block. Endless magic.</h2>
+  <button id="block" aria-label="Punch the block"><span class="cube"><i></i><i></i><i></i></span></button>
+  <p id="say" aria-live="polite">Go on. Punch it.</p>
+</section>
+
+<section id="world">
+  <div class="pics">
+    <figure><img src="palace.jpg" alt="A white palace with a glowing rainbow heart and beams of light rising from its spires, under northern lights"><figcaption>A palace with a rainbow heart</figcaption></figure>
+    <figure><img src="train.jpg" loading="lazy" alt="A colorful little train on a rainbow track at night"><figcaption>A train that runs on rainbow</figcaption></figure>
+    <figure><img src="genie.jpg" loading="lazy" alt="A rainbow genie rising out of a house shaped like a golden lamp"><figcaption>A genie. Yes, wishes.</figcaption></figure>
+    <figure><img src="sky.jpg" loading="lazy" alt="Two rainbow bridges between islands in the sky at sunrise"><figcaption>Rainbows to your friends</figcaption></figure>
+    <figure><img src="shark.jpg" loading="lazy" alt="A family of blue sharks swimming through the air around a small floating island"><figcaption>Sharks. In the sky.</figcaption></figure>
+    <figure><img src="hats.jpg" loading="lazy" alt="Twenty-seven characters standing in rows, each in a different hat"><figcaption>So many hats</figcaption></figure>
+  </div>
+  <p class="more">And the rest is better found than told.</p>
+</section>
+
+<section id="join">
+  <h2>Come on in</h2>
+  <p class="friend">New here? Ask a friend who already plays to type <code>/invite</code> and your Minecraft name.</p>
+  <div class="ways">
+    <div class="way">
+      <h3>On a computer</h3>
+      <p>Minecraft Java 26.4.1, then Multiplayer, then Add Server.</p>
+      <div class="f"><label>Address</label><output>mcbums.net</output><button data-copy="mcbums.net">Copy</button></div>
+    </div>
+    <div class="way">
+      <h3>On a phone</h3>
+      <p>Ask Cab first. Then Play, Servers, Add Server.</p>
+      <div class="f"><label>Address</label><output>edu-smes.tun.ply.gg</output><button data-copy="edu-smes.tun.ply.gg">Copy</button></div>
+      <div class="f"><label>Port</label><output>19132</output><button data-copy="19132">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>There is so much joy to be made.</p>
+  <small>Made by friends, for friends. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</small>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RB=[[255,60,72],[255,140,30],[255,222,50],[70,226,90],[50,190,255],[120,90,255],[255,80,214]];
+const winter=[11,0,1].includes(new Date().getMonth()); // snow falls December to February
+
+/* ---- rainbow beams, drawn in big pixels ---- */
+const cv=$('#sky'), g=cv.getContext('2d'); let W,H,ang,glow,img,flakes=[],stars=[],seen=true;
+function size(){
+  const r=cv.getBoundingClientRect(), u=innerWidth<700?5:8;
+  W=Math.ceil(r.width/u); H=Math.ceil(r.height/u); cv.width=W; cv.height=H;
+  img=g.createImageData(W,H); ang=new Float32Array(W*H); glow=new Float32Array(W*H);
+  const l=$('.logo'), cx=W/2-.5, cy=(l.offsetTop+l.offsetHeight*.6)/u, R=Math.max(W,H)*.36;
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const dx=x-cx,dy=y-cy;ang[i]=(Math.atan2(dy,dx)/(2*Math.PI)+1)*28;glow[i]=Math.exp(-(dx*dx+dy*dy)/(R*R))*.85}
+  flakes=Array.from({length:Math.round(W*H/260)},()=>({x:Math.random()*W,y:Math.random()*H,v:.15+Math.random()*.35,b:Math.random()<.2}));
+  stars=Array.from({length:12},(_,i)=>({x:(i%2?.72+Math.random()*.26:.02+Math.random()*.26)*W,y:Math.random()*H*.7,p:Math.random()*6.3}));
+}
+function draw(t){
+  const d=img.data, turn=still?0:t/2600;
+  for(let i=0,j=0;i<ang.length;i++,j+=4){
+    const a=(ang[i]+turn)%28, k=glow[i], c=RB[(a|0)%7], on=a%1<.6;
+    d[j]=(on?c[0]:36)*(1-k)+255*k; d[j+1]=(on?c[1]:14)*(1-k)+243*k; d[j+2]=(on?c[2]:92)*(1-k)+200*k; d[j+3]=255;
+  }
+  g.putImageData(img,0,0); g.fillStyle='#fff';
+  if(winter)for(const f of flakes){f.y+=f.v;f.x+=Math.sin(f.y/9)*.08;if(f.y>H){f.y=-2;f.x=Math.random()*W}g.fillRect(f.x|0,f.y|0,f.b?2:1,f.b?2:1)}
+  for(const s of stars){const r=Math.round(1.6+1.7*Math.sin(t/480+s.p)),x=s.x|0,y=s.y|0;if(r<1)continue;g.fillStyle='#fff';g.fillRect(x-r,y,2*r+1,1);g.fillRect(x,y-r,1,2*r+1);g.fillStyle='#fff096';g.fillRect(x-r,y,1,1);g.fillRect(x+r,y,1,1);g.fillRect(x,y-r,1,1);g.fillRect(x,y+r,1,1)}
+}
+let last=0;
+function tick(t){if(seen&&t-last>66){last=t;draw(t)}requestAnimationFrame(tick)}
+const eye=new IntersectionObserver(e=>seen=e[0].isIntersecting); eye.observe(cv);
+let w0=0; const fit=new ResizeObserver(()=>{if(innerWidth!==w0||Math.abs(cv.offsetHeight-H*(innerWidth<700?5:8))>40){w0=innerWidth;size();draw(0)}}); fit.observe(cv);
+size(); draw(0); $('.logo').decode?.().then(()=>{size();draw(0)}).catch(()=>{});
+if(!still)requestAnimationFrame(tick);
+
+/* ---- pixel sparkles ---- */
+function pop(x,y,cols,n=22){
+  if(still)return;
+  for(let i=0;i<n;i++){
+    const b=document.createElement('i'), s=6+Math.random()*12|0, a=Math.random()*6.283, r=60+Math.random()*150;
+    b.className='bit'; b.style.cssText=`width:${s}px;height:${s}px;background:${cols[i%cols.length]}`; document.body.append(b);
+    const tx=x+Math.cos(a)*r, ty=y+Math.sin(a)*r;
+    b.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${tx}px,${ty-50}px) rotate(120deg)`,offset:.45},{transform:`translate(${tx+Math.cos(a)*40}px,${ty+190}px) rotate(260deg)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.2,.7,.5,1)'}).onfinish=()=>b.remove();
+  }
+}
+const party=RB.map(c=>`rgb(${c})`).concat('#fff');
+
+/* ---- copy buttons ---- */
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async e=>{
+  const out=b.querySelector('span')||b, was=b.dataset.was??=out.textContent, r=b.getBoundingClientRect();
+  let ok=true; try{await navigator.clipboard.writeText(b.dataset.copy)}catch{ok=false}
+  out.textContent=ok?'Copied!':'Type it in';
+  if(ok)pop(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,party,30);
+  clearTimeout(b.t); b.t=setTimeout(()=>out.textContent=was,1800);
+});
+
+/* ---- the One Block: every texture is painted here ---- */
+const noise=(cols,extra)=>shade=>{
+  const c=document.createElement('canvas'); c.width=c.height=16; const q=c.getContext('2d');
+  const px=(x,y,h,w=1,t=1)=>{q.fillStyle=h;q.fillRect(x,y,w,t)};
+  for(let i=0;i<256;i++)px(i%16,i>>4,cols[Math.random()*cols.length|0]);
+  extra?.(px,shade); q.fillStyle=`rgba(30,5,60,${[.16,.36,0][shade]})`; q.fillRect(0,0,16,16);
+  return `url(${c.toDataURL()})`;
+};
+const spots=(cols,n=9)=>px=>{for(let i=0;i<n;i++){const x=1+Math.random()*12|0,y=1+Math.random()*12|0;px(x,y,cols[0],3,2);px(x,y,cols[1],1,1);px(x+1,y+1,cols[2],1,1)}};
+const stone=['#8a8a90','#7d7d84','#96969c','#83838a'];
+const kinds=[
+ {n:'',c:['#8a5c3a','#7a4e30','#966843','#6e4429'],x:(px,s)=>{for(let x=0;x<16;x++){const h=s==2?16:3+Math.random()*3|0;for(let y=0;y<h;y++)px(x,y,['#62b83c','#54a534','#74cc48'][Math.random()*3|0])}}},
+ {n:'Dirt! Everybody starts somewhere.',c:['#8a5c3a','#7a4e30','#966843','#6e4429']},
+ {n:'Stone. Getting serious.',c:stone},
+ {n:'Gold! You’re basically royalty.',c:stone,x:spots(['#ffc832','#fff3a0','#d68c1e'])},
+ {n:'A melon. Nobody knows why.',c:['#6fae2c','#5f9a24','#7fbe36'],x:px=>{for(let x=1;x<16;x+=4)px(x,0,'#3f7a1c',1,16)}},
+ {n:'Diamonds! Act normal.',c:stone,x:spots(['#4fe6e0','#d6fffb','#22b3b8'])},
+ {n:'A present! Shake it first.',c:['#ce2638','#c22234','#da3044'],x:(px,s)=>{px(6,0,'#ffc842',4,16);px(6,0,'#ffeab0',1,16);if(s==2)px(0,6,'#ffc842',16,4)}},
+ {n:'Pure rainbow. That’s the good stuff.',c:['#fff'],x:px=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)px(x,y,`rgb(${RB[(x+y>>1)%7]})`)}},
+ {n:'And that’s how it starts. See you inside?',c:['#8a5c3a','#7a4e30','#966843','#6e4429']}
+];
+kinds[8].x=kinds[0].x;
+const faces=document.querySelectorAll('.cube i'), block=$('#block'); let at=0;
+const show=k=>faces.forEach((f,i)=>f.style.backgroundImage=noise(k.c,k.x)(i));
+show(kinds[0]);
+block.addEventListener('click',()=>{
+  const old=kinds[at], r=block.getBoundingClientRect(), nice=at>=5;
+  at=at==8?1:at+1; show(kinds[at]); $('#say').textContent=kinds[at].n;
+  pop(r.left+r.width/2,r.top+r.height/2,at==7||at==8?party:old.c.concat(nice?party:[]),at==7?60:26);
+  if(!still)$('.cube').animate([{scale:.6},{scale:1.12},{scale:1}],{duration:260,easing:'ease-out'});
+});
+}
+</script>
+</body>
+</html>
