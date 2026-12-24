@@ -1,8 +1,14 @@
 # bums-packs
 
-MC BUMS server resource packs: textures and sounds only.
+The page at https://mcbums.net, the optional packs for players, and the address of the game server's own resource pack.
 
-Each release holds one pack zip that the MC BUMS server's build makes. The server sends players this link and the pack's SHA-1.
+## The game server's pack: mcbums.net/pack/
+
+`functions/pack/[file].js` answers `https://mcbums.net/pack/<sha1>.zip`. Nobody uploads anything: the game server makes its pack (textures and sounds only) at every start. The first time a new one is asked for, the function gets it from the server through its tunnel, and Cloudflare keeps a copy for up to 30 days. The SHA-1 in the name means a new pack never gets mixed up with an old one, and the game checks it too. The player's name and id, which the game sends along, are not passed on.
+
+- The server uses this address when its `config/bums-fixes/pack.json` says `{"address": "https://mcbums.net/pack"}` (bums-fixes 1.11.0 and up). An empty address turns it off at once, without a restart. If this address fails, the game tries the tunnel itself.
+- When the tunnel's address changes, change `SERVER` in the function.
+- Try it here: `npx wrangler pages dev website --binding PACK_SERVER=http://127.0.0.1:25565`, next to a dev server.
 
 ## The mcbums.net page
 
