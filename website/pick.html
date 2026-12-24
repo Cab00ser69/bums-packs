@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help me pick - MC BUMS</title>
+<meta name="claude:search" content="Pack picker for mcbums.net, a friends-only Minecraft server. Four big questions with pixel pictures (computer, launcher, how strong it is, builder or not) that end in one Minecraft pack to download, or the plain Minecraft launcher. A quiz or wizard page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Four taps. One perfect pack.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e0a48">
+<meta property="og:title" content="Help me pick a pack">
+<meta property="og:description" content="Four taps. One perfect pack.">
+<meta property="og:image" content="https://mcbums.net/share-pick.jpg">
+<meta property="og:url" content="https://mcbums.net/pick">
+<meta name="twitter:card" content="summary_large_image">
+<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":16762946,"components":[{"type":12,"items":[{"media":{"url":"https://mcbums.net/share-pick.jpg"},"description":"Help me pick! Four packs: Feather, Feather Build, Dream and Dream Build."}]},{"type":1,"components":[{"type":2,"style":5,"url":"https://mcbums.net/pick","label":"Help me pick","emoji":{"name":"🎁"}}]}]}}</script>
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#2c083a;--night:#1e0a48;--gold:#ffc842;--pale:#ffeab0;--red:#ce2638;--cream:#fffaf0;--a:#ff8a3c;--b:#ff5f8f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(var(--a),var(--b));color:#fff;font:400 20px/1.35 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+body[data-step="1"]{--a:#ff5f8f;--b:#a63fd8}
+body[data-step="2"]{--a:#a63fd8;--b:#4a58e8}
+body[data-step="3"]{--a:#2f7de0;--b:#1fae8e}
+body[data-step="4"]{--a:#3a0f7a;--b:#7a2fd0}
+h1,h2,p,ol{margin:0;font-weight:400}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:4px solid #6ad2ff;outline-offset:4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,16px)}
+header img{display:block;width:92px;height:auto}
+.dots{display:flex;gap:10px}
+.dots i{width:22px;height:22px;background:#2c083a66;box-shadow:inset 0 0 0 4px var(--ink)}
+.dots .on{background:var(--gold)}
+#back{background:var(--ink);padding:8px 18px 11px;min-width:92px}
+#back[hidden]{display:block;visibility:hidden}
+main{flex:1;display:grid;align-content:center;justify-items:center;gap:clamp(24px,4vw,44px);width:100%;max-width:1160px;margin:auto;padding:12px max(4vw,16px) 56px;text-align:center}
+h1{font:400 clamp(38px,6.6vw,80px)/1 Lucky,Lilita,sans-serif;color:var(--cream);-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink));text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px;width:100%;max-width:calc(var(--n)*290px)}
+.tile{background:var(--ink);padding:26px 12px 24px;box-shadow:0 0 0 6px var(--ink),inset 0 0 0 4px #ffffff24;transition:transform .12s}
+.tile:hover{transform:translateY(-7px);box-shadow:0 0 0 6px var(--ink),inset 0 0 0 5px var(--gold)}
+.tile:active{transform:scale(.96)}
+.tile b{display:block;font-weight:400;font-size:clamp(25px,2.8vw,33px);line-height:1.1;color:var(--gold);margin:14px 0 4px}
+.px{display:block;width:calc(24px*var(--z,5));height:calc(24px*var(--z,5));margin:auto;background:url(pick.png) calc(var(--i)*-24px*var(--z,5)) 0/calc(408px*var(--z,5)) auto;image-rendering:pixelated}
+/* the present with the answer */
+.gift{width:100%;max-width:720px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink),0 0 0 12px var(--gold);padding:0 clamp(18px,4vw,40px) 30px;margin-top:70px}
+.gift>.px{--z:6;margin-top:-76px;animation:rise .7s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 6px 0 #2c083a55)}
+@keyframes rise{from{transform:translateY(80px) scale(.4)}}
+.gift h2{font:400 clamp(40px,7vw,64px)/1 Lucky,Lilita,sans-serif;color:var(--red);margin:10px 0 6px}
+.why{font-size:clamp(20px,2.6vw,25px);color:#5a3c68;text-wrap:balance}
+.get{display:inline-block;margin:22px 0 4px;background:#3c8527;color:#fff;text-decoration:none;font-size:clamp(28px,4vw,38px);line-height:1.1;box-shadow:inset 0 -8px 0 #1d4d13,0 0 0 5px var(--ink);padding:16px 38px 24px}
+.get:hover{background:#469a2e}.get:active{transform:translateY(4px)}
+.get small{font-size:18px;margin-left:8px}
+.gift ol{text-align:left;max-width:29em;margin:22px auto 0;padding-left:1.4em}
+.gift li+li{margin-top:8px}
+.gift li a,.alt a{color:#a3172a;text-underline-offset:3px}
+.alt{margin-top:22px;padding-top:18px;border-top:4px dashed #2c083a33;color:#5a3c68;text-wrap:balance}
+.addr{background:#1b1b26;color:#ffe04a;box-shadow:inset 0 0 0 3px #8b8b9c;padding:2px 10px 4px;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.links>*{background:var(--ink);padding:11px 22px 14px;text-decoration:none}
+.links>:hover{background:#4a1460}
+.bit{position:fixed;left:0;top:0;pointer-events:none;z-index:9}
+@media(max-width:760px){.tiles{grid-template-columns:1fr;gap:20px;max-width:440px}.tile{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 18px;text-align:left;padding:14px 18px}.tile .px{--z:3.5;grid-row:1/3}.tile b{margin:0;align-self:end}.tile span{align-self:start}main{align-content:start}.gift{margin-top:84px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body data-step="0">
+<header>
+  <button id="back" hidden>Back</button>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <a href="/"><img src="logo.webp" width="711" height="564" alt="MC BUMS home"></a>
+</header>
+<main id="main" aria-live="polite"><noscript><p>All the packs are on <a href="/#packs">the front page</a>.</p></noscript></main>
+<script>
+{
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* icons in pick.png, in order */
+const IC=Object.fromEntries('windows mac linux phone minecraft lunar curseforge unsure potato laptop gaming play build feather feather-build dream dream-build'.split(' ').map((k,i)=>[k,i]));
+const Q=[
+ ['What’s your computer?',[['windows','Windows',''],['mac','Mac',''],['linux','Linux','']]],
+ ['Which launcher?',[['minecraft','Normal','The Minecraft one'],['lunar','Lunar',''],['curseforge','CurseForge',''],['unsure','No idea','Pick for me']]],
+ ['How strong is it?',[['potato','Potato','It tries so hard'],['laptop','Laptop','Just a normal one'],['gaming','Gaming PC','It glows']]],
+ ['Are you a builder?',[['play','Just playing','Keep it simple'],['build','Yes, a builder','With Litematica']]]
+];
+const PACKS={
+ feather:{n:'Feather',w:'Light as air. All speed, no fuss.',f:'Feather',mb:{lunar:3,curseforge:3}},
+ 'feather-build':{n:'Feather Build',w:'All that speed, plus Litematica for your blueprints.',f:'Feather-Build',mb:{lunar:3,curseforge:7}},
+ dream:{n:'Dream',w:'The pretty one. Press K and the whole world glows.',f:'Dream',mb:{lunar:3,curseforge:3}},
+ 'dream-build':{n:'Dream Build',w:'The pretty one, plus Litematica for your blueprints.',f:'Dream-Build',mb:{lunar:3,curseforge:7}}
+};
+const APP={lunar:['Lunar','https://www.lunarclient.com/download','lcpack'],curseforge:['CurseForge','https://www.curseforge.com/download/app','zip']};
+const file=(p,l)=>`packs/MC-BUMS-${PACKS[p].f}-${APP[l][0]}.${APP[l][2]}`;
+const px=k=>`<i class="px" style="--i:${IC[k]}"></i>`;
+
+function result([os,launcher,power,style]){
+  const again='<div class="links"><button id="again">Start over</button><a href="/#packs">See all four</a><a href="/">mcbums.net</a></div>';
+  if(launcher==='minecraft')return `<h1>No pack needed!</h1><div class="gift">${px('minecraft')}<h2>Just play</h2><p class="why">Your normal launcher already works.</p>
+   <a class="get" href="https://www.minecraft.net/en-us/download">Get the launcher</a>
+   <ol><li>Play Minecraft Java 26.4.1.</li><li>Open Multiplayer, then Add Server.</li><li>Type <span class="addr">mcbums.net</span></li></ol>
+   <p class="alt">Want it faster or prettier? <a href="#${os}-unsure">Pick me a pack</a></p></div>${again}`;
+  const l=launcher==='curseforge'?launcher:'lunar', [app,home]=APP[l];
+  const base=power==='gaming'?'dream':'feather', b=style==='build'?'-build':'', id=base+b, p=PACKS[id], other=(base==='dream'?'feather':'dream')+b;
+  const steps=[`Don’t have ${app}? <a href="${home}">Get it here</a>. It’s free.`];
+  if(l==='lunar')steps.push('In Lunar, click Create Profile, then Import from Filesystem. Pick the file.');
+  else{steps.push('In CurseForge, click Import and pick the zip.');if(b)steps.push('It asks about two files. That’s Litematica. Tick the box and pick All Files.')}
+  steps.push('Launch, then Multiplayer. MC BUMS is already there!');
+  return `<h1>This one’s yours!</h1><div class="gift">${px(id)}<h2>${p.n}</h2><p class="why">${p.w}</p>
+   <a class="get" href="${file(id,l)}" download>Download <small>${p.mb[l]} MB</small></a>
+   <ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+   <p class="alt">${base==='dream'?'Feels slow?':'Want it prettier?'} Try <a href="${file(other,l)}" download>${PACKS[other].n}</a></p></div>${again}`;
+}
+
+/* the answers live in the address, so Back works and a result can be shared */
+const read=()=>{const a=location.hash.slice(1).split('-').filter(Boolean),ok=[];for(let i=0;i<Q.length&&i<a.length;i++){if(!Q[i][1].some(o=>o[0]===a[i]))break;ok.push(a[i]);if(a[i]==='minecraft')break}return ok};
+const main=$('#main'); let first=true;
+function show(){
+  const a=read(), done=a[1]==='minecraft'||a.length===Q.length, s=done?4:a.length;
+  document.body.dataset.step=s; $('#back').hidden=!a.length;
+  document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i<s));
+  if(done){main.innerHTML=result(a);$('#again').onclick=()=>location.hash=''}
+  else{
+    const [t,o]=Q[s];
+    main.innerHTML=`<h1>${t}</h1><div class="tiles" style="--n:${o.length}">${o.map(([k,n,h])=>`<button class="tile" data-k="${k}">${px(k)}<b>${n}</b><span>${h}</span></button>`).join('')}</div>`;
+    for(const b of main.querySelectorAll('.tile'))b.onclick=e=>{const r=b.getBoundingClientRect();pop(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,14);location.hash=[...a,b.dataset.k].join('-')};
+  }
+  if(!first){scrollTo(0,0);const h=main.querySelector('h1');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});if(!still)main.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});if(done)setTimeout(()=>{const r=main.querySelector('.px').getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height/2,60)},200)}
+  first=false;
+}
+$('#back').onclick=()=>location.hash=read().slice(0,-1).join('-');
+addEventListener('hashchange',show);
+
+const cols=['#ff3c48','#ff8c1e','#ffde32','#46e25a','#32beff','#785aff','#ff50d6','#fff'];
+function pop(x,y,n){
+  if(still)return;
+  for(let i=0;i<n;i++){
+    const b=document.createElement('i'), s=6+Math.random()*12|0, a=Math.random()*6.283, r=60+Math.random()*170;
+    b.className='bit'; b.style.cssText=`width:${s}px;height:${s}px;background:${cols[i%8]}`; document.body.append(b);
+    const tx=x+Math.cos(a)*r, ty=y+Math.sin(a)*r;
+    b.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${tx}px,${ty-50}px) rotate(120deg)`,offset:.45},{transform:`translate(${tx+Math.cos(a)*40}px,${ty+190}px) rotate(260deg)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.2,.7,.5,1)'}).onfinish=()=>b.remove();
+  }
+}
+main.addEventListener('click',e=>{if(e.target.closest('.get'))pop(e.clientX||innerWidth/2,e.clientY||innerHeight/2,50)});
+show();
+}
+</script>
+</body>
+</html>
