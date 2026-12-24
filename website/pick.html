@@ -81,14 +81,14 @@ const IC=Object.fromEntries('windows mac linux phone minecraft lunar curseforge 
 const Q=[
  ['What’s your computer?',[['windows','Windows',''],['mac','Mac',''],['linux','Linux','']]],
  ['Which launcher?',[['minecraft','Normal','The Minecraft one'],['lunar','Lunar',''],['curseforge','CurseForge',''],['unsure','No idea','Pick for me']]],
- ['How strong is it?',[['potato','Potato','It tries so hard'],['laptop','Laptop','Just a normal one'],['gaming','Gaming PC','It glows']]],
+ ['How strong is it?',[['potato','Potato','It tries so hard'],['laptop','Laptop','Just a normal one'],['gaming','Gaming PC','Or gaming laptop']]],
  ['Are you a builder?',[['play','Just playing','Keep it simple'],['build','Yes, a builder','With Litematica']]]
 ];
 const PACKS={
- feather:{n:'Feather',w:'Light as air. All speed, no fuss.',f:'Feather',mb:{lunar:3,curseforge:3}},
- 'feather-build':{n:'Feather Build',w:'All that speed, plus Litematica for your blueprints.',f:'Feather-Build',mb:{lunar:3,curseforge:7}},
- dream:{n:'Dream',w:'The pretty one. Press K and the whole world glows.',f:'Dream',mb:{lunar:3,curseforge:3}},
- 'dream-build':{n:'Dream Build',w:'The pretty one, plus Litematica for your blueprints.',f:'Dream-Build',mb:{lunar:3,curseforge:7}}
+ feather:{n:'Feather',w:'Light as air. All speed, no fuss.',f:'Feather',mb:{lunar:3,curseforge:1}},
+ 'feather-build':{n:'Feather Build',w:'All that speed, plus Litematica for your blueprints.',f:'Feather-Build',mb:{lunar:3,curseforge:5}},
+ dream:{n:'Dream',w:'The pretty one. Press K and the whole world glows.',f:'Dream',mb:{lunar:3,curseforge:1}},
+ 'dream-build':{n:'Dream Build',w:'The pretty one, plus Litematica for your blueprints.',f:'Dream-Build',mb:{lunar:3,curseforge:5}}
 };
 const APP={lunar:['Lunar','https://www.lunarclient.com/download','lcpack'],curseforge:['CurseForge','https://www.curseforge.com/download/app','zip']};
 const file=(p,l)=>`packs/MC-BUMS-${PACKS[p].f}-${APP[l][0]}.${APP[l][2]}`;
@@ -103,7 +103,7 @@ function result([os,launcher,power,style]){
   const l=launcher==='curseforge'?launcher:'lunar', [app,home]=APP[l];
   const base=power==='gaming'?'dream':'feather', b=style==='build'?'-build':'', id=base+b, p=PACKS[id], other=(base==='dream'?'feather':'dream')+b;
   const steps=[`Don’t have ${app}? <a href="${home}">Get it here</a>. It’s free.`];
-  if(l==='lunar')steps.push('In Lunar, click Create Profile, then Import from Filesystem. Pick the file.');
+  if(l==='lunar')steps.push('In Lunar: Create Profile, Import from Filesystem, Open File. Pick it and click Import.');
   else{steps.push('In CurseForge, click Import and pick the zip.');if(b)steps.push('It asks about two files. That’s Litematica. Tick the box and pick All Files.')}
   steps.push('Launch, then Multiplayer. MC BUMS is already there!');
   return `<h1>This one’s yours!</h1><div class="gift">${px(id)}<h2>${p.n}</h2><p class="why">${p.w}</p>
