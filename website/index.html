@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS</title>
-<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. Shows how to join on Java or on a phone, with buttons that copy the address, a block to punch and pictures of the world. Bright pixel-art rainbow beams, a red present and a night sky. A Minecraft server website or landing page.">
+<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 31 minigames with pixel logos and a button that picks a game, pictures of the world, a block to punch, and how to join on Java or on a phone with copy buttons. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Welcome home. One block. Endless magic.">
+<meta name="description" content="Welcome home. Bums is its own kind of magic.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1e0a48">
 <meta property="og:title" content="MC BUMS">
-<meta property="og:description" content="Welcome home. One block. Endless magic.">
-<meta property="og:image" content="https://mcbums.net/share.jpg">
+<meta property="og:description" content="Welcome home. Bums is its own kind of magic.">
+<meta property="og:image" content="https://mcbums.net/share-2.jpg">
 <meta property="og:url" content="https://mcbums.net/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
@@ -41,9 +41,32 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .addr:hover b{color:#fff}.addr:active{transform:translateY(3px)}
 .snow{position:relative;width:100%;background:var(--snow);color:#48105c;text-align:center;padding:26px 16px 30px;font-size:clamp(20px,2.8vw,28px);line-height:1.25;margin-top:-22px;padding-top:46px}
 
+/* the games */
+#games{background:linear-gradient(#ff8a3c,#ff5f8f 46%,#a63fd8);text-align:center}
+#games>*{max-width:1240px;margin-inline:auto}
+#games h2{font-size:clamp(42px,7.4vw,84px);line-height:1;color:var(--cream);-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink))}
+.count{margin-block:18px clamp(26px,4vw,44px);color:var(--ink);font-size:clamp(26px,3.6vw,40px);line-height:1.1}
+.stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;text-align:left}
+#games figure{grid-column:auto;border-color:var(--ink);background:var(--ink);transition:transform .16s}
+#games figure:nth-child(odd){transform:rotate(-1deg)}#games figure:nth-child(even){transform:rotate(1deg)}
+#games figure:hover{transform:scale(1.03)}
+#games figure img{aspect-ratio:4/3}
+#games figcaption{text-wrap:balance;position:static;max-width:none;background:var(--ink);color:#fff;padding:10px 16px 14px;font-size:20px}
+#games figcaption b{display:block;font-weight:400;font-size:clamp(25px,2.7vw,32px);color:var(--gold)}
+#pick{display:block;margin-block:44px 30px;background:var(--gold);color:var(--ink);font-size:clamp(24px,3vw,32px);padding:14px 30px 22px;box-shadow:inset 0 5px 0 var(--pale),inset 0 -8px 0 #d68c28,0 0 0 6px var(--ink)}
+#pick:hover{background:#ffd566}#pick:active{transform:translateY(4px)}
+.wall{list-style:none;padding:0;margin-block:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;text-align:center}
+.wall li{background:var(--ink);padding:18px 10px 18px;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 45%,var(--ink));font-size:18px;line-height:1.2;text-wrap:balance;transition:transform .12s;cursor:pointer}
+.wall b{display:block;font-weight:400;font-size:24px;line-height:1.1;color:var(--c);margin:10px 0 4px}
+.wall i{display:block;width:96px;height:96px;margin:auto;background:url(games.png) calc(var(--n)*-96px) 0/2976px 96px;image-rendering:pixelated}
+.wall li:hover,.wall .on{transform:translateY(-5px);box-shadow:inset 0 0 0 4px var(--c)}
+.wall .on{background:#5a1a78}
+.wall .won{transform:scale(1.08);box-shadow:inset 0 0 0 4px var(--c),0 0 0 6px #fff;position:relative;z-index:1;background:#5a1a78}
+
 /* one block */
-#one{background:linear-gradient(#ff8a3c,#ff6a8f 78%,#e24fae);color:var(--ink);text-align:center;display:grid;justify-items:center;gap:14px;overflow:hidden}
-#block{position:relative;width:230px;height:250px;perspective:900px;margin-top:10px}
+#one{max-width:1240px;margin:56px auto 0;display:flex;align-items:center;justify-content:center;gap:10px 34px}
+#one h2{margin:0 0 8px;font-size:clamp(32px,4.4vw,48px)}
+#block{position:relative;flex:none;width:230px;height:250px;perspective:900px;zoom:.62}
 .cube{position:absolute;left:45px;top:58px;width:140px;height:140px;transform-style:preserve-3d;transform:rotateX(-28deg) rotateY(45deg);animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-12px) rotateX(-28deg) rotateY(45deg)}}
 .cube i{position:absolute;inset:0;background-size:100% 100%;image-rendering:pixelated}
@@ -51,7 +74,7 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .cube i:nth-child(2){transform:rotateY(-90deg) translateZ(70px)}
 .cube i:nth-child(3){transform:rotateX(90deg) translateZ(70px)}
 #block:active{transform:scale(.93)}
-#say{min-height:1.3em;font-size:clamp(22px,3vw,30px);line-height:1.25;max-width:22em;text-wrap:balance}
+#say{min-height:2.5em;font-size:clamp(20px,2.4vw,26px);line-height:1.25;width:16em;max-width:100%;color:#d9ccff}
 .bit{position:fixed;left:0;top:0;pointer-events:none;z-index:9}
 
 /* pictures */
@@ -63,7 +86,6 @@ figure:nth-child(2),figure:nth-child(3){grid-column:span 3}
 figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 figure:nth-child(1) img{aspect-ratio:21/9;object-position:50% 88%}
 figcaption{position:absolute;left:-6px;bottom:-6px;max-width:92%;background:var(--gold);color:var(--ink);padding:8px 16px 9px;font-size:clamp(19px,2vw,24px);line-height:1.15}
-.more{max-width:1240px;margin:40px auto 0;font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:#d9ccff;text-wrap:balance}
 
 /* come in */
 #join{background:var(--red)}
@@ -82,7 +104,8 @@ code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;w
 footer{padding:44px max(5vw,16px) 52px;text-align:center;color:#d9ccff}
 footer p:first-child{font-size:clamp(24px,3.4vw,34px);color:var(--pale);margin-bottom:18px}
 footer small{font-size:15px}
-@media(max-width:700px){#top{min-height:0}#top h1{font-size:12.6vw;padding-top:56px}.logo{margin-top:26px}.pics{gap:20px}figure,figure:nth-child(n){grid-column:span 6}figure:nth-child(1) img{aspect-ratio:4/3}.way{margin:12px 6px}.f{grid-template-columns:minmax(0,1fr) auto}.f label{grid-column:1/-1;margin-bottom:-6px}}
+@media(max-width:900px){.stars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.stars{gap:14px}#games figure:nth-child(n){grid-column:auto;border-width:4px}#games figure:nth-child(1) img{aspect-ratio:4/3}#games figcaption{padding:8px 10px 12px;font-size:17px;line-height:1.15}#games figcaption b{font-size:22px}.wall{grid-template-columns:1fr 1fr;gap:10px}.wall b{font-size:21px}.wall li{font-size:16px;padding:14px 8px}#one{gap:10px 14px}#block{zoom:.5}#top{min-height:0}#top h1{font-size:12.6vw;padding-top:56px}.logo{margin-top:26px}.pics{gap:20px}figure,figure:nth-child(n){grid-column:span 6}figure:nth-child(1) img{aspect-ratio:4/3}.way{margin:12px 6px}.f{grid-template-columns:minmax(0,1fr) auto}.f label{grid-column:1/-1;margin-bottom:-6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -98,10 +121,45 @@ footer small{font-size:15px}
   <p class="snow">Minecraft Java 26.4.1. No mods needed.</p>
 </section>
 
-<section id="one">
-  <h2>One block. Endless magic.</h2>
-  <button id="block" aria-label="Punch the block"><span class="cube"><i></i><i></i><i></i></span></button>
-  <p id="say" aria-live="polite">Go on. Punch it.</p>
+<section id="games">
+  <h2>Bums is its own kind of magic</h2>
+  <p class="count"><b>31</b> games. Zero homework.</p>
+  <div class="stars">
+    <figure><img src="g-cake.jpg" loading="lazy" alt="A strawberry cake sitting on a purple path, which is really a hiding player"><figcaption><b>Hide &amp; Seek</b>You are a cake. Stay calm.</figcaption></figure>
+    <figure><img src="g-sheep.jpg" loading="lazy" alt="A red sheep on a pedestal with rows of colorful sheep behind it"><figcaption><b>Guess Who</b>Is it a sheep? Good start.</figcaption></figure>
+    <figure><img src="g-sharky.jpg" loading="lazy" alt="A blue shark in a green cap lining up a shot on a pool table"><figcaption><b>Pool</b>Sharky hustles. Look at that hat.</figcaption></figure>
+    <figure><img src="g-race1.jpg" loading="lazy" alt="A toy racetrack looping past giant building bricks and a giant pencil"><figcaption><b>Little Racers</b>Tiny cars. Enormous feelings.</figcaption></figure>
+    <figure><img src="g-lucky.jpg" loading="lazy" alt="A ring of small pink islands in the sky, each with a lucky block house"><figcaption><b>Lucky Lands</b>Open the box. Regret nothing.</figcaption></figure>
+    <figure><img src="g-wheel.jpg" loading="lazy" alt="A giant rainbow prize wheel with BUMS in the middle"><figcaption><b>Big Wheel</b>Come on, come on, come ON.</figcaption></figure>
+  </div>
+  <button id="pick">Pick one for me!</button>
+  <ul class="wall">
+    <li style="--c:#ff7a70"><i style="--n:0"></i><div><b>Lob Wars</b>Lob it. Duck. Repeat.</div></li>
+    <li style="--c:#b5e655"><i style="--n:1"></i><div><b>Bums on a Stick</b>You. A stick. The sky.</div></li>
+    <li style="--c:#ff8ad4"><i style="--n:15"></i><div><b>CABoodle</b>All hail the Big Cheese.</div></li>
+    <li style="--c:#ffa64d"><i style="--n:5"></i><div><b>Hot Potato</b>Not it! Not it! Not it!</div></li>
+    <li style="--c:#ff9bff"><i style="--n:12"></i><div><b>GLITTERizer</b>Every block is a surprise.</div></li>
+    <li style="--c:#d3dae6"><i style="--n:16"></i><div><b>Chromefall</b>Guard the castle. Bring snacks.</div></li>
+    <li style="--c:#cba3ff"><i style="--n:13"></i><div><b>Werewolf</b>It’s not me. It’s so not me.</div></li>
+    <li style="--c:#ff9a50"><i style="--n:6"></i><div><b>Floor is Lava</b>You trained for this at home.</div></li>
+    <li style="--c:#ffc062"><i style="--n:14"></i><div><b>Build Battle</b>That is clearly a horse.</div></li>
+    <li style="--c:#ff9468"><i style="--n:20"></i><div><b>Panic Parkour</b>Do not look down. Oh no.</div></li>
+    <li style="--c:#ff8080"><i style="--n:11"></i><div><b>Manhunt</b>Run now. Plan later.</div></li>
+    <li style="--c:#cff4ff"><i style="--n:3"></i><div><b>Spleef Chaos</b>Who needs a floor?</div></li>
+    <li style="--c:#ffd700"><i style="--n:2"></i><div><b>Lucky Bums</b>Stand on luck. Hope hard.</div></li>
+    <li style="--c:#ffd98a"><i style="--n:7"></i><div><b>King of the Pillar</b>Nice crown. Mine now.</div></li>
+    <li style="--c:#ff7a70"><i style="--n:4"></i><div><b>TNT Run</b>Stop and you drop.</div></li>
+    <li style="--c:#7dc0ff"><i style="--n:9"></i><div><b>Battleship</b>Your bathtub, but giant.</div></li>
+    <li style="--c:#9bff6b"><i style="--n:19"></i><div><b>Parkour</b>Hop hop hop hop splat.</div></li>
+    <li style="--c:#ffe066"><i style="--n:18"></i><div><b>Connect 4</b>You did not see that coming.</div></li>
+    <li style="--c:#ffd98a"><i style="--n:10"></i><div><b>Mancala</b>Very calm. Very sneaky.</div></li>
+    <li style="--c:#ffe04a"><i style="--n:29"></i><div><b>Duck Derby</b>Believe in your duck.</div></li>
+    <li style="--c:#8fdcff"><i style="--n:28"></i><div><b>Plinko</b>Plink. Plink. Plink. Yay!</div></li>
+    <li style="--c:#d9a3ff"><i style="--n:26"></i><div><b>Slots</b>Three sharks? THREE SHARKS!</div></li>
+    <li style="--c:#d9a3ff"><i style="--n:23"></i><div><b>21</b>One more card. Uh oh.</div></li>
+    <li style="--c:#7fe6a6"><i style="--n:24"></i><div><b>Texas Hold’em</b>Best poker face: a penguin.</div></li>
+    <li style="--c:#ff948c"><i style="--n:25"></i><div><b>Roulette</b>Pretend coins. Real gasps.</div></li>
+  </ul>
 </section>
 
 <section id="world">
@@ -113,7 +171,10 @@ footer small{font-size:15px}
     <figure><img src="shark.jpg" loading="lazy" alt="A family of blue sharks swimming through the air around a small floating island"><figcaption>Sharks. In the sky.</figcaption></figure>
     <figure><img src="hats.jpg" loading="lazy" alt="Twenty-seven characters standing in rows, each in a different hat"><figcaption>So many hats</figcaption></figure>
   </div>
-  <p class="more">And the rest is better found than told.</p>
+  <div id="one">
+    <button id="block" aria-label="Punch the block"><span class="cube"><i></i><i></i><i></i></span></button>
+    <div><h2>Endless magic</h2><p id="say" aria-live="polite">There’s a whole world in this block. Go on. Punch it.</p></div>
+  </div>
 </section>
 
 <section id="join">
@@ -184,6 +245,22 @@ function pop(x,y,cols,n=22){
   }
 }
 const party=RB.map(c=>`rgb(${c})`).concat('#fff');
+
+/* ---- the arcade ---- */
+const wall=[...document.querySelectorAll('.wall li')], go=$('#pick');
+const cheer=(li,n)=>{const r=li.getBoundingClientRect(),c=getComputedStyle(li).getPropertyValue('--c');pop(r.left+r.width/2,r.top+60,[c,'#fff',...party],n);if(!still)li.firstElementChild.animate([{transform:'none'},{transform:'translateY(-16px) rotate(-9deg)'},{transform:'rotate(7deg)'},{transform:'none'}],{duration:420,easing:'ease-out'})};
+for(const li of wall)li.addEventListener('click',()=>cheer(li,20));
+let spin=0;
+go.addEventListener('click',()=>{
+  if(spin)return; spin=1; wall.forEach(l=>l.classList.remove('won'));
+  let n=still?1:16, cur; const hop=()=>{
+    cur?.classList.remove('on'); let nx; do nx=wall[Math.random()*wall.length|0]; while(nx===cur); cur=nx;
+    if(--n>0){cur.classList.add('on');return setTimeout(hop,60+(16-n)**2*1.1)}
+    cur.classList.add('won'); go.textContent=cur.querySelector('b').textContent+'!'; spin=0;
+    cur.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'}); setTimeout(()=>cheer(cur,60),still?0:260);
+    clearTimeout(go.t); go.t=setTimeout(()=>go.textContent='Pick again!',2600);
+  }; hop();
+});
 
 /* ---- copy buttons ---- */
 for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async e=>{
