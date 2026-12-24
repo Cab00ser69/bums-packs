@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS</title>
-<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 31 minigames with pixel logos and a button that picks a game, pictures of the world, a block to punch, and how to join on Java or on a phone with copy buttons, and optional dream pack downloads for Lunar and CurseForge. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
+<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 31 minigames with pixel logos and a button that picks a game, pictures of the world, a block to punch, and how to join on Java or on a phone with copy buttons, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Welcome home. Bums is its own kind of magic.">
 <meta name="robots" content="noindex">
@@ -103,35 +103,40 @@ code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;w
 .f button{background:#3c8527;color:#fff;box-shadow:inset 0 -5px 0 #1d4d13;min-height:48px;min-width:84px;padding:6px 14px 10px}
 .f button:hover{background:#469a2e}
 /* the dream pack */
-#dream{background:linear-gradient(#3a0f7a,#5b1fa8 40%,var(--night))}
-#dream>*{max-width:1240px;margin-inline:auto}
-#dream h2{color:var(--pale);text-align:center}
+#packs{background:linear-gradient(#3a0f7a,#5b1fa8 40%,var(--night))}
+#packs>*{max-width:1240px;margin-inline:auto}
+#packs h2{color:var(--pale);text-align:center}
 .lead{text-align:center;font-size:clamp(21px,2.6vw,28px);line-height:1.3;margin-block:14px 34px;text-wrap:balance}
 .castle{position:relative;border:6px solid var(--gold);overflow:hidden}
 .castle img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
 .castle i{position:absolute;width:44px;height:44px;background:linear-gradient(#fff,#fff) 50%/8px 100% no-repeat,linear-gradient(#fff,#fff) 50%/100% 8px no-repeat;animation:twinkle 2.6s steps(5) infinite}
 @keyframes twinkle{0%,100%{transform:scale(0)}50%{transform:scale(1)}}
 .castle i:nth-of-type(1){left:9%;top:22%}.castle i:nth-of-type(2){left:27%;top:9%;animation-delay:-.7s}.castle i:nth-of-type(3){left:72%;top:14%;animation-delay:-1.3s}.castle i:nth-of-type(4){left:89%;top:36%;animation-delay:-1.9s}.castle i:nth-of-type(5){left:20%;top:72%;animation-delay:-2.2s}.castle i:nth-of-type(6){left:79%;top:70%;animation-delay:-.3s}
-#dream .ways{margin-block:34px}
-.pack{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 20px;align-content:start}
-.pack>img{grid-row:1/3;display:block;box-shadow:0 0 0 4px var(--ink)}
-.get{justify-self:start;background:#3c8527;color:#fff;text-decoration:none;font-size:clamp(22px,2.6vw,28px);box-shadow:inset 0 -6px 0 #1d4d13;padding:9px 22px 15px}
+#packs .big{display:block;width:fit-content;background:var(--gold);color:var(--ink);text-decoration:none;font-size:clamp(32px,5vw,52px);line-height:1.1;padding:20px 44px 32px;box-shadow:inset 0 6px 0 var(--pale),inset 0 -11px 0 #d68c28,0 0 0 6px var(--ink);transition:transform .12s}
+#packs .big:hover{background:#ffd566;transform:translateY(-4px)}#packs .big:active{transform:translateY(4px)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-block:46px 34px}
+.pk{background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink);padding:24px 18px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pk i{width:96px;height:96px;background:url(pick.png) calc(var(--i)*-96px) 0/1632px 96px;image-rendering:pixelated}
+.pk h3{font-size:32px;line-height:1.1;margin-top:12px}
+.pk p{color:#5a3c68;line-height:1.25;margin:6px 0 16px;flex:1;text-wrap:balance}
+.get{width:100%;background:#3c8527;color:#fff;text-decoration:none;text-align:center;font-size:22px;box-shadow:inset 0 -5px 0 #1d4d13;padding:8px 10px 13px}
+.get+.get{margin-top:8px}
 .get:hover{background:#469a2e}.get:active{transform:translateY(3px)}
-.get small{font-size:16px;margin-left:6px}
-.pack ol{grid-column:1/-1;margin:14px 0 0;padding-left:1.3em;color:#5a3c68}
-.pack li+li{margin-top:5px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-bottom:46px;font-size:20px;line-height:1.3}
+.how b{display:block;font-weight:400;font-size:26px;color:var(--gold)}.how a{color:#fff;text-underline-offset:3px}
+.castle+.glow{margin-top:26px}
 .glow{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .glow figure:nth-child(n){grid-column:auto}
 .glow figure:nth-child(n) img{aspect-ratio:16/9}
 .keys{list-style:none;padding:0;margin-block:40px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;font-size:20px;line-height:1.3}
 .keys li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:center}
 kbd{font:inherit;font-size:24px;text-align:center;background:var(--cream);color:var(--ink);box-shadow:inset 0 -6px 0 #cfc0d8;padding:8px 6px 14px}
-.tip{margin-top:28px;color:#d9ccff}.tip b{font-weight:400;color:var(--gold)}
 footer{padding:44px max(5vw,16px) 52px;text-align:center;color:#d9ccff}
 footer p:first-child{font-size:clamp(24px,3.4vw,34px);color:var(--pale);margin-bottom:18px}
 footer small{font-size:15px}
+@media(max-width:1000px){.four{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.stars{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.glow,.keys{grid-template-columns:1fr}.castle img{aspect-ratio:3/2}.castle i{scale:.6}.pack{grid-template-columns:72px minmax(0,1fr);column-gap:14px}.pack>img{width:72px;height:72px}.stars{gap:14px}#games figure:nth-child(n){grid-column:auto;border-width:4px}#games figure:nth-child(1) img{aspect-ratio:4/3}#games figcaption{padding:8px 10px 12px;font-size:17px;line-height:1.15}#games figcaption b{font-size:22px}.wall{grid-template-columns:1fr 1fr;gap:10px}.wall b{font-size:21px}.wall li{font-size:16px;padding:14px 8px}#one{gap:10px 14px}#block{zoom:.5}#top{min-height:0}#top h1{font-size:12.6vw;padding-top:56px}.logo{margin-top:26px}.pics{gap:20px}figure,figure:nth-child(n){grid-column:span 6}figure:nth-child(1) img{aspect-ratio:4/3}.way{margin:12px 6px}.f{grid-template-columns:minmax(0,1fr) auto}.f label{grid-column:1/-1;margin-bottom:-6px}}
+@media(max-width:700px){.glow,.keys{grid-template-columns:1fr}.castle img{aspect-ratio:3/2}.castle i{scale:.6}.four,.how{grid-template-columns:1fr}.how{gap:18px}.stars{gap:14px}#games figure:nth-child(n){grid-column:auto;border-width:4px}#games figure:nth-child(1) img{aspect-ratio:4/3}#games figcaption{padding:8px 10px 12px;font-size:17px;line-height:1.15}#games figcaption b{font-size:22px}.wall{grid-template-columns:1fr 1fr;gap:10px}.wall b{font-size:21px}.wall li{font-size:16px;padding:14px 8px}#one{gap:10px 14px}#block{zoom:.5}#top{min-height:0}#top h1{font-size:12.6vw;padding-top:56px}.logo{margin-top:26px}.pics{gap:20px}figure,figure:nth-child(n){grid-column:span 6}figure:nth-child(1) img{aspect-ratio:4/3}.way{margin:12px 6px}.f{grid-template-columns:minmax(0,1fr) auto}.f label{grid-column:1/-1;margin-bottom:-6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -221,33 +226,32 @@ footer small{font-size:15px}
   </div>
 </section>
 
-<section id="dream">
-  <h2>Want it extra dreamy?</h2>
-  <p class="lead">You don’t need this. Plain Minecraft works great. The dream pack just makes everything glow.</p>
-  <div class="castle"><img src="dream.jpg" loading="lazy" alt="A rainbow castle on a floating island in front of a giant pink moon, with rainbow bridges and glowing crystals"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="ways">
-    <div class="way pack">
-      <img src="dream-icon.jpg" loading="lazy" alt="" width="96" height="96"><h3>For Lunar</h3>
-      <a class="get" href="packs/MC-BUMS-r6-Dream-Lunar.lcpack" download>Download <small>3 MB</small></a>
-      <ol><li>In Lunar, click Create Profile.</li><li>Click Import from Filesystem and pick the file.</li><li>Launch!</li></ol>
-    </div>
-    <div class="way pack">
-      <img src="dream-icon.jpg" loading="lazy" alt="" width="96" height="96"><h3>For CurseForge</h3>
-      <a class="get" href="packs/MC-BUMS-r6-Dream-CurseForge.zip" download>Download <small>5 MB</small></a>
-      <ol><li>Click Import and pick the zip.</li><li>It asks about two files. They’re Litematica, for builders. Want it? Tick the box and pick All Files. If not, pick CurseForge Files Only.</li><li>Play!</li></ol>
-    </div>
+<section id="packs"><a id="dream"></a>
+  <h2>Want a pack?</h2>
+  <p class="lead">You don’t need one. They just make it faster or prettier.</p>
+  <a class="big" href="pick">Help me pick!</a>
+  <div class="four">
+    <div class="pk"><i style="--i:13"></i><h3>Feather</h3><p>Light as air. All speed, no fuss.</p><a class="get" href="packs/MC-BUMS-Feather-Lunar.lcpack" download aria-label="Feather for Lunar">Lunar</a><a class="get" href="packs/MC-BUMS-Feather-CurseForge.zip" download aria-label="Feather for CurseForge">CurseForge</a></div>
+    <div class="pk"><i style="--i:14"></i><h3>Feather Build</h3><p>All that speed, plus Litematica for builders.</p><a class="get" href="packs/MC-BUMS-Feather-Build-Lunar.lcpack" download aria-label="Feather Build for Lunar">Lunar</a><a class="get" href="packs/MC-BUMS-Feather-Build-CurseForge.zip" download aria-label="Feather Build for CurseForge">CurseForge</a></div>
+    <div class="pk"><i style="--i:15"></i><h3>Dream</h3><p>The pretty one. Press K and everything glows.</p><a class="get" href="packs/MC-BUMS-Dream-Lunar.lcpack" download aria-label="Dream for Lunar">Lunar</a><a class="get" href="packs/MC-BUMS-Dream-CurseForge.zip" download aria-label="Dream for CurseForge">CurseForge</a></div>
+    <div class="pk"><i style="--i:16"></i><h3>Dream Build</h3><p>The pretty one, plus Litematica for builders.</p><a class="get" href="packs/MC-BUMS-Dream-Build-Lunar.lcpack" download aria-label="Dream Build for Lunar">Lunar</a><a class="get" href="packs/MC-BUMS-Dream-Build-CurseForge.zip" download aria-label="Dream Build for CurseForge">CurseForge</a></div>
   </div>
+  <div class="how">
+    <p><b>Lunar</b>Create Profile, Import from Filesystem, Open File, Import.</p>
+    <p><b>CurseForge</b>Import, pick the zip. Builders: tick the box and pick All Files.</p>
+    <p><b>No pack</b>The normal launcher works great. <a href="https://www.minecraft.net/en-us/download">Get Minecraft</a></p>
+  </div>
+  <div class="castle"><img src="dream.jpg" loading="lazy" alt="A rainbow castle on a floating island in front of a giant pink moon, with rainbow bridges and glowing crystals"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="glow">
     <figure><img src="d-town.jpg" loading="lazy" alt="The town square at night with a lit Christmas tree, rainbow beams and northern lights"><figcaption>Town, glowing</figcaption></figure>
     <figure><img src="d-tree.jpg" loading="lazy" alt="A tall Christmas tree with presents under it, below purple and green northern lights"><figcaption>Presents! For real</figcaption></figure>
   </div>
   <ul class="keys">
-    <li><kbd>K</kbd>Shaders on or off. Game slow? Press this first.</li>
+    <li><kbd>K</kbd>Glow on or off, in the Dream packs.</li>
     <li><kbd>Z</kbd>Hold it to zoom.</li>
     <li><kbd>Enter</kbd>The world map.</li>
     <li><kbd>V</kbd>Voice chat. It starts all the way off. Speaker button to hear, mic button to talk. Speaker again turns it all off.</li>
   </ul>
-  <p class="tip">Still slow in Lunar? Press <b>O</b>, open Shader Pack Settings and click Profile until it says Medium.</p>
 </section>
 
 <footer>
