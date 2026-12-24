@@ -7,3 +7,5 @@ Each release holds one pack zip that the MC BUMS server's build makes. The serve
 ## The mcbums.net page
 
 `website/` is the page at https://mcbums.net: one `index.html`, its pictures and its fonts, with no build step. Cloudflare Pages publishes that folder whenever `main` changes. This repository is public, so keep players' names and anything private out of it.
+
+`website/packs/` holds the optional r6 dream pack for players, one file for Lunar and one for CurseForge. These are not the server's resource pack. Cloudflare Pages takes files up to 25 MiB.
