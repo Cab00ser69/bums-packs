@@ -16,4 +16,8 @@ The page at https://mcbums.net, the optional packs for players, and the address 
 
 `website/packs/` holds the optional packs for players (Feather, Feather Build, Dream, Dream Build), each for Lunar and CurseForge. Keep the file names when you update one: links in Discord use them. These are not the server's resource pack. Cloudflare Pages takes files up to 25 MiB.
 
+`website/lore.html` is https://mcbums.net/lore. Its words are in `website/lore-data.js`, one line per villager, and the pictures are in `website/lore/` (313 by 640, see-through, drawn from the game's own villager skins and hats).
+
+`website/nav.css` is the look of the bar at the top. The bar itself is a few lines of HTML at the start of each page: a new link goes into all four.
+
 `website/commands.html` is https://mcbums.net/commands. Its words are in `website/commands-data.js`, one line per command.
