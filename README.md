@@ -15,3 +15,5 @@ The page at https://mcbums.net, the optional packs for players, and the address 
 `website/` is the page at https://mcbums.net: one `index.html`, its pictures and its fonts, with no build step. Cloudflare Pages publishes that folder whenever `main` changes. This repository is public, so keep players' names and anything private out of it.
 
 `website/packs/` holds the optional packs for players (Feather, Feather Build, Dream, Dream Build), each for Lunar and CurseForge. Keep the file names when you update one: links in Discord use them. These are not the server's resource pack. Cloudflare Pages takes files up to 25 MiB.
+
+`website/commands.html` is https://mcbums.net/commands. Its words are in `website/commands-data.js`, one line per command.
