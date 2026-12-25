@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS</title>
-<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 33 minigames with pixel logos and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
+<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 33 minigames with pixel logos and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a line-up of silly villagers with a button to their lore page, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Welcome home. Bums is its own kind of magic.">
 <meta name="robots" content="noindex">
@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":16762946,"components":[{"type":12,"items":[{"media":{"url":"https://mcbums.net/welcome-home.gif"},"description":"Welcome home. The MC BUMS logo pops out of a red present in front of a swirling rainbow."}]},{"type":1,"components":[{"type":2,"style":5,"url":"https://mcbums.net/","label":"Tap to go","emoji":{"name":"🎁"}}]}]}}</script>
 <link rel="icon" href="icon.png">
+<link rel="stylesheet" href="nav.css">
 <style>
 @font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
@@ -29,7 +30,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 
 /* the present */
-#top{padding:0;min-height:min(100svh,920px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+#top{padding:0;min-height:min(calc(100svh - var(--bar)),920px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
 #sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #top h1{position:relative;padding:34px 16px 0;text-align:center;font:400 clamp(40px,8.4vw,88px)/1 Lucky,Lilita,sans-serif;color:var(--cream);-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .09em 0 var(--ink));margin-top:auto}
 .logo{position:relative;display:block;width:min(80vw,500px,max(250px,48svh));height:auto;margin:14px 0 -8px;filter:drop-shadow(0 0 3px #fff6d6) drop-shadow(0 0 5px #fff6d6);animation:rise .9s cubic-bezier(.2,1.5,.4,1) both}
@@ -88,6 +89,19 @@ figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 figure:nth-child(1) img{aspect-ratio:21/9;object-position:50% 88%}
 figcaption{position:absolute;left:-6px;bottom:-6px;max-width:92%;background:var(--gold);color:var(--ink);padding:8px 16px 9px;font-size:clamp(19px,2vw,24px);line-height:1.15}
 
+/* the lore */
+#lore{background:repeating-linear-gradient(#ffffff2e 0 4px,transparent 4px 74px),linear-gradient(#2a86bd,#1e6fa1 60%,#174f75);padding-bottom:0;text-align:center;overflow:hidden}
+#lore h2{color:var(--cream);font-size:clamp(40px,6.6vw,76px);line-height:1;-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink))}
+#lore p{font-size:clamp(22px,2.8vw,32px);line-height:1.2;margin:18px auto 26px;text-wrap:balance}
+.go{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-size:clamp(26px,3.6vw,38px);line-height:1.1;padding:15px 34px 24px;box-shadow:inset 0 5px 0 var(--pale),inset 0 -9px 0 #d68c28,0 0 0 6px var(--ink);transition:transform .12s}
+.go:hover{background:#ffd566;transform:translateY(-4px)}
+.crew{display:flex;justify-content:center;max-width:1240px;margin:30px auto 0;height:clamp(190px,25vw,320px)}
+.crew a{flex:0 1 190px;transition:transform .14s}
+.crew a:hover{transform:translateY(-14px)}
+.crew img{display:block;width:100%;height:auto}
+
+@media(max-width:700px){.crew{height:41vw}.crew a:nth-child(n+5){display:none}.crew a{flex:0 0 24%}}
+
 /* come in */
 #join{background:var(--red)}
 #join>*{max-width:1240px;margin-inline:auto}
@@ -145,6 +159,15 @@ footer small{font-size:15px}
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="mcbums.net">
+  <a class="home" href="/"><img src="logo.webp" width="711" height="564" alt="Home"></a>
+  <a href="#games" style="--c:#ff9a50">Games</a>
+  <a href="#world" style="--c:#ffe04a">World</a>
+  <a href="lore" style="--c:#7dc0ff">Lore</a>
+  <a href="#join" style="--c:#ff8a8a">Join</a>
+  <a href="#packs" style="--c:#d9a3ff">Packs</a>
+  <a href="commands" style="--c:#9bff6b">Commands</a>
+</nav>
 <section id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
   <h1>Welcome home.</h1>
@@ -211,6 +234,20 @@ footer small{font-size:15px}
   <div id="one">
     <button id="block" aria-label="Punch the block"><span class="cube"><i></i><i></i><i></i></span></button>
     <div><h2>Endless magic</h2><p id="say" aria-live="polite">There’s a whole world in this block. Go on. Punch it.</p></div>
+  </div>
+</section>
+
+<section id="lore">
+  <h2>Everybody here has a record</h2>
+  <p>Who put the pickles in the shaker? Why does the hat bite?</p>
+  <a class="go" href="lore">Open the town files</a>
+  <div class="crew">
+    <a href="lore#sally"><img src="lore/sally.webp" loading="lazy" width="313" height="640" alt="Sally the Secretary, with a clipboard"></a>
+    <a href="lore#marley"><img src="lore/marley.webp" loading="lazy" width="313" height="640" alt="Marley the Marine Biologist, wearing an octopus"></a>
+    <a href="lore#edward"><img src="lore/edward.webp" loading="lazy" width="313" height="640" alt="Edward the Enchanter, in a tall wizard hat"></a>
+    <a href="lore#egbert"><img src="lore/egbert.webp" loading="lazy" width="313" height="640" alt="Egbert the Egg Expert, holding an egg"></a>
+    <a href="lore#pierce"><img src="lore/pierce.webp" loading="lazy" width="313" height="640" alt="Pierce the Patrol Officer, holding a donut"></a>
+    <a href="lore#barb"><img src="lore/barb.webp" loading="lazy" width="313" height="640" alt="Barb the Barista, with a coffee and a cat on her apron"></a>
   </div>
 </section>
 
@@ -329,6 +366,11 @@ go.addEventListener('click',()=>{
 });
 
 for(const a of document.querySelectorAll('.get'))a.addEventListener('click',e=>{const r=a.getBoundingClientRect();pop(e.clientX||r.left+r.width/2,e.clientY||r.top,party,50)});
+
+/* ---- the bar at the top lights up where you are ---- */
+const links=[...document.querySelectorAll('.nav a')], parts=['games','world','lore','join','packs'].map(id=>document.getElementById(id));
+const here=()=>{const y=innerHeight*.4, now=parts.filter(p=>p.getBoundingClientRect().top<y).pop(); links.forEach(a=>{const on=now&&a.getAttribute('href').replace('#','')===now.id; on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+addEventListener('scroll',here,{passive:true}); here();
 
 /* ---- copy buttons ---- */
 for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async e=>{
