@@ -77,6 +77,7 @@ const SECTIONS=[
  ['/booth','Every sound we made, for your ears only.',[['/booth surprise','Any sound'],['/booth favorites','The ones you liked']]],
  ['/nap','Doze off. Friends can tuck you in.',[['/nap tuck NAME','Tuck somebody in'],['/nap off','Never by itself. /nap on brings it back']]],
  ['/dreams','Go to sleep, and a friend may turn up in a silly dream.',[['/dreams tell','Tell the friend who was in it'],['/dreams off','No dreams, and stay out of theirs. /dreams on brings them back']]],
+ ['/cannonball','Next to a lake: jump in from way up high, and three frogs hold up your points.',[['/cannonball best','The best dives ever'],['/cannonball frogs','They also come by themselves for a high dive. This says no, or yes again'],['/cannonball stop','You started it? The frogs go home']],'soon'],
  ['/pipsays','Do what Pip the Penguin says, but only if he says “Pip says”.',[['/pipsays go','Don’t wait for more friends'],['/pipsays leave','Out of the game'],['/pipsays stop','You called him? Send him back to work']]],
  ['/conga','Start a conga line, or hook on to the one next to you. Tap sneak to let go.',[['/conga music','For the leader: the beat, on or off'],['/conga stop','Let go']]],
  ['/duck','Hide a rubber duck on a friend’s island, right where you look. It quacks until they find it.',[['/duck listen','On your own island: is one hiding here? Warm or cold'],['/duck shelf','The ducks you found'],['/duck out','Yours that are still hiding. Call one back'],['/duck no','No ducks for me. /duck yes for yes again']]],
