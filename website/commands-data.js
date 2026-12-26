@@ -77,6 +77,7 @@ const SECTIONS=[
  ['/choir','Tiny animals sing a song you know, right where you are.',[['/choir sing SONG','A song, please'],['/choir off','Quiet, just for you. /choir on brings it back']]],
  ['/band','Grab an instrument and play it with the number keys. It always sounds like a song.',[['/band play','A guitar, drums, a tuba... or a meowdolin'],['/band song','Pick the song for your band'],['/band stop','Put it away'],['/band off','Quiet, just for you. /band on brings it back']],'soon'],
  ['/bugle','A silly newspaper, new every morning.',[['/bugle take','Take one with you'],['/bugle town','Read it in town'],['/bugle ring','Paperboy sound, on or off'],['/bugle me','Keep my name out of the news']]],
+ ['/forecast','Now and then the sky over town gets it wrong for five minutes. Gilda says what falls today, and she’s usually wrong too.',[['/forecast off','Only sensible sky around me, please'],['/forecast on','Bring back the odd weather']],'soon'],
  ['/pages','Tiny stories. Paige the Parrot drops them. Chase!',[['/pages off','No more flying pages. /pages on for yes']]],
  ['/sparks','Light a candle a day in the town park. The seventh wakes the sky.',[['/sparks back','Back to where you were']]],
  ['/booth','Every sound we made, for your ears only.',[['/booth surprise','Any sound'],['/booth favorites','The ones you liked']]],
