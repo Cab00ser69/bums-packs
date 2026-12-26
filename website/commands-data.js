@@ -66,7 +66,7 @@ const SECTIONS=[
  ['/chairs','Musical chairs. The music stops... SIT!',[['/chairs go','Don’t wait for more friends'],['/chairs leave','Out of the game'],['/chairs stop','Fold the chairs up']]],
  ['/pillow','Pillow fight! Alone? Wally the Wobbly Walrus gets up every time.',[['/pillow join','Join one close by'],['/pillow wally','Bonk the walrus'],['/pillow stop','All done'],['/pillow off','No pillows for me. /pillow on brings them back']]],
  ['/rps','Rock, paper, scissors with giant hands. The loser quacks.',[['/rps play NAME','Ask a friend'],['/rps dudley','Dudley the duck always has time'],['/rps hush','Stop my quacking'],['/rps off','Don’t ask me. /rps on for yes again']]],
- ['/bingo','Nine silly things to do in half an hour. The first full row shouts BUMS!',[['/bingo alone','A card just for you'],['/bingo together','Ask everybody online'],['/bingo join','I’m in'],['/bingo go','Don’t wait any longer'],['/bingo leave','Put the card away']],'soon'],
+ ['/bingo','Nine silly things to do in half an hour. The first full row shouts BUMS!',[['/bingo alone','A card just for you'],['/bingo together','Ask everybody online'],['/bingo join','I’m in'],['/bingo go','Don’t wait any longer'],['/bingo leave','Put the card away']]],
  ['/choir','Tiny animals sing a song you know, right where you are.',[['/choir sing SONG','A song, please'],['/choir off','Quiet, just for you. /choir on brings it back']]],
  ['/bugle','A silly newspaper, new every morning.',[['/bugle take','Take one with you'],['/bugle town','Read it in town'],['/bugle ring','Paperboy sound, on or off'],['/bugle me','Keep my name out of the news']]],
  ['/pages','Tiny stories. Paige the Parrot drops them. Chase!',[['/pages off','No more flying pages. /pages on for yes']]],
@@ -77,9 +77,8 @@ const SECTIONS=[
  ['/pets','Your own cats, dogs and chickens follow you. Click one and it stays put. Names are in the menu.',[['/pets adopt','No pet yet? A cat, a dog, a chicken: up to two'],['/pets call','Everybody, come here!'],['/pets live','They live on your island and stroll about'],['/pets fly','They fly big slow circles over it'],['/pets home','Home you go, all of you']]],
  ['/pet','Pet the animal in front of you.'],
  ['/birthday','Is it yours today? Press it, if you feel like it.',[['/birthday stop','End the party'],['/birthday back','Back to where you were']]],
- ['/dance','Dance anywhere. Pick one from the list, or say which.',[['/dance floss','That one, right now'],['/dance stop','And stop. Walking away stops it too']],'soon'],
- ['/emote','Wave, bow, sit, hug, take a selfie. Our friend packs show the moves.',[['/emote t-pose','That one, right now'],['/emote stop','And stop']],'soon'],
- ['/emotes play NAME','Dance, wave, be silly.',[['/emotes stop','And stop']]],
+ ['/dance','Dance anywhere. Pick one from the list, or say which.',[['/dance floss','That one, right now'],['/dance stop','And stop. Walking away stops it too']]],
+ ['/emote','Wave, bow, sit, hug, take a selfie. Our friend packs show the moves.',[['/emote t-pose','That one, right now'],['/emote stop','And stop']]],
  ['/oldmagic','Magic words your chat understands.',[['I wish to be special','Say it in chat and see']]]
 ]},
 {id:'island',n:'Room and island',s:'Both are yours, and free',c:'#7cff7c',i:'house',cmds:[
@@ -125,6 +124,7 @@ const SECTIONS=[
  ['/hats','A hat, also over a helmet.',[['/hats off','Take it off'],['/hat','Wear whatever you’re holding, once you have Hat Magic from the shop']]],
  ['/namecolor','Your name, down to every letter.',[['/namecolor custom FF74BA','Your own color'],['/namecolor custom FF74BA 35E6FF','From one color to another'],['/namecolor paint','Letter by letter'],['/namecolor reset','Back to plain']]],
  ['/chatcolor','Your words in chat.',[['/chatcolor reset','Back to plain']]],
+ ['/glow','A glowing outline in one of 16 colors. In games it goes dark by itself.',[['/glow pink','That color, right now'],['/glow off','Lights out. /glow on brings it back']]],
  ['/bumscape','One of twelve capes, free.',[['/bumscape frost','Or black, cherry, sculk, prismarine, redstone, embers, end, copper, aurora, moss, amethyst'],['/bumscape off','No cape']]],
  ['/armor','Hide your armor. It still keeps you safe.',[['/armor hide','Hide it all'],['/armor hide helmet','Just one piece'],['/armor show','Show it again']]],
  ['/trinkets','Double jump, cat slippers, a whoopee cushion and more.',[['/trinkets off','All off'],['/trinkets slippers','Your cat slippers']]],
