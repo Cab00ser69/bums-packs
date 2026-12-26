@@ -77,7 +77,7 @@ const SECTIONS=[
  ['/pets','Your own cats, dogs and chickens follow you. Click one and it stays put. Names are in the menu.',[['/pets adopt','No pet yet? A cat, a dog, a chicken: up to two'],['/pets call','Everybody, come here!'],['/pets live','They live on your island and stroll about'],['/pets fly','They fly big slow circles over it'],['/pets home','Home you go, all of you']]],
  ['/pet','Pet the animal in front of you.'],
  ['/birthday','Is it yours today? Press it, if you feel like it.',[['/birthday stop','End the party'],['/birthday back','Back to where you were']]],
- ['/dance','Dance anywhere. Pick one from the list, or say which.',[['/dance floss','That one, right now'],['/dance stop','And stop. Walking away stops it too']]],
+ ['/dance','Dance anywhere, even while you walk. Pick one, or say which.',[['/dance floss','That one, right now'],['/dance stop','And stop. A tap of sneak does it too']]],
  ['/emote','Wave, bow, sit, hug, take a selfie. Our friend packs show the moves.',[['/emote t-pose','That one, right now'],['/emote stop','And stop']]],
  ['/oldmagic','Magic words your chat understands.',[['I wish to be special','Say it in chat and see']]]
 ]},
