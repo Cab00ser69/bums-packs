@@ -1,8 +1,9 @@
 /* Every command on the page. One line per command: [command, what it does, [its sub commands], 'soon' if it comes with the next update].
    A word in CAPITALS is something you fill in. In a list of sub commands, a plain string is a small heading.
+   where: the page of the BUMS compass that has these things, by its name there.
    Only what everybody can use: anybody can read this file. */
 const SECTIONS=[
-{id:'places',n:'Go places',s:'Town, the Palace, home',c:'#7cffcb',i:'sign',cmds:[
+{id:'places',n:'Go places',s:'Town, the Palace, home',where:'Go somewhere',c:'#7cffcb',i:'sign',cmds:[
  ['/town','The middle of town. Lost? This one always works.',[['/spawn','The same thing']]],
  ['/palace','The lobby of the Palace Hotel. Ring the bell and get a free room.',[['/pip','At the Palace: Pip the Penguin Porter and his luggage cart'],['/pip walk','He walks you to a door'],['/pip ride','He rides you there'],['/pip friends','Which friend’s door?'],['/pip story','He tells you one'],['/pip name','He asks what to call you']]],
  ['/room','Your own room in the Palace.'],
@@ -20,7 +21,7 @@ const SECTIONS=[
  ['/clubpanda','Songs, dances and a floor that spins.',[['/club play','Pick a song'],['/club dance','Dance'],['/club requests','What’s up next'],['/club mute','Quiet, just for you'],['/dizzy','How much the room may spin for you'],['/dizzy off','Not at all, thank you']]],
  ['/map','How to open the map.']
 ]},
-{id:'games',n:'Games',s:'32 of them, and a casino',c:'#ff9bff',i:'pad',cmds:[
+{id:'games',n:'Games',s:'32 of them, and a casino',where:'Games',c:'#ff9bff',i:'pad',cmds:[
  ['/games','Every game, sorted by kind. Pick one and you’re in. Your things stay safe at home.',[['/games last','Just the last one standing games. Or table, race, hide, build'],['/games all','Every game on one page'],['/carnival','Or walk into the big top and pick a ring'],['/hub join GAME','Join one by its name'],['/hub invite NAME','In a game? Get a friend in too'],['/hub watch lobwars','Just look. Works for the arena and table games'],['/salty','Salty? End the round, or start it over. Nobody wins'],['/leave','Done. Home you go, with all your stuff']]],
  ['/barnaby','Barnaby, the big top’s ringmaster. He explains every game and knows all the gossip.',[['/barnaby random','A game out of the hat'],['/barnaby top','This week’s favorites'],['/barnaby how','How a game works'],['/barnaby news','What’s new'],['/barnaby crazy','Who won, who’s playing'],['/barnaby dare','A dare: a game you haven’t tried yet']]],
  ['/dunno','What shall we do? Looks at who’s on and picks something you can start right now.',[['/whatnow','The same thing'],['/dunno else','Not that one? Something else'],['/dunno go','Let’s go!']]],
@@ -69,7 +70,7 @@ const SECTIONS=[
  ['/casino','Slots, 21, Hold’em, roulette, Plinko, the Big Wheel and the Duck Derby.',[['/casino go','Take me there'],['/casino practice','Free chips. Nothing to lose'],['/casino coins','Back to real BUMS coins'],['/casino help GAME','How that one works'],['/casino bar','Something to drink']],{g:26,t:'Casino'}],
  ['/casino pool','8-ball. Sharky hustles.',[['/casino pool friend','Against a friend'],['/casino pool shark','Against Sharky'],['/casino pool solo','Just knock some balls around'],['/casino pool bet COINS','Both put in the same, winner takes both'],['/casino pool leave','Put the cue down']],{g:30,t:'Pool'}]
 ]},
-{id:'fun',n:'Fun things',s:'Nobody wins, nobody loses',c:'#ff9be8',i:'balloon',cmds:[
+{id:'fun',n:'Fun things',s:'Nobody wins, nobody loses',where:'Fun things',c:'#ff9be8',i:'balloon',cmds:[
  ['/treasure','One hidden chest a day. Friends make it easier.',[['/treasure big_hint','Stuck? A big hint'],['/treasure nose','Warmer, colder, on or off'],['/treasure found','Everything you found']]],
  ['/palacehunt','Find today’s four suns and four stars in the Palace. 2 coins for each four.'],
  ['/grove','Giggle Grove. A surprise in every block, and nothing can hurt you.',[['/grove book','What you found today'],['/grove tools','Lost yours? Here'],['/grove to NAME','Go to a friend in there'],['/grove leave','Back home. What you found waits for you']]],
@@ -121,7 +122,7 @@ const SECTIONS=[
  ['/emote','Wave, bow, sit, hug, take a selfie. Our friend packs show the moves.',[['/emote t-pose','That one, right now'],['/emote stop','And stop']]],
  ['/oldmagic','Magic words your chat understands.',[['I wish to be special','Say it in chat and see']]]
 ]},
-{id:'island',n:'Room and island',s:'Both are yours, and free',c:'#7cff7c',i:'house',cmds:[
+{id:'island',n:'Room and island',s:'Both are yours, and free',where:'My place',c:'#7cff7c',i:'house',cmds:[
  ['/is','Your sky island and everything about it.',[['/is go','Take me there'],['/is home','The same, or /is home 2 for your second'],['/is sethome','Land right here from now on'],['/is help','All of it, in the game'],['/is name NAME','Name your island'],['/is welcome WORDS','What visitors read'],['/is settings','Little switches'],['/is set soft on','Soft landings: falling never hurts here. It’s on to start with. Or say off'],['/is info','The numbers']]],
  ['The One Block','Mine it and it grows back as something new.',[['/is phase','Where you are, or go back to an earlier one'],['/is new','Start another One Block'],['/is islands','All of yours'],['/is wake 2','Wake that one up'],['/is sort','Where the things go'],['/is terminal','Move your storage terminal'],['/is shards','Your rainbow shards. Seven make a pet'],['/is pet','Your pocket One Block, out or resting'],['/is dig','The Big Dig: everybody mines for one goal'],['/is top','Who mined the most. Add friends or miners'],['/is wand','The Wandering Wand: move your One Block']]],
  ['/is upgrades','A better block, more room, a pickaxe that mines by itself.',[['/is style','Rings, sparkles and looks'],['/is time','Your own time of day'],['/is weather','Your own weather'],['/is shark','A plushie shark that swims over your island'],['/is song','What the choir sings when friends come']]],
@@ -137,7 +138,7 @@ const SECTIONS=[
  ['/suite','Your Palace room and who has a key.',[['/suite trust NAME','Give a friend a key'],['/suite untrust NAME','Take it back'],['/suite style','A whole new room in one click'],['/suite style cozy','Or ocean, rainbow, stars, geode, copper, castle, frost, launchpad, blossom'],['/suite style off','The plain room']]],
  ['/twinkle','Hunt mobs, grow spawners, meet the Frosties.',[['/twinkle spawners','Your spawners. Place them, make them better'],['/twinkle charms','Pretty things for your island'],['/twinkle top','The best hunters. Add week for this week'],['/twinkle help','How it works']]]
 ]},
-{id:'coins',n:'Coins and shops',s:'Never real money',c:'#ffd166',i:'coin',cmds:[
+{id:'coins',n:'Coins and shops',s:'Never real money',where:'Shops',c:'#ffd166',i:'coin',cmds:[
  ['/daily','A box to open every day, and small quests for coins.',[['/daily gift','Just the box, please']]],
  ['/shop','Blocks, food, gear, hats and looks.',[['/shop gear','Magnets, wings, paxels, the Charm of Keeping'],['/shop color','Everything colorful'],['/shop stone','Stone and bricks'],['/shop nature','Wood and nature'],['/shop fancy','Shiny and useful'],['/shop looks','Trails, halos and wings']]],
  ['/wish','Rain, sun, autumn, a giant rainbow. Wizbum listens.',[['/wish rain','Or just say “I wish for rain” in chat'],['/wish no','Never mind'],'You see the price first, and nothing happens until you say yes']],
@@ -149,7 +150,7 @@ const SECTIONS=[
  ['/gift','Give a friend a look from the shop.',[['/unwrap','Open one you got']]],
  ['/trash','Randy the Raccoon takes what you don’t want.']
 ]},
-{id:'friends',n:'Friends',s:'The best part',c:'#ff7a9a',i:'heart',cmds:[
+{id:'friends',n:'Friends',s:'The best part',where:'Friends',c:'#ff7a9a',i:'heart',cmds:[
  ['/invite NAME','Let a new friend in. All you need is their Minecraft name.',[['/invite .GAMERTAG','Only on a phone? A dot and their gamertag'],['/invites','Who you invited'],['/uninvite NAME','Oops, wrong name']]],
  ['/tpa NAME','Ask a friend if you may come over.',[['/tpahere NAME','Ask them to come to you'],['/tpaccept','Yes!'],['/tpdeny','Not now']]],
  ['/mail','Letters and treats, also for friends who are away.',[['/mail to NAME','Write to somebody'],['/mail open','Your letters'],['/mail old','The ones you kept']]],
@@ -163,7 +164,7 @@ const SECTIONS=[
  ['/list','Who’s on right now.'],
  ['/afk','Tell everybody you’re away for a bit.']
 ]},
-{id:'look',n:'My look',s:'Wear what you love',c:'#ff77ff',i:'hat',cmds:[
+{id:'look',n:'My look',s:'Wear what you love',where:'My look',c:'#ff77ff',i:'hat',cmds:[
  ['/outfits','Save your whole look. One click to change.',[['/outfits save NAME','Keep what I’m wearing'],['/outfits wear NAME','Put that one on'],['/outfits back','What I wore before']]],
  ['/hats','A hat, also over a helmet.',[['/hats off','Take it off'],['/hat','Wear whatever you’re holding, once you have Hat Magic from the shop']]],
  ['/namecolor','Your name, down to every letter.',[['/namecolor custom FF74BA','Your own color'],['/namecolor custom FF74BA 35E6FF','From one color to another'],['/namecolor paint','Letter by letter'],['/namecolor reset','Back to plain']]],
@@ -176,7 +177,7 @@ const SECTIONS=[
  ['/badges','The little pictures behind your name.',[['/badges mining','For mining One Blocks'],['/badges shop','The badge shop'],['/badges off','No badge']]],
  ['/villagers','How the town’s villagers look, just for you.',[['/barb','Barb’s cat cafe outfits'],['/barb compare','All of them side by side']]]
 ]},
-{id:'things',n:'Bags and building',s:'Carry it, store it, build it',c:'#ffb347',i:'chest',cmds:[
+{id:'things',n:'Bags and building',s:'Carry it, store it, build it',where:'My place',c:'#ffb347',i:'chest',cmds:[
  ['/bag','Open the backpack you wear.',[['/bag menu','Everything as buttons'],['/bag search','Where did I put it?'],['/bag find','Lost a bag? It comes back with everything in it'],['/bag bigger','More room'],['/bag color','Another color'],['/bag addons','Add a tank, music and more'],['/bag stash','Put away what the bag already holds'],['/bag tidy','Sort it'],['/bag wear','Put it on'],['/bag off','Take it off']]],
  ['/tidy','Stacks and sorts your pockets. Your hotbar stays as it is.',[['/tidy chest','The chest you look at']]],
  ['/storage','Your storage terminal. Look at it first.',[['/storage info','What is this one?'],['/storage share','Everybody may use it'],['/storage private','Only me again'],['/storage trust NAME','Let a friend use all your storage'],['/storage untrust NAME','Not anymore'],['/storage trusted','Who may']]],
@@ -188,7 +189,7 @@ const SECTIONS=[
  ['/enderchest','Opens anywhere.',[['/workbench','A crafting table, anywhere'],['/stonecutter','A stonecutter'],['/grindstone','A grindstone']]],
  ['/fly','Comes with your rank. First over the islands, from Diamond on everywhere.',[['/campfire','How far are you?']]]
 ]},
-{id:'progress',n:'My progress',s:'Ranks, stamps and records',c:'#ffaa5c',i:'fire',cmds:[
+{id:'progress',n:'My progress',s:'Ranks, stamps and records',where:'My progress',c:'#ffaa5c',i:'fire',cmds:[
  ['/campfire','Your rank. It grows from playing and being kind, never from money.',[['/campfire ranks','What each rank gives'],['/campfire logs','What makes it grow'],['/campfire love','Who mined the most for friends'],['/campfire club','The Million Club'],['/campfire rekindle','High up already? Start a new fire. It asks first']]],
  ['/passport','Stamps for seeing places and trying things.'],
  ['/daily','Today’s quests, and the climb: up to 25 a day.'],
@@ -198,19 +199,19 @@ const SECTIONS=[
  ['/badges mining','How many One Blocks you mined.'],
  ['/trophies','Little statues of what friends did in r5.',[['/trophies take all','All of mine, please'],['/trophies case','A case to put them in'],['/trophies NAME','What a friend did'],['/trophies friends','What everybody did'],['/trophies move','Nudge the case you look at']]]
 ]},
-{id:'holidays',n:'Holidays',s:'Only for a little while',c:'#ff6b6b',i:'gift',cmds:[
+{id:'holidays',n:'Holidays',s:'Only for a little while',where:'Fun things',c:'#ff6b6b',i:'gift',cmds:[
  ['/tree','The big Christmas tree in town, until January 6. There’s a present with your name on it.',[['/tree back','Back to where you were']]],
  ['/santa','Secret Santa. Draw a friend, wrap something silly.',[['/santa join','Put my name in the hat'],['/santa box','Fill the box and wrap it'],['/santa shake','Shake yours'],['/santa open','Open yours'],['/santa who','Guess who it was']]],
  ['/sleigh','At night around Christmas, until December 30: fly over town with Santa.',[['/sleigh donut','Ride the donut'],['/sleigh toss','Drop a present'],['/sleigh off','Hop off']]],
  ['/capsule','The time capsule, until January 1: one thing and a note to next year’s you.',[['/capsule in','Put in what I’m holding'],['/capsule note','Write the note'],['/capsule back','Take it out again, while the lid is up']]],
  ['/newyear','New Year’s Eve at the Palace. A ball drop every hour, all day.',[['/newyear party','What’s next, and where to go'],['/newyear home','Your own midnight, if it’s another one'],['/newyear toast','A glass at Bob’s, after midnight'],['/newyear quiet','No hourly bangs for me'],['/newyear back','Back to where you were']]]
 ]},
-{id:'phone',n:'On a phone',s:'Or a tablet, or a console',c:'#8de1ff',i:'phone',cmds:[
+{id:'phone',n:'On a phone',s:'Or a tablet, or a console',where:'Help',c:'#8de1ff',i:'phone',cmds:[
  ['/couch','The short menu. Feet up, no typing.'],
  ['/tap','Can’t tap the [buttons] in chat? This opens them as a menu.'],
  ['/phone GAMERTAG','Type it once on your computer. Then you’re the same you on both. Join from the phone within 30 minutes.',[['/phoneunlink','Undo it']]]
 ]},
-{id:'help',n:'Help',s:'Stuck? Start here',c:'#ffe27a',i:'ask',cmds:[
+{id:'help',n:'Help',s:'Stuck? Start here',where:'Help',c:'#ffe27a',i:'ask',cmds:[
  ['/bums','The BUMS compass. One menu for everything here.',[['/bums compass','Lost it? Here’s another. Or put it away'],['/bums new','What’s new since you last looked'],['/bums tell','An idea, a bug, or something you love. We read all of them']]],
  ['/help','How do I...? Or just ask in chat.'],
  ['/guide','How everything works, a short chapter at a time.',[['/guide book','A real book to carry']]],
