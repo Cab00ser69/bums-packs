@@ -21,3 +21,13 @@ The page at https://mcbums.net, the optional packs for players, and the address 
 `website/nav.css` is the look of the bar at the top. The bar itself is a few lines of HTML at the start of each page: a new link goes into all four.
 
 `website/commands.html` is https://mcbums.net/commands. Its words are in `website/commands-data.js`, one line per command.
+
+## Behind the curtain: mcbums.net/magic
+
+A page for the people who help run the server: change requests, notes, and what still needs trying. No link leads to it, and it shows nothing before you're signed in.
+
+- **Signing in:** type `/magic` in the game and click the button, or type its code at https://mcbums.net/in. Both work once, for 10 minutes. The game decides who may.
+- **The pieces:** `website/magic.html` and `magic.js` are the page, `functions/api/[[path]].js` is everything behind it, and `website/_headers` keeps other sites' scripts out.
+- **The database:** Cloudflare D1, bound to the Pages project as `MAGIC` (production only). It makes its own tables. Requests, notes and names live only there, **never in this public repository**. Without the binding the page says it isn't open yet.
+- **The key:** the game server signs what it says, and `functions/api/_key.js` holds the public half of its key, which is no secret. The private half never leaves the server. With an empty key nobody can sign in.
+- **Try it:** `node tests/magic.mjs` starts it all here with an empty database and checks every rule.
