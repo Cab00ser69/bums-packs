@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pets of BUMS</title>
+<meta name="claude:search" content="Pets page of mcbums.net, a friends-only Minecraft server. A family wall with one card per person and their real pets in pixel oak picture frames, each with a name, the kind of critter, a photo and one line. Pets who have died, called rainbow bridge buddies, stay on the card in glowing rainbow glass frames with a halo or angel wings. Pet gallery, pet memorial or family photo wall.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The other half of the family.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2c083a">
+<meta property="og:title" content="Pets of BUMS">
+<meta property="og:description" content="The other half of the family.">
+<meta property="og:image" content="https://mcbums.net/share-pets.jpg">
+<meta property="og:url" content="https://mcbums.net/pets">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="nav.css">
+<style>
+@font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2c083a;--cream:#fffaf0;--rust:#9a3d14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffb27a;color:var(--ink);font:400 20px/1.35 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}
+img{display:block}
+.px,.px *{image-rendering:pixelated}
+:focus-visible{outline:4px solid #1b6fd0;outline-offset:2px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,14px)}
+/* the bridge */
+#top{--b:min(940px,132vw);position:relative;height:calc(var(--b)*.5 + 72px);background:linear-gradient(#7cc4f5,#bfe0f5 45%,#ffe3c0 88%);overflow:hidden;text-align:center}
+#top .bridge{position:absolute;left:50%;bottom:44px;width:var(--b);height:auto;transform:translateX(-50%)}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:url(pets/grass.png) 50% 0/112px 56px;image-rendering:pixelated}
+#top .in{position:absolute;inset:auto 0 48px;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vw,22px)}
+h1{font:400 clamp(44px,8.6vw,88px)/.95 Lucky,Lilita,sans-serif;color:var(--cream);-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink))}
+h1 span{display:block}
+.crew{display:flex;align-items:flex-end;justify-content:center}
+.crew img{width:clamp(50px,11vw,104px);height:auto;margin-inline:-2px}
+.crew img:nth-child(2n){animation:hop 5s infinite}.crew img:nth-child(3n){animation:hop 7s 2s infinite}
+@keyframes hop{0%,90%,100%{transform:none}93%{transform:translateY(-12%)}96%{transform:none}98%{transform:translateY(-5%)}}
+/* the wall */
+main{padding-block:clamp(30px,4vw,52px) 60px}
+.lead{font-size:clamp(25px,3.2vw,38px);line-height:1.15;text-align:center;text-wrap:balance}
+.soft{font-size:clamp(19px,2vw,23px);text-align:center;max-width:32em;margin:10px auto 0;text-wrap:balance}
+.note{background:var(--ink);color:#fff;text-align:center;padding:12px 18px 15px;margin:26px auto 0;text-wrap:balance;width:fit-content;max-width:100%}
+#wall{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:row dense;gap:26px 22px;margin-top:34px}
+.fam{grid-column:span var(--n);background:var(--cream);box-shadow:0 0 0 5px var(--ink);padding:0 0 10px;scroll-margin-top:calc(var(--bar) + 16px)}
+.fam h2{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#ffeab0;font-size:26px;line-height:1.1;position:relative;z-index:1;padding:11px 16px 14px;overflow-wrap:anywhere}
+.fam h2 small{flex:none;background:#ffc842;color:var(--ink);font-size:16px;padding:3px 9px 5px}
+.pets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.pet{display:flex;flex-direction:column;align-items:center;text-align:center;padding:50px 14px 4px}.say{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;flex:1}
+.pic{position:relative;width:min(70%,270px);aspect-ratio:1;flex:none}
+.pic .ph{position:absolute;inset:12.5%;width:75%;height:75%;object-fit:cover;background:#ffe3c0}
+.pic .none{display:grid;place-items:center}.none svg{width:58%;fill:#d99a5e}
+.pic .fr{position:absolute;inset:0;background:url(pets/frame-oak.png) 0 0/100% 100%;pointer-events:none}
+.pet h3{font:400 30px/1 Lucky,Lilita,sans-serif;margin-top:20px;overflow-wrap:anywhere;text-wrap:balance}
+.kind{color:var(--rust);line-height:1.1}
+.line{line-height:1.25;margin:8px 0 0;text-wrap:balance}
+.fix{display:inline-block;margin-top:auto;padding:13px 6px;font:inherit;font-size:16px;line-height:1.2;text-wrap:balance;color:#6a4a78;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}
+.fix:hover{color:var(--ink)}
+.empty{padding:34px 20px 14px;text-align:center}.empty svg{width:64px;fill:#e6c9a8;margin-bottom:10px}
+/* rainbow bridge buddies */
+.bud .pic::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,#ffe98ae6 40%,#ffc4e299 68%,transparent);animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.65}}
+.bud .pic .fr{background-image:url(pets/frame-glass.png)}
+.bud .pic .shine{position:absolute;inset:0;overflow:hidden}
+.shine::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(115deg,transparent 38%,#ff9ad544 43%,#fff7c088 47%,#ffffffb0 50%,#a8f0ff88 53%,#c0a8ff44 57%,transparent 62%);transform:translateX(-110%);animation:shine 8s ease-in-out infinite}
+@keyframes shine{0%,35%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+.halo{position:absolute;left:21%;top:-17%;width:58%;height:auto;filter:drop-shadow(0 0 7px #ffd23e);animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-5px)}}
+.wing{position:absolute;width:32%;height:auto;top:8%;right:91%;filter:drop-shadow(0 0 1px #6f7fd0) drop-shadow(0 0 5px #ffffffd0);transform-origin:100% 50%;animation:wing 5s ease-in-out infinite alternate}
+.wing+.wing{right:auto;left:91%;scale:-1 1;transform-origin:50%}
+@keyframes wing{to{transform:rotate(4deg)}}
+.buddy{font-size:16px;line-height:1.15;background:linear-gradient(90deg,#ffc9cb,#ffe3b0,#fbf6ae,#c5f0c6,#bfe6ff,#d9ccff,#ffd0ef);padding:5px 11px 7px;margin-top:9px}
+footer{background:var(--ink);color:#d9ccff;padding:44px 16px 54px;text-align:center}
+footer p{font-size:clamp(22px,3vw,30px);line-height:1.2;color:#ffeab0;text-wrap:balance}
+#say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);background:var(--ink);color:#fff;box-shadow:0 0 0 4px #ffc842;padding:13px 20px 16px;text-align:center;z-index:9}
+#say:empty{display:none}
+@media(max-width:1000px){#wall{grid-template-columns:1fr 1fr}.fam{--n:min(var(--c),2)!important}}
+@media(max-width:640px){
+#wall{grid-template-columns:minmax(0,1fr)}.fam{grid-column:auto}
+.pets{grid-template-columns:minmax(0,1fr)}
+.pet+.pet{border-top:3px dashed #ecd3b4}
+.pic{width:min(66%,250px)}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="mcbums.net">
+  <a class="home" href="/"><img src="logo.webp" width="711" height="564" alt="Home"></a>
+  <a href="/#games" style="--c:#ff9a50">Games</a>
+  <a href="/#world" style="--c:#ffe04a">World</a>
+  <a href="lore" style="--c:#7dc0ff">Lore</a>
+  <a href="pets" style="--c:#ff9ecb" aria-current="page">Pets</a>
+  <a href="/#join" style="--c:#ff8a8a">Join</a>
+  <a href="/#packs" style="--c:#d9a3ff">Packs</a>
+  <a href="commands" style="--c:#9bff6b">Commands</a>
+</nav>
+<header id="top" class="px">
+  <img class="bridge" src="pets/bridge.png" width="704" height="352" alt="">
+  <div class="in">
+    <h1><span>Pets</span> of BUMS</h1>
+    <div class="crew"><img src="pets/critter-frog.png" width="32" height="32" alt=""><img src="pets/critter-dog.png" width="32" height="32" alt=""><img src="pets/critter-bun.png" width="32" height="32" alt=""><img src="pets/critter-cat.png" width="32" height="32" alt=""><img src="pets/critter-hen.png" width="32" height="32" alt=""></div>
+  </div>
+</header>
+<main class="w">
+  <p class="lead">The other half of the family.</p>
+  <p class="soft">Pets in rainbow glass have crossed the rainbow bridge. They stay right here with their people.</p>
+  <div id="wall"></div>
+  <noscript><p class="note">The family wall needs JavaScript to show up.</p></noscript>
+</main>
+<footer><p>However many legs, you're family.</p></footer>
+<div id="say" role="status"></div>
+<script src="pets-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const paw='<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h2v4H5zM9 1h2v4H9zM1 5h2v4H1zM13 5h2v4h-2zM5 7h6v2h2v4h-2v1H9v-1H7v1H5v-1H3V9h2z"/></svg>';
+const fix=words=>DISCORD?`<a class="fix" href="${esc(DISCORD)}" target="_blank" rel="noopener">${words}</a>`:`<button class="fix">${words}</button>`;
+const pet=p=>{
+  const up=p.rainbowBridge===true, halo=up&&/halo|both/.test(p.wears), wings=up&&/wings|both/.test(p.wears);
+  return `<li class="pet${up?' bud':''}"><div class="pic">${wings?'<img class="wing px" src="pets/wing.png" width="30" height="40" alt=""><img class="wing px" src="pets/wing.png" width="30" height="40" alt="">':''
+  }${p.photo?`<img class="ph" src="pets/${esc(p.photo)}" width="480" height="480" loading="lazy" alt="${esc(p.name)}">`:`<div class="ph none">${paw}</div>`
+  }<div class="fr px"></div>${up?'<div class="shine"></div>':''}${halo?'<img class="halo px" src="pets/halo.png" width="40" height="14" alt="">':''}</div>
+  <div class="say"><h3>${esc(p.name)}</h3><p class="kind">${esc(p.kind)}</p>${up?`<p class="buddy">Rainbow bridge buddy${p.date?`<br>${esc(p.date)}`:''}</p>`:''}<p class="line">${esc(p.line)}</p>${fix('Something wrong? Ask for an edit')}</div></li>`;
+};
+$('#wall').innerHTML=FAMILIES.map(f=>{
+  const n=Math.max(1,Math.min(3,f.pets.length));
+  return `<section class="fam" style="--c:${n};--n:${n}"><h2>${esc(f.person)}${f.sample?'<small>Sample</small>':''}</h2>${f.pets.length?`<ul class="pets">${f.pets.map(pet).join('')}</ul>`:`<div class="empty">${paw}<p>No pets here yet.<br>Plenty of lap, though.</p>${fix('Got one? Tell us')}</div>`}</section>`;
+}).join('');
+if(FAMILIES.some(f=>f.sample))$('#wall').insertAdjacentHTML('beforebegin','<p class="note">Everybody below is made up, just to show the look. Real pets are on their way.</p>');
+/* a photo that won't load leaves a paw print, not a hole */
+for(const i of document.querySelectorAll('img.ph')){const gone=()=>{const d=document.createElement('div');d.className='ph none';d.innerHTML=paw;i.replaceWith(d)};i.complete&&!i.naturalWidth&&i.currentSrc?gone():i.onerror=gone}
+/* only until DISCORD is filled in */
+let t;for(const b of document.querySelectorAll('button.fix'))b.onclick=()=>{$('#say').textContent='This will open our Discord. The link is on its way.';clearTimeout(t);t=setTimeout(()=>$('#say').textContent='',4000)};
+}
+</script>
+</body>
+</html>

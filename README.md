@@ -18,6 +18,8 @@ The page at https://mcbums.net, the optional packs for players, and the address 
 
 `website/lore.html` is https://mcbums.net/lore. Its words are in `website/lore-data.js`, one line per villager, and the pictures are in `website/lore/` (313 by 640, see-through, drawn from the game's own villager skins and hats).
 
-`website/nav.css` is the look of the bar at the top. The bar itself is a few lines of HTML at the start of each page: a new link goes into all four.
+`website/nav.css` is the look of the bar at the top. The bar itself is a few lines of HTML at the start of each page: a new link goes into all five.
 
 `website/commands.html` is https://mcbums.net/commands. Its words are in `website/commands-data.js`, one line per command.
+
+`website/pets.html` is https://mcbums.net/pets. Everybody and their pets are in `website/pets-data.js`, one line per pet, with the how-to at its top. Photos go in `website/pets/`. This page is the one place for names: only what the owner said yes to, and photos saved without their location.
