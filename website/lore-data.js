@@ -1,5 +1,6 @@
 /* The words on https://mcbums.net/lore. One line per villager; change any of them here.
    [picture and link, name, what they're in for, what they say about it, Sally's note, the stamp]
+   A drawer may end with a logbook: [title, [[time, what happened], ...]]. Pedro has one.
    This repository is public: no players' names, no private stories, no surprises nobody has opened yet. */
 const DRAWERS = [
   ['The Pickle People', '#8be04e', 'Two bars. One shaker. So many feelings.', [
@@ -24,6 +25,22 @@ const DRAWERS = [
     ['kaydence', 'Kaydence, Keeper of the Keys', 'She has never lost a key. She has lost three.', 'Is anybody here tall? I dropped one UP.', 'A penguin has confessed to one of the three. That leaves two.', 'LOCKED'],
     ['pip', 'Pip the Penguin Porter', 'Sliding down the hallway on his belly.', "Marigold can't see us, right? Wheeee!", 'He ate a key once, by accident. He jingles.', 'WHEEEE'],
   ]],
+  ['Pedro', '#ffe04a', 'One warden. Two jobs. Kind of the man.', [
+    ['pedro', 'Pedro the Palace Protector', "Grabbing anybody who acts a fool and tossing them across the Palace.", 'I am watching. I am ALWAYS watching.', "He is a warden. Wardens can't see. Nobody has the heart to tell him.", 'OH YEAH!'],
+    ['evil-pedro', 'Evil Pedro, Life Devourer', 'Being the big baddie of Chromefall. Always saves himself for the last wave.', 'Evil Pedro? Never met him. I hear he is very strong.', 'Same height. Same frown. Same lunchbox. Pedro clocks out right before the last wave. I have said nothing.', 'TWO JOBS'],
+  ], ["Pedro's logbook", [
+    ['9:00', 'Watching.'],
+    ['9:01', 'ALWAYS watching.'],
+    ['9:20', "Guest dancing on the bar. Bob's rules say no. Mostly my rules. Carried guest to the dance floor."],
+    ['9:24', 'Same guest. Same bar. Dug a tunnel. Came up behind them. OH YEAH.'],
+    ['10:05', 'Heard a hat. Terrible hat. Reported it.'],
+    ['11:30', 'Bart has a very loud complaint.'],
+    ['11:31', 'Bart has left the area. By air.'],
+    ['12:15', 'Clocked out. Second job. Do not ask.'],
+    ['1:00', 'Back. A bit singed. Do NOT ask.'],
+    ['3:00', 'Palace empty. Nobody watching. Danced. A little.'],
+    ['3:04', 'Sally, please do not put this page on the website.'],
+  ]]],
   ['The Aquarium', '#54e5d0', 'Six marine biologists. Two of their hats look back at you.', [
     ['morgan', 'Morgan the Marine Biologist', 'Staring at a very normal block for two weeks.', 'It could be an octopus. They do that.', 'It was a block. She says that is exactly what an octopus would want.', 'DAMP'],
     ['mario', 'Mario the Marine Biologist', 'Wearing a rain hat. Indoors. Smiling.', "You'll see.", 'We saw.', 'SOGGY'],
