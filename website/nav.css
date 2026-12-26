@@ -8,5 +8,5 @@ html{scroll-padding-top:var(--bar)}
 .nav .home{padding:0 10px}
 .nav .home img{display:block;width:auto;height:44px}
 .nav a:focus-visible{outline:4px solid #6ad2ff;outline-offset:-4px}
-@media(max-width:700px){:root{--bar:52px}.nav{gap:0;padding:0 2px;justify-content:space-between;font-size:clamp(13.5px,4.15vw,19px)}.nav a{padding:0 clamp(4px,1.55vw,12px) 3px}.nav .home{padding:0 2px 0 4px}.nav .home img{height:34px}}
+@media(max-width:700px){:root{--bar:52px}.nav{gap:0;padding:0 2px;justify-content:space-between;font-size:clamp(12.4px,3.88vw,19px)}.nav a{padding:0 clamp(3px,1.1vw,12px) 3px}.nav .home{padding:0 1px 0 3px}.nav .home img{height:clamp(29px,9vw,36px)}}
 @media print{.nav{display:none}}
