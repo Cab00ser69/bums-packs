@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS</title>
-<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 39 minigames with pixel logos, a card behind every game that explains how it goes, and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a line-up of silly villagers with a button to their lore page, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
+<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 40 minigames with pixel logos, a card behind every game that explains how it goes, and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a line-up of silly villagers with a button to their lore page, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Welcome home. Bums is its own kind of magic.">
 <meta name="robots" content="noindex">
@@ -60,7 +60,7 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .wall{list-style:none;padding:0;margin-block:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;text-align:center}
 .wall li{background:var(--ink);padding:18px 10px 18px;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 45%,var(--ink));font-size:18px;line-height:1.2;text-wrap:balance;transition:transform .12s;cursor:pointer}
 .wall b{display:block;font-weight:400;font-size:24px;line-height:1.1;color:var(--c);margin:10px 0 4px}
-.wall i{display:block;width:96px;height:96px;margin:auto;background:url(games.png?39) calc(var(--n)*-96px) 0/3744px 96px;image-rendering:pixelated}
+.wall i{display:block;width:96px;height:96px;margin:auto;background:url(games.png?40) calc(var(--n)*-96px) 0/3840px 96px;image-rendering:pixelated}
 .wall li:hover,.wall .on{transform:translateY(-5px);box-shadow:inset 0 0 0 4px var(--c)}
 .wall .on{background:#5a1a78}
 .wall .won{transform:scale(1.08);box-shadow:inset 0 0 0 4px var(--c),0 0 0 6px #fff;position:relative;z-index:1;background:#5a1a78}
@@ -78,7 +78,7 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .tab button{min-width:52px;height:48px;font-size:26px;color:#fff}
 .tab button:hover,.turn button:hover{background:#4a1460}
 .show{display:grid;place-items:center;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff47 0 12deg,transparent 12deg 24deg),var(--c);height:clamp(150px,30vw,210px);overflow:hidden}
-.show i{width:160px;height:160px;background:url(games.png?39) calc(var(--n)*-160px) 0/6240px 160px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #2c083a55)}
+.show i{width:160px;height:160px;background:url(games.png?40) calc(var(--n)*-160px) 0/6400px 160px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #2c083a55)}
 .show.pic{height:auto}.show img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
 #card.in .show i{animation:hey .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes hey{from{transform:scale(.3) rotate(-25deg)}}
@@ -95,7 +95,7 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .tale .f{margin-top:20px;grid-template-columns:auto minmax(0,1fr) auto}
 .turn{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 clamp(18px,4vw,34px) 26px}
 .turn button{background:var(--ink);color:#fff;padding:11px 12px 15px;min-height:52px;line-height:1.15}
-@media(max-width:700px){.bits span{font-size:16px}.show i{width:128px;height:128px;background-size:4992px 128px;background-position-x:calc(var(--n)*-128px)}.tale ol li{grid-template-columns:34px minmax(0,1fr);gap:12px}.tale ol li::before{height:34px;font-size:20px}.turn button{font-size:17px}.tale .f{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:700px){.bits span{font-size:16px}.show i{width:128px;height:128px;background-size:5120px 128px;background-position-x:calc(var(--n)*-128px)}.tale ol li{grid-template-columns:34px minmax(0,1fr);gap:12px}.tale ol li::before{height:34px;font-size:20px}.turn button{font-size:17px}.tale .f{grid-template-columns:minmax(0,1fr) auto}}
 
 /* one block */
 #one{max-width:1240px;margin:56px auto 0;display:flex;align-items:center;justify-content:center;gap:10px 34px}
@@ -213,7 +213,7 @@ footer small{font-size:15px}
 
 <section id="games">
   <h2>Bums is its own kind of magic</h2>
-  <p class="count"><b>39</b> games. Zero homework. Tap one!</p>
+  <p class="count"><b>40</b> games. Zero homework. Tap one!</p>
   <div class="stars">
     <figure data-g="hideseek" style="--c:#7cffcb"><img src="g-cake.jpg" loading="lazy" alt="A strawberry cake sitting on a purple path, which is really a hiding player"><figcaption><b><button aria-haspopup="dialog">Hide &amp; Seek</button></b><span>You are a cake. Stay calm.</span></figcaption></figure>
     <figure data-g="guesswho" style="--c:#8de1ff"><img src="g-sheep.jpg" loading="lazy" alt="A red sheep on a pedestal with rows of colorful sheep behind it"><figcaption><b><button aria-haspopup="dialog">Guess Who</button></b><span>Is it a sheep? Good start.</span></figcaption></figure>
@@ -234,6 +234,7 @@ footer small{font-size:15px}
     <li data-g="doodle" style="--c:#ff9be8"><i style="--n:34"></i><div><b><button aria-haspopup="dialog">Doodle Duel</button></b>It’s a cow. Obviously it’s a cow.</div></li>
     <li data-g="cheeseroll" style="--c:#ffc83d"><i style="--n:35"></i><div><b><button aria-haspopup="dialog">Great Cheese Roll</button></b>The cheese has a head start.</div></li>
     <li data-g="boogie" style="--c:#ff7ad9"><i style="--n:38"></i><div><b><button aria-haspopup="dialog">Boogie Bums</button></b>Left! Right! Other left!</div></li>
+    <li data-g="tugofwar" style="--c:#e8b878"><i style="--n:39"></i><div><b><button aria-haspopup="dialog">Tug of War</button></b>Somebody’s getting a bath.</div></li>
     <li data-g="monster" style="--c:#b58cff"><i style="--n:37"></i><div><b><button aria-haspopup="dialog">Three-Part Monster</button></b>You build the legs. No peeking.</div></li>
     <li data-g="domino" style="--c:#ff7ad9"><i style="--n:36"></i><div><b><button aria-haspopup="dialog">Domino Rally</button></b>Nobody sneeze.</div></li>
     <li data-g="glitterizer" style="--c:#ff9bff"><i style="--n:12"></i><div><b><button aria-haspopup="dialog">GLITTERizer</button></b>Every block is a surprise.</div></li>
