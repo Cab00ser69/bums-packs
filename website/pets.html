@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pets looking for a home</title>
+<meta name="claude:search" content="Pet adoption page of mcbums.net, a friends-only Minecraft server. Made-up wild creatures (Unicat, toast cat, baby dragon, cactus pup, phoenix hen and more), one of each in the whole world, and eight fluffy cats for everybody. Each card has a picture, a silly line and a button that copies the command to adopt it in the game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One Unicat. One toast cat. Zero refunds.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2c083a">
+<meta property="og:title" content="Pets looking for a home">
+<meta property="og:description" content="One Unicat. One toast cat. Zero refunds.">
+<meta property="og:image" content="https://mcbums.net/share-pets.jpg">
+<meta property="og:url" content="https://mcbums.net/pets">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="nav.css">
+<style>
+@font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2c083a;--cream:#fffaf0;--rust:#9a3d14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffb27a;color:var(--ink);font:400 20px/1.3 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;font-weight:400;list-style:none}
+img{display:block}
+.px img,.px{image-rendering:pixelated}
+:focus-visible{outline:4px solid #1b6fd0;outline-offset:2px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,14px)}
+/* the meadow */
+#top{position:relative;padding:clamp(30px,5vw,64px) 0 48px;background:linear-gradient(#7cc4f5,#bfe0f5 50%,#ffe3c0 90%);text-align:center;overflow:hidden}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:url(pets/grass.png) 50% 0/112px 56px;image-rendering:pixelated}
+h1{font:400 clamp(44px,9vw,104px)/.95 Lucky,Lilita,sans-serif;color:var(--cream);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink));padding-inline:10px;text-wrap:balance}
+.crew{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,34px);margin-top:clamp(20px,3vw,40px);padding-inline:12px}
+.crew img{height:auto;width:clamp(56px,14vw,170px)}
+.crew img:first-child{width:clamp(38px,9.4vw,112px)}
+.crew img:nth-child(2n){animation:hop 5s infinite}.crew img:nth-child(3n){animation:hop 7s 2s infinite}
+@keyframes hop{0%,90%,100%{transform:none}93%{transform:translateY(-10%)}96%{transform:none}98%{transform:translateY(-4%)}}
+/* how */
+.how{background:var(--ink);color:#fff;padding:26px 0 30px}
+.how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 30px;counter-reset:n}
+.how li{counter-increment:n;display:flex;gap:14px;align-items:center;font-size:clamp(19px,1.9vw,23px);line-height:1.2}
+.how li::before{content:counter(n);flex:none;width:48px;height:48px;display:grid;place-items:center;padding-bottom:3px;background:#ffc842;color:var(--ink);font-size:28px}
+/* the cards */
+main{padding-block:clamp(34px,5vw,60px) 64px}
+h2{font:400 clamp(34px,5.4vw,60px)/1 Lucky,Lilita,sans-serif;text-align:center;text-wrap:balance}
+.lead{font-size:clamp(20px,2.2vw,25px);line-height:1.25;text-align:center;max-width:31em;margin:12px auto 0;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:22px;margin:32px 0 74px}
+#wild .cards{grid-template-columns:repeat(5,1fr)}#fluff .cards{grid-template-columns:repeat(4,1fr);margin-bottom:0}
+.cards li{display:flex;flex-direction:column;text-align:center;background:var(--cream);box-shadow:0 0 0 5px var(--ink);scroll-margin-top:calc(var(--bar) + 16px)}
+.pic{height:210px;display:grid;place-items:end center;padding:16px 14px 14px;background:linear-gradient(color-mix(in srgb,var(--c) 38%,#fff) 78%,color-mix(in srgb,var(--c) 72%,#5a3a68) 78%);border-bottom:5px solid var(--ink);overflow:hidden}
+.pic img{width:auto;height:auto;max-width:100%;max-height:176px;transition:transform .15s}
+li:hover .pic img{transform:translateY(-6px)}
+h3{font:400 28px/1 Lucky,Lilita,sans-serif;margin:18px 12px 0;text-wrap:balance}
+.cards p{line-height:1.25;margin:8px 14px 16px;text-wrap:balance}
+button{margin-top:auto;font:inherit;border:0;border-top:5px solid var(--ink);background:#ffc842;color:var(--ink);cursor:pointer;padding:10px 8px 13px;touch-action:manipulation}
+button b{display:block;font-weight:400;font-size:23px;line-height:1.15}
+button span{display:block;font:600 14px/1.3 ui-monospace,Menlo,Consolas,monospace}
+button:hover{background:#ffdc7c}
+button.got{background:#8ee07a}
+footer{background:var(--ink);color:#ffeab0;padding:44px 16px 54px;text-align:center;font-size:clamp(22px,3vw,30px);line-height:1.2;text-wrap:balance}
+#say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);background:var(--ink);color:#fff;box-shadow:0 0 0 4px #ffc842;padding:13px 20px 16px;text-align:center;z-index:9}
+#say:empty{display:none}
+@media(max-width:1080px){#wild .cards,#fluff .cards{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}}
+@media(max-width:700px){.how ol{grid-template-columns:1fr}}
+@media(max-width:520px){
+#wild .cards,#fluff .cards{grid-template-columns:1fr 1fr;gap:16px 14px}
+.pic{height:150px;padding:12px 8px 10px}.pic img{max-height:124px}
+h3{font-size:23px;margin-inline:6px}.cards p{font-size:17px;margin-inline:8px}button b{font-size:20px}button span{font-size:11.5px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="mcbums.net">
+  <a class="home" href="/"><img src="logo.webp" width="711" height="564" alt="Home"></a>
+  <a href="/#games" style="--c:#ff9a50">Games</a>
+  <a href="/#world" style="--c:#ffe04a">World</a>
+  <a href="lore" style="--c:#7dc0ff">Lore</a>
+  <a href="pets" style="--c:#ff9ecb" aria-current="page">Pets</a>
+  <a href="/#join" style="--c:#ff8a8a">Join</a>
+  <a href="/#packs" style="--c:#d9a3ff">Packs</a>
+  <a href="commands" style="--c:#9bff6b">Commands</a>
+</nav>
+<header id="top">
+  <h1>Take somebody home</h1>
+  <div class="crew px"><img src="pets/pineapple.webp" width="226" height="417" alt=""><img src="pets/dragon.webp" width="297" height="385" alt=""><img src="pets/unicat.webp" width="321" height="333" alt=""><img src="pets/disco.webp" width="310" height="350" alt=""><img src="pets/toast.webp" width="320" height="284" alt=""></div>
+</header>
+<section class="how" aria-label="How it works"><ol class="w">
+  <li>Fall in love. Happens fast.</li>
+  <li>Tap the button. It copies a few words.</li>
+  <li>Paste them in the game’s chat. Give it a name!</li>
+</ol></section>
+<main class="w">
+ <section id="wild">
+  <h2>One of a kind</h2>
+  <p class="lead">Nobody knows where they come from. There’s only one of each in the whole world, and everybody may claim one. Somebody beat you to it? New ones keep wandering in.</p>
+  <ul class="cards">
+   <li id="unicat" style="--c:#FFB8F0"><div class="pic px"><img src="pets/unicat.webp" width="321" height="333" loading="lazy" alt=""></div><h3>Unicat</h3><p>Half unicorn, half cat, and completely sure of it.</p><button data-c="/pets adopt wild unicat"><b>Claim it</b><span>/pets adopt wild unicat</span></button></li>
+   <li id="space" style="--c:#B9A0FF"><div class="pic px"><img src="pets/space.webp" width="321" height="324" loading="lazy" alt=""></div><h3>Space cat</h3><p>Came for the moon milk, stayed for the boxes.</p><button data-c="/pets adopt wild space"><b>Claim it</b><span>/pets adopt wild space</span></button></li>
+   <li id="melon" style="--c:#FF8088"><div class="pic px"><img src="pets/melon.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Melon cat</h3><p>Sweet, juicy, and full of seeds. Doesn’t like picnics.</p><button data-c="/pets adopt wild melon"><b>Claim it</b><span>/pets adopt wild melon</span></button></li>
+   <li id="toast" style="--c:#FFD27A"><div class="pic px"><img src="pets/toast.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Toast cat</h3><p>Always lands butter side up.</p><button data-c="/pets adopt wild toast"><b>Claim it</b><span>/pets adopt wild toast</span></button></li>
+   <li id="dragon" style="--c:#5CE0C0"><div class="pic px"><img src="pets/dragon.webp" width="297" height="385" loading="lazy" alt=""></div><h3>Baby dragon</h3><p>Can’t breathe fire yet. Very proud of the smoke.</p><button data-c="/pets adopt wild dragon"><b>Claim it</b><span>/pets adopt wild dragon</span></button></li>
+   <li id="cactus" style="--c:#8ED878"><div class="pic px"><img src="pets/cactus.webp" width="318" height="350" loading="lazy" alt=""></div><h3>Cactus pup</h3><p>Free hugs. Ouch. Free hugs.</p><button data-c="/pets adopt wild cactus"><b>Claim it</b><span>/pets adopt wild cactus</span></button></li>
+   <li id="thunder" style="--c:#FFE94A"><div class="pic px"><img src="pets/thunder.webp" width="304" height="439" loading="lazy" alt=""></div><h3>Thunder pup</h3><p>Brings its own weather. Afraid of the vacuum cleaner.</p><button data-c="/pets adopt wild thunder"><b>Claim it</b><span>/pets adopt wild thunder</span></button></li>
+   <li id="disco" style="--c:#FF8AD0"><div class="pic px"><img src="pets/disco.webp" width="310" height="350" loading="lazy" alt=""></div><h3>Disco dog</h3><p>It’s always Saturday night somewhere.</p><button data-c="/pets adopt wild disco"><b>Claim it</b><span>/pets adopt wild disco</span></button></li>
+   <li id="pineapple" style="--c:#FFCE42"><div class="pic px"><img src="pets/pineapple.webp" width="226" height="417" loading="lazy" alt=""></div><h3>Pineapple hen</h3><p>Does she belong on pizza? She’d rather not say.</p><button data-c="/pets adopt wild pineapple"><b>Claim it</b><span>/pets adopt wild pineapple</span></button></li>
+   <li id="phoenix" style="--c:#FF8A3C"><div class="pic px"><img src="pets/phoenix.webp" width="226" height="419" loading="lazy" alt=""></div><h3>Phoenix hen</h3><p>Goes up in flames when breakfast is late.</p><button data-c="/pets adopt wild phoenix"><b>Claim it</b><span>/pets adopt wild phoenix</span></button></li>
+  </ul>
+ </section>
+ <section id="fluff">
+  <h2>Fluff for everybody</h2>
+  <p class="lead">These never run out. You can have two, on top of your wild one.</p>
+  <ul class="cards">
+   <li id="snow" style="--c:#FFFFFF"><div class="pic px"><img src="pets/snow.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Snow</h3><p>One eye like the sky, one like honey.</p><button data-c="/pets adopt fluffy snow"><b>Take me home</b><span>/pets adopt fluffy snow</span></button></li>
+   <li id="cream" style="--c:#FFE6BE"><div class="pic px"><img src="pets/cream.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Vanilla</h3><p>Vanilla pudding with a purr in it.</p><button data-c="/pets adopt fluffy cream"><b>Take me home</b><span>/pets adopt fluffy cream</span></button></li>
+   <li id="ginger" style="--c:#FFB36B"><div class="pic px"><img src="pets/ginger.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Ginger</h3><p>A lion, but one that fits on your lap.</p><button data-c="/pets adopt fluffy ginger"><b>Take me home</b><span>/pets adopt fluffy ginger</span></button></li>
+   <li id="silver" style="--c:#D6DEEA"><div class="pic px"><img src="pets/silver.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Silver</h3><p>Moonlight with green eyes.</p><button data-c="/pets adopt fluffy silver"><b>Take me home</b><span>/pets adopt fluffy silver</span></button></li>
+   <li id="cocoa" style="--c:#D9A27A"><div class="pic px"><img src="pets/cocoa.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Cocoa</h3><p>Hot chocolate. Please don’t drink.</p><button data-c="/pets adopt fluffy cocoa"><b>Take me home</b><span>/pets adopt fluffy cocoa</span></button></li>
+   <li id="calico" style="--c:#FFC98C"><div class="pic px"><img src="pets/calico.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Calico</h3><p>Couldn’t decide on a color, so took them all.</p><button data-c="/pets adopt fluffy calico"><b>Take me home</b><span>/pets adopt fluffy calico</span></button></li>
+   <li id="lilac" style="--c:#D9C4E2"><div class="pic px"><img src="pets/lilac.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Lilac</h3><p>Soft as a lilac bush, and naps under one.</p><button data-c="/pets adopt fluffy lilac"><b>Take me home</b><span>/pets adopt fluffy lilac</span></button></li>
+   <li id="candy" style="--c:#FFB8DC"><div class="pic px"><img src="pets/candy.webp" width="320" height="284" loading="lazy" alt=""></div><h3>Cotton candy</h3><p>Pink in front, blue behind, sugar all over.</p><button data-c="/pets adopt fluffy candy"><b>Take me home</b><span>/pets adopt fluffy candy</span></button></li>
+  </ul>
+ </section>
+</main>
+<footer>They follow you, do tricks and wear hats.<br>What more could you want?</footer>
+<div id="say" role="status"></div>
+<script>
+{
+const say=document.querySelector('#say');let t;
+for(const b of document.querySelectorAll('button'))b.onclick=async()=>{
+  let ok=true;try{await navigator.clipboard.writeText(b.dataset.c)}catch{ok=false}
+  say.textContent=ok?'Copied! Now paste it in the game’s chat.':'Type this in the game’s chat: '+b.dataset.c;
+  b.classList.toggle('got',ok);clearTimeout(t);t=setTimeout(()=>{say.textContent='';b.classList.remove('got')},5000);
+};
+}
+</script>
+</body>
+</html>
