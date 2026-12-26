@@ -67,6 +67,7 @@ main{padding-block:44px 70px;min-height:60vh}
 .head .px{width:96px;height:96px;margin:0;flex:none}
 .head h2{font:400 clamp(36px,6vw,60px)/1 Lucky,Lilita,sans-serif;color:var(--c)}
 .head p{font-size:22px;margin-top:6px}
+.head .where{font-size:17px;opacity:.85}.where b{color:var(--c)}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .list h3{grid-column:1/-1;font-size:27px;color:var(--pale);margin-top:20px}
 .cmd{background:var(--ink)}
@@ -164,7 +165,7 @@ const row=(c,open,subs=c[2])=>{const o=c.find(x=>x&&x.t)||{}, id='s'+n++, cmd=c[
  return `<div class="cmd${open&&more?' open':''}"><button class="top" ${more?`aria-expanded="${!!open}" aria-controls="${id}"`:`data-c="${esc(c[0])}"`}>${o.t?`<i style="--g:${o.g}"></i>`:''}<div><b>${name}${tag(c[3])}</b>${esc(c[1])}</div><em>${more?(open?'Close':'More'):'Copy'}</em></button>${more?`<div class="subs" id="${id}"${open?'':' hidden'}>${cmd?sub([c[0],'The main one. Start here',c[3]]):''}${subs.map(sub).join('')}</div>`:''}</div>`};
 const home=()=>`<h2 class="sec">Or pick something fun</h2><nav class="tiles">${SECTIONS.map(s=>`<a href="#${s.id}" style="--c:${s.c}">${img(s)}<b>${s.n}</b><span>${s.s}</span></a>`).join('')}</nav>`;
 const one=s=>`<nav class="bar" aria-label="Sections"><a href="#top">All</a>${SECTIONS.map(x=>`<a href="#${x.id}" style="--c:${x.c}"${x==s?' aria-current="page"':''}>${x.n}</a>`).join('')}</nav>
-<div style="--c:${s.c}"><div class="head">${img(s)}<div><h2>${s.n}</h2><p>${s.s}</p></div></div><div class="list">${s.cmds.map(c=>typeof c=='string'?`<h3>${esc(c.slice(1))}</h3>`:row(c)).join('')}</div></div>
+<div style="--c:${s.c}"><div class="head">${img(s)}<div><h2>${s.n}</h2><p>${s.s}</p><p class="where">In the game: right-click your compass, then <b>${s.where}</b></p></div></div><div class="list">${s.cmds.map(c=>typeof c=='string'?`<h3>${esc(c.slice(1))}</h3>`:row(c)).join('')}</div></div>
 <p class="how">Tap a command to copy it. Blue words are yours to fill in.</p><a class="back" href="#top">Everything else</a>`;
 const find=t=>{const w=t.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean), hit=x=>{const t=' '+x.toLowerCase().replace(/[^a-z0-9]+/g,' ');return w.every(k=>t.includes(' '+k))}, seen=new Set(); let h='',k=0;
  for(const s of SECTIONS){let r='';for(const c of s.cmds){if(typeof c=='string'||seen.has(c[0]))continue;const o=c.find(x=>x&&x.t)||{}, me=hit(c[0]+' '+c[1]+' '+(o.t||'')), some=(c[2]||[]).filter(b=>typeof b!='string'&&hit(c[0]+' '+(o.t||'')+' '+b[0]+' '+b[1]));
