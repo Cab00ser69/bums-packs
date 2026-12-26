@@ -84,6 +84,7 @@ dialog.in .stamp{animation:thump .3s .28s cubic-bezier(.3,0,.6,1) both}
 footer{padding:50px 16px 60px;text-align:center;color:#d9ccff}
 footer p{font-size:clamp(22px,3vw,30px);color:var(--pale);text-wrap:balance;margin-bottom:12px}
 .bit{position:fixed;left:0;top:0;pointer-events:none;z-index:9}
+#tales dl{grid-template-columns:minmax(0,1fr)}
 @media(max-width:1000px){.log{grid-column:1/-1}}
 @media(max-width:700px){
 .cards{grid-template-columns:1fr 1fr;gap:14px}.card b{font-size:20px}.card em{font-size:16px}
@@ -133,6 +134,10 @@ const split=n=>{const m=n.match(/^(.+?),? (the .+|Keeper .+|Life .+)$/);return m
 /* ---- the drawers ---- */
 $('#files').insertAdjacentHTML('beforeend',DRAWERS.map(([t,c,line,list,log])=>`<section class="drawer" style="--c:${c}"><h2>${t}</h2><p>${line}</p><div class="cards">${
  list.map(p=>{const[a,b]=split(p[1]);return `<button class="card" data-id="${p[0]}" aria-haspopup="dialog">${mug({id:p[0]},1)}<b>${a}</b><em>${b}</em></button>`}).join('')}${log?`<div class="log"><h3>${log[0]}</h3><dl>${log[1].map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl></div>`:''}</div></section>`).join(''));
+
+/* ---- what friends told ---- */
+$('#files').insertAdjacentHTML('beforeend',`<section class="drawer" id="tales" style="--c:#ffb3f0"><h2>Tall tales</h2><p>Told by friends. Sally only does the filing.</p><div class="log"><h3>Know something Sally doesn't?</h3><dl><dt>/tales</dt><dd>Type it in the game and tell us a story about anybody in town. True, or nearly.</dd></dl></div></section>`);
+for(const [who,words] of TALES)for(const [tag,x] of [['dt',who],['dd',words]]){const e=document.createElement(tag);e.textContent=x;$('#tales dl').append(e)}
 
 /* ---- one file ---- */
 const box=$('#file'); let at=0, from;
