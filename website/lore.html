@@ -137,7 +137,8 @@ $('#files').insertAdjacentHTML('beforeend',DRAWERS.map(([t,c,line,list,log])=>`<
 
 /* ---- what friends told ---- */
 $('#files').insertAdjacentHTML('beforeend',`<section class="drawer" id="tales" style="--c:#ffb3f0"><h2>Tall tales</h2><p>Told by friends. Sally only does the filing.</p><div class="log"><h3>Know something Sally doesn't?</h3><dl><dt>/tales</dt><dd>Type it in the game and tell us a story about anybody in town. True, or nearly.</dd></dl></div></section>`);
-for(const [who,words] of TALES)for(const [tag,x] of [['dt',who],['dd',words]]){const e=document.createElement(tag);e.textContent=x;$('#tales dl').append(e)}
+/* a browser may still have a lore-data.js from before TALES */
+for(const [who,words] of typeof TALES==='undefined'?[]:TALES)for(const [tag,x] of [['dt',who],['dd',words]]){const e=document.createElement(tag);e.textContent=x;$('#tales dl').append(e)}
 
 /* ---- one file ---- */
 const box=$('#file'); let at=0, from;
