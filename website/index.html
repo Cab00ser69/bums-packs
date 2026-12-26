@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS</title>
-<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 39 minigames with pixel logos and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a line-up of silly villagers with a button to their lore page, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
+<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. An arcade wall of its 39 minigames with pixel logos, a card behind every game that explains how it goes, and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a line-up of silly villagers with a button to their lore page, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Welcome home. Bums is its own kind of magic.">
 <meta name="robots" content="noindex">
@@ -64,6 +64,38 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .wall li:hover,.wall .on{transform:translateY(-5px);box-shadow:inset 0 0 0 4px var(--c)}
 .wall .on{background:#5a1a78}
 .wall .won{transform:scale(1.08);box-shadow:inset 0 0 0 4px var(--c),0 0 0 6px #fff;position:relative;z-index:1;background:#5a1a78}
+
+.wall li{position:relative}
+.stars button::after,.wall button::after{content:"";position:absolute;inset:0}
+.stars figure{cursor:pointer}
+.stars button:focus-visible,.wall button:focus-visible{outline:0}
+.stars button:focus-visible::after,.wall button:focus-visible::after{outline:4px solid #6ad2ff;outline-offset:4px}
+
+/* the card behind a game */
+#card{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;padding:0;background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink),0 0 0 12px var(--c);overflow:hidden auto;overscroll-behavior:contain}
+#card::backdrop{background:#14021ccc}
+.tab{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--ink);color:var(--c);padding:4px 4px 4px 20px;font-size:20px}
+.tab button{min-width:52px;height:48px;font-size:26px;color:#fff}
+.tab button:hover,.turn button:hover{background:#4a1460}
+.show{display:grid;place-items:center;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff47 0 12deg,transparent 12deg 24deg),var(--c);height:clamp(150px,30vw,210px);overflow:hidden}
+.show i{width:160px;height:160px;background:url(games.png?39) calc(var(--n)*-160px) 0/6240px 160px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #2c083a55)}
+.show.pic{height:auto}.show img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+#card.in .show i{animation:hey .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hey{from{transform:scale(.3) rotate(-25deg)}}
+.tale{padding:22px clamp(18px,4vw,34px) 26px}
+.tale h3{font:400 clamp(34px,6vw,50px)/1 Lucky,Lilita,sans-serif;text-wrap:balance}
+.joke{font-size:clamp(20px,2.8vw,24px);line-height:1.2;color:#7a3b90;margin-top:4px}
+.bits{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bits span{background:color-mix(in srgb,var(--c) 55%,#fff);padding:4px 12px 6px;font-size:18px;line-height:1.2}
+.tale ol{list-style:none;counter-reset:s;margin:20px 0 0;padding:0;display:grid;gap:14px;font-size:clamp(20px,2.7vw,23px);line-height:1.25}
+.tale ol li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center}
+.tale ol li::before{content:counter(s);background:var(--ink);color:var(--c);height:40px;display:grid;place-items:center;font-size:24px;line-height:1;padding-bottom:3px}
+.solo{margin-top:18px;font-size:20px;line-height:1.25;color:#5a3c68}
+.solo b{font-weight:400;color:var(--ink)}
+.tale .f{margin-top:20px;grid-template-columns:auto minmax(0,1fr) auto}
+.turn{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 clamp(18px,4vw,34px) 26px}
+.turn button{background:var(--ink);color:#fff;padding:11px 12px 15px;min-height:52px;line-height:1.15}
+@media(max-width:700px){.bits span{font-size:16px}.show i{width:128px;height:128px;background-size:4992px 128px;background-position-x:calc(var(--n)*-128px)}.tale ol li{grid-template-columns:34px minmax(0,1fr);gap:12px}.tale ol li::before{height:34px;font-size:20px}.turn button{font-size:17px}.tale .f{grid-template-columns:minmax(0,1fr) auto}}
 
 /* one block */
 #one{max-width:1240px;margin:56px auto 0;display:flex;align-items:center;justify-content:center;gap:10px 34px}
@@ -181,52 +213,53 @@ footer small{font-size:15px}
 
 <section id="games">
   <h2>Bums is its own kind of magic</h2>
-  <p class="count"><b>39</b> games. Zero homework.</p>
+  <p class="count"><b>39</b> games. Zero homework. Tap one!</p>
   <div class="stars">
-    <figure><img src="g-cake.jpg" loading="lazy" alt="A strawberry cake sitting on a purple path, which is really a hiding player"><figcaption><b>Hide &amp; Seek</b>You are a cake. Stay calm.</figcaption></figure>
-    <figure><img src="g-sheep.jpg" loading="lazy" alt="A red sheep on a pedestal with rows of colorful sheep behind it"><figcaption><b>Guess Who</b>Is it a sheep? Good start.</figcaption></figure>
-    <figure><img src="g-sharky.jpg" loading="lazy" alt="A blue shark in a green cap lining up a shot on a pool table"><figcaption><b>Pool</b>Sharky hustles. Look at that hat.</figcaption></figure>
-    <figure><img src="g-race1.jpg" loading="lazy" alt="A toy racetrack looping past giant building bricks and a giant pencil"><figcaption><b>Little Racers</b>Tiny cars. Enormous feelings.</figcaption></figure>
-    <figure><img src="g-lucky.jpg" loading="lazy" alt="A ring of small pink islands in the sky, each with a lucky block house"><figcaption><b>Lucky Lands</b>Open the box. Regret nothing.</figcaption></figure>
-    <figure><img src="g-wheel.jpg" loading="lazy" alt="A giant rainbow prize wheel with BUMS in the middle"><figcaption><b>Big Wheel</b>Come on, come on, come ON.</figcaption></figure>
+    <figure data-g="hideseek" style="--c:#7cffcb"><img src="g-cake.jpg" loading="lazy" alt="A strawberry cake sitting on a purple path, which is really a hiding player"><figcaption><b><button aria-haspopup="dialog">Hide &amp; Seek</button></b><span>You are a cake. Stay calm.</span></figcaption></figure>
+    <figure data-g="guesswho" style="--c:#8de1ff"><img src="g-sheep.jpg" loading="lazy" alt="A red sheep on a pedestal with rows of colorful sheep behind it"><figcaption><b><button aria-haspopup="dialog">Guess Who</button></b><span>Is it a sheep? Good start.</span></figcaption></figure>
+    <figure data-g="pool" style="--c:#7fe6a6"><img src="g-sharky.jpg" loading="lazy" alt="A blue shark in a green cap lining up a shot on a pool table"><figcaption><b><button aria-haspopup="dialog">Pool</button></b><span>Sharky hustles. Look at that hat.</span></figcaption></figure>
+    <figure data-g="littleracers" style="--c:#ff9f43"><img src="g-race1.jpg" loading="lazy" alt="A toy racetrack looping past giant building bricks and a giant pencil"><figcaption><b><button aria-haspopup="dialog">Little Racers</button></b><span>Tiny cars. Enormous feelings.</span></figcaption></figure>
+    <figure data-g="luckylands" style="--c:#ffc21f"><img src="g-lucky.jpg" loading="lazy" alt="A ring of small pink islands in the sky, each with a lucky block house"><figcaption><b><button aria-haspopup="dialog">Lucky Lands</button></b><span>Open the box. Regret nothing.</span></figcaption></figure>
+    <figure data-g="wheel" style="--c:#ff9bff"><img src="g-wheel.jpg" loading="lazy" alt="A giant rainbow prize wheel with BUMS in the middle"><figcaption><b><button aria-haspopup="dialog">Big Wheel</button></b><span>Come on, come on, come ON.</span></figcaption></figure>
   </div>
   <button id="pick">Pick one for me!</button>
   <ul class="wall">
-    <li style="--c:#ff7a70"><i style="--n:0"></i><div><b>Lob Wars</b>Lob it. Duck. Repeat.</div></li>
-    <li style="--c:#b5e655"><i style="--n:1"></i><div><b>Bums on a Stick</b>You. A stick. The sky.</div></li>
-    <li style="--c:#ff8ad4"><i style="--n:15"></i><div><b>CABoodle</b>All hail the Big Cheese.</div></li>
-    <li style="--c:#ffa64d"><i style="--n:5"></i><div><b>Hot Potato</b>Not it! Not it! Not it!</div></li>
-    <li style="--c:#ffb347"><i style="--n:31"></i><div><b>Hungry Games</b>You are standing on dessert.</div></li>
-    <li style="--c:#ffc83d"><i style="--n:32"></i><div><b>Bums on Brooms</b>The bean is gassy. Aim for the potty.</div></li>
-    <li style="--c:#8cff5a"><i style="--n:33"></i><div><b>BUMS Golf</b>Please move the sheep. Please.</div></li>
-    <li style="--c:#ff9be8"><i style="--n:34"></i><div><b>Doodle Duel</b>It’s a cow. Obviously it’s a cow.</div></li>
-    <li style="--c:#ffc83d"><i style="--n:35"></i><div><b>Great Cheese Roll</b>The cheese has a head start.</div></li>
-    <li style="--c:#ff7ad9"><i style="--n:38"></i><div><b>Boogie Bums</b>Left! Right! Other left!</div></li>
-    <li style="--c:#b58cff"><i style="--n:37"></i><div><b>Three-Part Monster</b>You build the legs. No peeking.</div></li>
-    <li style="--c:#ff7ad9"><i style="--n:36"></i><div><b>Domino Rally</b>Nobody sneeze.</div></li>
-    <li style="--c:#ff9bff"><i style="--n:12"></i><div><b>GLITTERizer</b>Every block is a surprise.</div></li>
-    <li style="--c:#d3dae6"><i style="--n:16"></i><div><b>Chromefall</b>Guard the castle. Bring snacks.</div></li>
-    <li style="--c:#cba3ff"><i style="--n:13"></i><div><b>Werewolf</b>It’s not me. It’s so not me.</div></li>
-    <li style="--c:#ff9a50"><i style="--n:6"></i><div><b>Floor is Lava</b>You trained for this at home.</div></li>
-    <li style="--c:#ffc062"><i style="--n:14"></i><div><b>Build Battle</b>That is clearly a horse.</div></li>
-    <li style="--c:#ff9468"><i style="--n:20"></i><div><b>Panic Parkour</b>Do not look down. Oh no.</div></li>
-    <li style="--c:#ff8080"><i style="--n:11"></i><div><b>Manhunt</b>Run now. Plan later.</div></li>
-    <li style="--c:#cff4ff"><i style="--n:3"></i><div><b>Spleef Chaos</b>Who needs a floor?</div></li>
-    <li style="--c:#ffd700"><i style="--n:2"></i><div><b>Lucky Bums</b>Stand on luck. Hope hard.</div></li>
-    <li style="--c:#ffd98a"><i style="--n:7"></i><div><b>King of the Pillar</b>Nice crown. Mine now.</div></li>
-    <li style="--c:#ff7a70"><i style="--n:4"></i><div><b>TNT Run</b>Stop and you drop.</div></li>
-    <li style="--c:#7dc0ff"><i style="--n:9"></i><div><b>Battleship</b>Your bathtub, but giant.</div></li>
-    <li style="--c:#9bff6b"><i style="--n:19"></i><div><b>Parkour</b>Hop hop hop hop splat.</div></li>
-    <li style="--c:#ffe066"><i style="--n:18"></i><div><b>Connect 4</b>You did not see that coming.</div></li>
-    <li style="--c:#ffd98a"><i style="--n:10"></i><div><b>Mancala</b>Very calm. Very sneaky.</div></li>
-    <li style="--c:#ffe04a"><i style="--n:29"></i><div><b>Duck Derby</b>Believe in your duck.</div></li>
-    <li style="--c:#8fdcff"><i style="--n:28"></i><div><b>Plinko</b>Plink. Plink. Plink. Yay!</div></li>
-    <li style="--c:#d9a3ff"><i style="--n:26"></i><div><b>Slots</b>Three sharks? THREE SHARKS!</div></li>
-    <li style="--c:#d9a3ff"><i style="--n:23"></i><div><b>21</b>One more card. Uh oh.</div></li>
-    <li style="--c:#7fe6a6"><i style="--n:24"></i><div><b>Texas Hold’em</b>Best poker face: a penguin.</div></li>
-    <li style="--c:#ff948c"><i style="--n:25"></i><div><b>Roulette</b>Pretend coins. Real gasps.</div></li>
+    <li data-g="lobwars" style="--c:#ff7a70"><i style="--n:0"></i><div><b><button aria-haspopup="dialog">Lob Wars</button></b>Lob it. Duck. Repeat.</div></li>
+    <li data-g="stick" style="--c:#b5e655"><i style="--n:1"></i><div><b><button aria-haspopup="dialog">Bums on a Stick</button></b>You. A stick. The sky.</div></li>
+    <li data-g="caboodle" style="--c:#ff8ad4"><i style="--n:15"></i><div><b><button aria-haspopup="dialog">CABoodle</button></b>All hail the Big Cheese.</div></li>
+    <li data-g="hotpotato" style="--c:#ffa64d"><i style="--n:5"></i><div><b><button aria-haspopup="dialog">Hot Potato</button></b>Not it! Not it! Not it!</div></li>
+    <li data-g="hungrygames" style="--c:#ffb347"><i style="--n:31"></i><div><b><button aria-haspopup="dialog">Hungry Games</button></b>You are standing on dessert.</div></li>
+    <li data-g="broomball" style="--c:#ffc83d"><i style="--n:32"></i><div><b><button aria-haspopup="dialog">Bums on Brooms</button></b>The bean is gassy. Aim for the potty.</div></li>
+    <li data-g="golf" style="--c:#8cff5a"><i style="--n:33"></i><div><b><button aria-haspopup="dialog">BUMS Golf</button></b>Please move the sheep. Please.</div></li>
+    <li data-g="doodle" style="--c:#ff9be8"><i style="--n:34"></i><div><b><button aria-haspopup="dialog">Doodle Duel</button></b>It’s a cow. Obviously it’s a cow.</div></li>
+    <li data-g="cheeseroll" style="--c:#ffc83d"><i style="--n:35"></i><div><b><button aria-haspopup="dialog">Great Cheese Roll</button></b>The cheese has a head start.</div></li>
+    <li data-g="boogie" style="--c:#ff7ad9"><i style="--n:38"></i><div><b><button aria-haspopup="dialog">Boogie Bums</button></b>Left! Right! Other left!</div></li>
+    <li data-g="monster" style="--c:#b58cff"><i style="--n:37"></i><div><b><button aria-haspopup="dialog">Three-Part Monster</button></b>You build the legs. No peeking.</div></li>
+    <li data-g="domino" style="--c:#ff7ad9"><i style="--n:36"></i><div><b><button aria-haspopup="dialog">Domino Rally</button></b>Nobody sneeze.</div></li>
+    <li data-g="glitterizer" style="--c:#ff9bff"><i style="--n:12"></i><div><b><button aria-haspopup="dialog">GLITTERizer</button></b>Every block is a surprise.</div></li>
+    <li data-g="chromefall" style="--c:#d3dae6"><i style="--n:16"></i><div><b><button aria-haspopup="dialog">Chromefall</button></b>Guard the castle. Bring snacks.</div></li>
+    <li data-g="werewolf" style="--c:#cba3ff"><i style="--n:13"></i><div><b><button aria-haspopup="dialog">Werewolf</button></b>It’s not me. It’s so not me.</div></li>
+    <li data-g="lavafloor" style="--c:#ff9a50"><i style="--n:6"></i><div><b><button aria-haspopup="dialog">Floor is Lava</button></b>You trained for this at home.</div></li>
+    <li data-g="buildbattle" style="--c:#ffc062"><i style="--n:14"></i><div><b><button aria-haspopup="dialog">Build Battle</button></b>That is clearly a horse.</div></li>
+    <li data-g="panicparkour" style="--c:#ff9468"><i style="--n:20"></i><div><b><button aria-haspopup="dialog">Panic Parkour</button></b>Do not look down. Oh no.</div></li>
+    <li data-g="manhunt" style="--c:#ff8080"><i style="--n:11"></i><div><b><button aria-haspopup="dialog">Manhunt</button></b>Run now. Plan later.</div></li>
+    <li data-g="spleef" style="--c:#cff4ff"><i style="--n:3"></i><div><b><button aria-haspopup="dialog">Spleef Chaos</button></b>Who needs a floor?</div></li>
+    <li data-g="luckybums" style="--c:#ffd700"><i style="--n:2"></i><div><b><button aria-haspopup="dialog">Lucky Bums</button></b>Stand on luck. Hope hard.</div></li>
+    <li data-g="kingpillar" style="--c:#ffd98a"><i style="--n:7"></i><div><b><button aria-haspopup="dialog">King of the Pillar</button></b>Nice crown. Mine now.</div></li>
+    <li data-g="tntrun" style="--c:#ff7a70"><i style="--n:4"></i><div><b><button aria-haspopup="dialog">TNT Run</button></b>Stop and you drop.</div></li>
+    <li data-g="battleship" style="--c:#7dc0ff"><i style="--n:9"></i><div><b><button aria-haspopup="dialog">Battleship</button></b>Your bathtub, but giant.</div></li>
+    <li data-g="parkour" style="--c:#9bff6b"><i style="--n:19"></i><div><b><button aria-haspopup="dialog">Parkour</button></b>Hop hop hop hop splat.</div></li>
+    <li data-g="connect4" style="--c:#ffe066"><i style="--n:18"></i><div><b><button aria-haspopup="dialog">Connect 4</button></b>You did not see that coming.</div></li>
+    <li data-g="mancala" style="--c:#ffd98a"><i style="--n:10"></i><div><b><button aria-haspopup="dialog">Mancala</button></b>Very calm. Very sneaky.</div></li>
+    <li data-g="derby" style="--c:#ffe04a"><i style="--n:29"></i><div><b><button aria-haspopup="dialog">Duck Derby</button></b>Believe in your duck.</div></li>
+    <li data-g="plinko" style="--c:#8fdcff"><i style="--n:28"></i><div><b><button aria-haspopup="dialog">Plinko</button></b>Plink. Plink. Plink. Yay!</div></li>
+    <li data-g="slots" style="--c:#d9a3ff"><i style="--n:26"></i><div><b><button aria-haspopup="dialog">Slots</button></b>Three sharks? THREE SHARKS!</div></li>
+    <li data-g="twentyone" style="--c:#d9a3ff"><i style="--n:23"></i><div><b><button aria-haspopup="dialog">21</button></b>One more card. Uh oh.</div></li>
+    <li data-g="holdem" style="--c:#7fe6a6"><i style="--n:24"></i><div><b><button aria-haspopup="dialog">Texas Hold’em</button></b>Best poker face: a penguin.</div></li>
+    <li data-g="roulette" style="--c:#ff948c"><i style="--n:25"></i><div><b><button aria-haspopup="dialog">Roulette</button></b>Pretend coins. Real gasps.</div></li>
   </ul>
 </section>
+<dialog id="card" aria-labelledby="gname"></dialog>
 
 <section id="world">
   <div class="pics">
@@ -309,6 +342,7 @@ footer small{font-size:15px}
   <small>Made with love and BUMS magic: friends, big ideas and a helpful AI, all together. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</small>
 </footer>
 
+<script src="games-data.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -348,7 +382,7 @@ function pop(x,y,cols,n=22){
   if(still)return;
   for(let i=0;i<n;i++){
     const b=document.createElement('i'), s=6+Math.random()*12|0, a=Math.random()*6.283, r=60+Math.random()*150;
-    b.className='bit'; b.style.cssText=`width:${s}px;height:${s}px;background:${cols[i%cols.length]}`; document.body.append(b);
+    b.className='bit'; b.style.cssText=`width:${s}px;height:${s}px;background:${cols[i%cols.length]}`; (card.open?card:document.body).append(b);
     const tx=x+Math.cos(a)*r, ty=y+Math.sin(a)*r;
     b.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${tx}px,${ty-50}px) rotate(120deg)`,offset:.45},{transform:`translate(${tx+Math.cos(a)*40}px,${ty+190}px) rotate(260deg)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.2,.7,.5,1)'}).onfinish=()=>b.remove();
   }
@@ -358,15 +392,45 @@ const party=RB.map(c=>`rgb(${c})`).concat('#fff');
 /* ---- the arcade ---- */
 const wall=[...document.querySelectorAll('.wall li')], go=$('#pick');
 const cheer=(li,n)=>{const r=li.getBoundingClientRect(),c=getComputedStyle(li).getPropertyValue('--c');pop(r.left+r.width/2,r.top+60,[c,'#fff',...party],n);if(!still)li.firstElementChild.animate([{transform:'none'},{transform:'translateY(-16px) rotate(-9deg)'},{transform:'rotate(7deg)'},{transform:'none'}],{duration:420,easing:'ease-out'})};
-for(const li of wall)li.addEventListener('click',()=>cheer(li,20));
+/* the card behind each game: its words are in games-data.js */
+const tiles=[...document.querySelectorAll('[data-g]')], card=$('#card'); let no=0;
+const nameOf=t=>t.querySelector('b').textContent;
+function tell(i){
+  no=(i+tiles.length)%tiles.length;
+  const t=tiles[no], [cmd,who,long,steps,solo]=GAMES[t.dataset.g], img=t.querySelector('img'), beside=d=>nameOf(tiles[(no+d+tiles.length)%tiles.length]);
+  const joke=img?t.querySelector('span').textContent:t.querySelector('div').lastChild.textContent;
+  card.style.setProperty('--c',t.style.getPropertyValue('--c'));
+  card.innerHTML=`<div class="tab"><span>Game ${no+1} of ${tiles.length}</span><button aria-label="Close">X</button></div>
+  ${img?`<div class="show pic"><img src="${img.getAttribute('src')}" alt="${img.alt}"></div>`:`<div class="show"><i style="${t.querySelector('i').getAttribute('style')}"></i></div>`}
+  <div class="tale"><h3 id="gname">${nameOf(t)}</h3><p class="joke">${joke}</p>
+  <div class="bits"><span>Players: ${who}</span>${long?`<span>About ${long}</span>`:''}</div>
+  <ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+  ${solo?`<p class="solo"><b>All by yourself?</b> ${solo}</p>`:''}
+  <div class="f"><label>Type this in the game</label><output>${cmd}</output><button data-copy="${cmd}">Copy</button></div></div>
+  <div class="turn"><button>← ${beside(-1)}</button><button>${beside(1)} →</button></div>`;
+  copier(card.querySelector('[data-copy]'));
+  const turns=card.querySelectorAll('.turn button');
+  card.querySelector('.tab button').onclick=()=>card.close();
+  turns.forEach((b,k)=>b.onclick=()=>{tell(no+(k?1:-1));card.querySelectorAll('.turn button')[k].focus({preventScroll:true})});
+  card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+  if(!card.open){card.showModal();document.documentElement.style.overflow='hidden'} card.scrollTop=0;
+  history.replaceState(null,'','#game-'+t.dataset.g);
+}
+card.addEventListener('close',()=>{document.documentElement.style.overflow='';history.replaceState(null,'',location.pathname);const t=tiles[no];t.querySelector('button').focus({preventScroll:true});t.scrollIntoView({block:'nearest'})});
+card.addEventListener('click',e=>{if(e.target===card)card.close()});
+card.addEventListener('keydown',e=>{if(e.key==='ArrowRight')tell(no+1);if(e.key==='ArrowLeft')tell(no-1)});
+tiles.forEach((t,i)=>t.addEventListener('click',()=>{clearTimeout(go.open);tell(i)}));
+/* mcbums.net/#game-golf opens a card straight away, and a game that isn't here shows the arcade. The game itself links here: keep the pattern */
+const byLink=()=>{const id=location.hash.toLowerCase().match(/^#game-(.*)/)?.[1];if(id==null)return;const i=tiles.findIndex(t=>t.dataset.g===id);i<0?$('#games').scrollIntoView():tell(i)}; addEventListener('hashchange',byLink);
 let spin=0;
 go.addEventListener('click',()=>{
-  if(spin)return; spin=1; wall.forEach(l=>l.classList.remove('won'));
+  if(spin)return; spin=1; clearTimeout(go.open); wall.forEach(l=>l.classList.remove('won'));
   let n=still?1:16, cur; const hop=()=>{
     cur?.classList.remove('on'); let nx; do nx=wall[Math.random()*wall.length|0]; while(nx===cur); cur=nx;
     if(--n>0){cur.classList.add('on');return setTimeout(hop,60+(16-n)**2*1.1)}
     cur.classList.add('won'); go.textContent=cur.querySelector('b').textContent+'!'; spin=0;
     cur.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'}); setTimeout(()=>cheer(cur,60),still?0:260);
+    go.open=setTimeout(()=>{if(!card.open)tell(tiles.indexOf(cur))},still?0:1500);
     clearTimeout(go.t); go.t=setTimeout(()=>go.textContent='Pick again!',2600);
   }; hop();
 });
@@ -379,13 +443,14 @@ const here=()=>{const y=innerHeight*.4, now=parts.filter(p=>p.getBoundingClientR
 addEventListener('scroll',here,{passive:true}); here();
 
 /* ---- copy buttons ---- */
-for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async e=>{
+const copier=b=>b.addEventListener('click',async e=>{
   const out=b.querySelector('span')||b, was=b.dataset.was??=out.textContent, r=b.getBoundingClientRect();
   let ok=true; try{await navigator.clipboard.writeText(b.dataset.copy)}catch{ok=false}
   out.textContent=ok?'Copied!':'Type it in';
   if(ok)pop(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,party,30);
   clearTimeout(b.t); b.t=setTimeout(()=>out.textContent=was,1800);
 });
+document.querySelectorAll('[data-copy]').forEach(copier); byLink();
 
 /* ---- the One Block: every texture is painted here ---- */
 const noise=(cols,extra)=>shade=>{
