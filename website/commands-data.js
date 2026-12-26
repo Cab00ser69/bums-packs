@@ -72,6 +72,7 @@ const SECTIONS=[
  ['/sparks','Light a candle a day in the town park. The seventh wakes the sky.',[['/sparks back','Back to where you were']]],
  ['/booth','Every sound we made, for your ears only.',[['/booth surprise','Any sound'],['/booth favorites','The ones you liked']]],
  ['/nap','Doze off. Friends can tuck you in.',[['/nap tuck NAME','Tuck somebody in'],['/nap off','Never by itself. /nap on brings it back']]],
+ ['/pets','Your own cats and dogs follow you. Click one and it stays put. Names are in the menu.',[['/pets adopt','No pet yet? Up to two are yours'],['/pets call','Everybody, come here!'],['/pets home','Home you go, all of you']]],
  ['/pet','Pet the animal in front of you.'],
  ['/birthday','Is it yours today? Press it, if you feel like it.',[['/birthday stop','End the party'],['/birthday back','Back to where you were']]],
  ['/emotes play NAME','Dance, wave, be silly.',[['/emotes stop','And stop']]],
