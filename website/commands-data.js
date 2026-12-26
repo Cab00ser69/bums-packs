@@ -66,6 +66,7 @@ const SECTIONS=[
  ['/chairs','Musical chairs. The music stops... SIT!',[['/chairs go','Don’t wait for more friends'],['/chairs leave','Out of the game'],['/chairs stop','Fold the chairs up']]],
  ['/pillow','Pillow fight! Alone? Wally the Wobbly Walrus gets up every time.',[['/pillow join','Join one close by'],['/pillow wally','Bonk the walrus'],['/pillow stop','All done'],['/pillow off','No pillows for me. /pillow on brings them back']]],
  ['/rps','Rock, paper, scissors with giant hands. The loser quacks.',[['/rps play NAME','Ask a friend'],['/rps dudley','Dudley the duck always has time'],['/rps hush','Stop my quacking'],['/rps off','Don’t ask me. /rps on for yes again']]],
+ ['/bingo','Nine silly things to do in half an hour. The first full row shouts BUMS!',[['/bingo alone','A card just for you'],['/bingo together','Ask everybody online'],['/bingo join','I’m in'],['/bingo go','Don’t wait any longer'],['/bingo leave','Put the card away']],'soon'],
  ['/choir','Tiny animals sing a song you know, right where you are.',[['/choir sing SONG','A song, please'],['/choir off','Quiet, just for you. /choir on brings it back']]],
  ['/bugle','A silly newspaper, new every morning.',[['/bugle take','Take one with you'],['/bugle town','Read it in town'],['/bugle ring','Paperboy sound, on or off'],['/bugle me','Keep my name out of the news']]],
  ['/pages','Tiny stories. Paige the Parrot drops them. Chase!',[['/pages off','No more flying pages. /pages on for yes']]],
