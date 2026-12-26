@@ -74,6 +74,7 @@ const SECTIONS=[
  ['/rps','Rock, paper, scissors with giant hands. The loser quacks.',[['/rps play NAME','Ask a friend'],['/rps dudley','Dudley the duck always has time'],['/rps hush','Stop my quacking'],['/rps off','Don’t ask me. /rps on for yes again']]],
  ['/bingo','Nine silly things to do in half an hour. The first full row shouts BUMS!',[['/bingo alone','A card just for you'],['/bingo together','Ask everybody online'],['/bingo join','I’m in'],['/bingo go','Don’t wait any longer'],['/bingo leave','Put the card away']]],
  ['/choir','Tiny animals sing a song you know, right where you are.',[['/choir sing SONG','A song, please'],['/choir off','Quiet, just for you. /choir on brings it back']]],
+ ['/band','Grab an instrument and play it with the number keys. It always sounds like a song.',[['/band play','A guitar, drums, a tuba... or a meowdolin'],['/band song','Pick the song for your band'],['/band stop','Put it away'],['/band off','Quiet, just for you. /band on brings it back']],'soon'],
  ['/bugle','A silly newspaper, new every morning.',[['/bugle take','Take one with you'],['/bugle town','Read it in town'],['/bugle ring','Paperboy sound, on or off'],['/bugle me','Keep my name out of the news']]],
  ['/pages','Tiny stories. Paige the Parrot drops them. Chase!',[['/pages off','No more flying pages. /pages on for yes']]],
  ['/sparks','Light a candle a day in the town park. The seventh wakes the sky.',[['/sparks back','Back to where you were']]],
