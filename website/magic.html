@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Behind the curtain</title>
+<meta name="claude:search" content="Sign-in page and change request board of mcbums.net, a friends-only Minecraft server. People come in with a command typed in the game, then add requests, follow each one from asked to live, tick what was tested and leave notes. Rainbow beams, chunky cartoon type, dark purple.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e0a48">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/nav.css">
+<style>
+@font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#2c083a;--night:#1e0a48;--gold:#ffc842;--pale:#ffeab0;--cream:#fffaf0;--c:#ffc842}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:#fff;font:400 19px/1.4 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0;font-weight:400;list-style:none}
+button,input,textarea,select,a{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:4px solid #6ad2ff;outline-offset:3px}
+[hidden]{display:none!important}
+.w{max-width:1160px;margin-inline:auto;padding-inline:max(4vw,16px)}
+/* top */
+header{position:relative;overflow:hidden;background:#5b1fa8;padding:34px 0 50px;text-align:center}
+header:before{content:"";position:absolute;left:50%;top:60%;width:2600px;height:2600px;transform:translate(-50%,-50%);background:repeating-conic-gradient(#ff5f8f 0 9deg,#ff8a3c 0 18deg,#ffc842 0 27deg,#5fc85a 0 36deg,#3aa0f0 0 45deg,#7a4be0 0 54deg,#c94fd8 0 60deg);opacity:.62}
+header:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#1e0a4800 10%,#1e0a48cc 90%)}
+header>*{position:relative;z-index:1}
+h1{font:400 clamp(44px,8.4vw,92px)/1 Lucky,Lilita,sans-serif;color:var(--cream);-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink));text-wrap:balance}
+header p{display:inline-block;background:var(--ink);padding:8px 20px 12px;margin-top:18px;font-size:clamp(19px,2.4vw,25px);color:var(--pale);text-wrap:balance}
+main{padding-block:38px 70px;min-height:60vh}
+h2{font:400 clamp(30px,4.6vw,46px)/1.05 Lucky,Lilita,sans-serif;color:var(--pale)}
+.go{background:var(--gold);color:var(--ink);min-height:48px;padding:9px 22px 13px;font-size:21px}
+.go:hover{background:#ffd566}
+.soft{background:#ffffff1c;color:var(--pale);min-height:44px;padding:7px 16px 11px}
+.soft:hover{background:#4a1460;color:#fff}
+code{font:inherit;background:#14101f;color:#ffe04a;padding:2px 9px 4px;overflow-wrap:anywhere}
+form{display:grid;gap:12px;margin-top:14px}
+textarea,input[type=text],select{width:100%;background:#14101f;color:#fff;border:3px solid #7a4be0;border-radius:0;padding:10px 12px 12px;font-size:19px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+textarea::placeholder,input::placeholder{color:#c9bbe0;opacity:1}
+textarea:focus,input:focus,select:focus{outline:0;border-color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fine{color:#d9ccff;font-size:17px}
+/* behind the curtain */
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.stats button{background:var(--ink);padding:9px 16px 13px;min-height:44px;color:var(--c)}
+.stats button:hover{background:#4a1460}
+.stats button[aria-pressed=true]{background:var(--c);color:var(--ink)}
+.cards{display:grid;gap:14px;margin-bottom:44px}
+.card{background:var(--ink)}
+.card>button{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;width:100%;text-align:left;padding:14px 18px 18px}
+.card>button:hover{background:#3d0f50}
+.state{background:var(--c);color:var(--ink);text-align:center;padding:5px 8px 8px;line-height:1.15}
+.card h3{font-size:25px;line-height:1.15}
+.card h3 small{display:block;font-size:18px;color:#d9ccff;margin-top:3px}
+.more{color:var(--pale);background:#ffffff1c;min-width:70px;text-align:center;padding:7px 12px 10px}
+.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 30px;padding:6px 18px 22px}
+.in h4{font-weight:400;font-size:21px;color:var(--pale);margin:0 0 6px}
+.in li{padding:4px 0 6px}
+.in li b{font-weight:400;color:var(--c)}
+.tests li{display:flex;gap:10px;align-items:center;padding:2px 0}
+.tests button{flex:none;min-width:92px;min-height:44px;text-align:left;color:#ff9ad5;padding:4px 0 8px}
+.tests b{flex:none;width:92px;color:#ff9ad5!important}
+.tests .ok button,.tests .ok b{color:#9bff6b!important}
+.tests button:hover{text-decoration:underline;text-underline-offset:4px}
+.moved{color:#d9ccff}
+.in p,.in li{overflow-wrap:anywhere;white-space:pre-line}
+.acts{grid-column:1/-1}
+.shh{background:#ff7ad0;color:var(--ink);padding:1px 9px 4px;font-size:17px;white-space:nowrap;display:inline-block}
+.add{background:#4a1460;padding:18px 20px 22px;margin:0 0 26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label>em{font-style:normal;color:var(--pale);display:block;margin-bottom:4px}
+/* sign-in */
+#door{max-width:640px;margin:10px auto;background:var(--ink);padding:26px 26px 32px;text-align:center;display:grid;gap:16px;justify-items:center}
+#door form{width:100%;margin:0}
+#door input{text-align:center;font-size:26px;text-transform:uppercase}
+.oops{background:#a3204a;padding:9px 16px 13px;color:#fff}
+footer{padding:34px 16px 46px;text-align:center;color:#d9ccff;background:#16073a}
+#say{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#3c8527;color:#fff;padding:12px 24px 16px;box-shadow:0 0 0 5px var(--ink);font-size:21px;transition:transform .18s;z-index:9;width:max-content;max-width:92vw;visibility:hidden}
+#say.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:760px){.in,.two{grid-template-columns:minmax(0,1fr)}.card>button{grid-template-columns:1fr auto;gap:8px 12px}.state{justify-self:start;padding-inline:14px}.card h3{grid-row:2;grid-column:1/-1}main{padding-top:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="mcbums.net">
+  <a class="home" href="/"><img src="/logo.webp" width="711" height="564" alt="Home"></a>
+  <a href="/#games" style="--c:#ff9a50">Games</a>
+  <a href="/#world" style="--c:#ffe04a">World</a>
+  <a href="/lore" style="--c:#7dc0ff">Lore</a>
+  <a href="/#join" style="--c:#ff8a8a">Join</a>
+  <a href="/#packs" style="--c:#d9a3ff">Packs</a>
+  <a href="/commands" style="--c:#9bff6b">Commands</a>
+</nav>
+<header><div class="w"><h1 id="title">Come on in</h1><p id="under">One command, one button.</p></div></header>
+<main class="w" id="view"><noscript><p>This page needs JavaScript.</p></noscript></main>
+<footer><p>Made of BUMS magic, by all of us, with AI.</p></footer>
+<p id="say" role="status"></p>
+<script src="/magic.js"></script>
+</body>
+</html>
