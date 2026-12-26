@@ -141,7 +141,7 @@ const SECTIONS=[
 {id:'coins',n:'Coins and shops',s:'Never real money',where:'Shops',c:'#ffd166',i:'coin',cmds:[
  ['/daily','A box to open every day, and small quests for coins.',[['/daily gift','Just the box, please']]],
  ['/shop','Blocks, food, gear, hats and looks.',[['/shop gear','Magnets, wings, paxels, the Charm of Keeping'],['/shop color','Everything colorful'],['/shop stone','Stone and bricks'],['/shop nature','Wood and nature'],['/shop fancy','Shiny and useful'],['/shop looks','Trails, halos and wings']]],
- ['/wish','Rain, sun, autumn, a giant rainbow. Wizbum listens.',[['/wish rain','Or just say “I wish for rain” in chat'],['/wish no','Never mind'],'You see the price first, and nothing happens until you say yes']],
+ ['/wish','Rain, sun, autumn, a giant rainbow. Wizbum listens.',[['/wizbum','Visit his lamp house. One small wish a day is free there'],['/wish rain','Or just say “I wish for rain” in chat'],['/wish no','Never mind'],'You see the price first, and nothing happens until you say yes']],
  ['/coins','Your coins.',[['/coins pay NAME 5','Give some to a friend'],['/coins hold 10','Take some out to hold'],['/coins put','Put them all back']]],
  ['/bank','A savings jar, coins for a friend, the town pot.',[['/bank jar','Your savings jar'],['/bank send','Coins to a friend, also when they’re away'],['/bank pot','Vote for the next town treat'],['/bank tills','What each place in town sold']]],
  ['/forge','Dream up something of your own.',[['/forge dream WORDS','Say what you’re dreaming of'],['/forge ideas','Some ideas'],['/forge wilder','Make it wilder!'],['/forge make','Yes, that one'],['/forge claim','A dream of yours is finished? Take it']]],
@@ -157,6 +157,8 @@ const SECTIONS=[
  ['/thanks','Say thank you, once a day. They get a coin, it costs you nothing.',[['/thanks NAME WORDS','All in one go'],['/thanks notes','The kind words you got']]],
  ['/piggyback','Carry a friend, or hop on.',[['/piggyback carry NAME','Hop on, friend!'],['/piggyback ride NAME','May I?'],['/piggyback stop','Down you go'],'Who may do that with you',['/piggyback anyone','Surprise me'],['/piggyback ask','Ask me first'],['/piggyback nobody','Not today']]],
  ['/buddy','Show somebody new around, with Waffles the Welcome Wolf.',[['/buddy show NAME','Give a friend the tour'],['/buddy ask NAME','Ask a friend to show you around'],['/buddy alone','Just me and the wolf'],['/buddy more','A second walk, five more stops'],['/buddy stop','That’s enough for today'],['/buddy back','Back to where you were']]],
+ ['/quilt','One big patchwork quilt for the whole town. Every thank-you, high five and hug sews on a patch.'],
+ ['/tales','Tall tales about the people in town, made up by friends. Tell one yourself! Staff reads it first.'],
  ['/lantern','A friend is away? Leave a light on, and it glows for them when they come home.',[['/lantern for NAME','Light one for that friend'],['/lantern home','See yours once more']]],
  ['/show','Show everybody what you’re holding. Or write [item] in chat.',[['/show helmet','Or chestplate, leggings, boots, offhand']]],
  ['/projects','The town’s wish board. Fill a wish together and it gets built.',[['/projects done','What came true already']]],
