@@ -58,6 +58,12 @@ h1{font:400 clamp(40px,6vw,74px)/1 Lucky,Lilita,sans-serif;color:var(--cream);-w
 .mug i{position:absolute;inset:0;display:grid;place-items:center;font:400 90px/1 Lucky,Lilita;color:#ffffff66;padding-top:14px}
 .card b{font-weight:400;font-size:22px;line-height:1.1;color:var(--c);padding:12px 8px 0}
 .card em{font-style:normal;font-size:17px;line-height:1.15;padding:2px 8px 15px}
+/* a logbook, next to the cards */
+.log{grid-column:3/-1;background:var(--cream);color:var(--ink);padding:18px 24px 20px;box-shadow:0 0 0 5px var(--ink)}
+.log h3{font:400 clamp(24px,3vw,32px)/1 Lucky,Lilita,sans-serif;margin-bottom:14px}
+.log dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 18px;font-size:20px;line-height:35px;background:repeating-linear-gradient(transparent 0 33px,#2a86bd40 33px 35px)}
+.cards:has(.log){align-items:start}
+.log dt,.log dd{font-size:inherit;line-height:inherit;margin:0}
 /* one file */
 dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;padding:0;background:#f0c566;color:var(--ink);box-shadow:0 0 0 6px var(--ink);overflow:hidden auto;overscroll-behavior:contain}
 dialog::backdrop{background:#14021ccc}
@@ -78,9 +84,10 @@ dialog.in .stamp{animation:thump .3s .28s cubic-bezier(.3,0,.6,1) both}
 footer{padding:50px 16px 60px;text-align:center;color:#d9ccff}
 footer p{font-size:clamp(22px,3vw,30px);color:var(--pale);text-wrap:balance;margin-bottom:12px}
 .bit{position:fixed;left:0;top:0;pointer-events:none;z-index:9}
+@media(max-width:1000px){.log{grid-column:1/-1}}
 @media(max-width:700px){
 .cards{grid-template-columns:1fr 1fr;gap:14px}.card b{font-size:20px}.card em{font-size:16px}
-.drawer h2{padding:14px 16px 6px}.drawer>p{padding:8px 16px 12px}
+.log{padding:16px 14px 18px}.log dl{column-gap:12px;font-size:19px}.drawer h2{padding:14px 16px 6px}.drawer>p{padding:8px 16px 12px}
 #row{margin-inline:-6px}#row img{width:118%;max-width:none;margin-bottom:-26%}#row span{width:95%;margin-bottom:12px;padding:8px 0 10px}
 #wall{background-size:100% 100%}
 .paper{grid-template-columns:minmax(0,1fr);gap:18px;margin:10px;padding:16px}.paper .mug{width:min(60%,220px);margin:6px auto 0}.paper h3{text-align:center}.stamp{margin-top:18px}dd{font-size:21px;margin-bottom:10px}.turn{margin:0 10px 10px}
@@ -117,14 +124,14 @@ footer p{font-size:clamp(22px,3vw,30px);color:var(--pale);text-wrap:balance;marg
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* how far down each head starts in its 640 px picture, so every face lands in the frame */
 const HEAD={evan:93,mason:41,wade:109,paul:106,peter:102,pierce:106,poppy:128,chester:47,barb:92,biologist:62,edward:2,sally:82,mario:99,juniper:65,fiona:127,charles:106,egbert:110,magnus:94,ben:62,marigold:98,marley:38,bart:106,maurice:62,sue:96,darryl:95,barry:150,kaydence:81,mcbums:106,betty:92,hattie:128,bob:105,morgan:62,pat:106};
-const PHOTO=['gubbins','pip','wizbum','finley'];
+const PHOTO=['gubbins','pip','wizbum','finley','pedro','evil-pedro'];
 const all=DRAWERS.flatMap(([title,color,,list])=>list.map(p=>({id:p[0],name:p[1],crime:p[2],says:p[3],note:p[4],stamp:p[5],title,color})));
 const mug=(p,lazy)=>`<span class="mug">${p.id==='randy'?'<i>?</i>':`<img ${PHOTO.includes(p.id)?'class="photo" width="480" height="480"':`width="313" height="640" style="top:${8-HEAD[p.id]/313*100}%"`} src="lore/${p.id}.webp"${lazy?' loading="lazy"':''} alt="">`}</span>`;
-const split=n=>{const m=n.match(/^(.+?),? (the .+|Keeper .+)$/);return m?[m[1],m[2]]:n==='Old McBums'?[n,'the farmer']:[n,'no name given']};
+const split=n=>{const m=n.match(/^(.+?),? (the .+|Keeper .+|Life .+)$/);return m?[m[1],m[2]]:n==='Old McBums'?[n,'the farmer']:[n,'no name given']};
 
 /* ---- the drawers ---- */
-$('#files').insertAdjacentHTML('beforeend',DRAWERS.map(([t,c,line,list])=>`<section class="drawer" style="--c:${c}"><h2>${t}</h2><p>${line}</p><div class="cards">${
- list.map(p=>{const[a,b]=split(p[1]);return `<button class="card" data-id="${p[0]}" aria-haspopup="dialog">${mug({id:p[0]},1)}<b>${a}</b><em>${b}</em></button>`}).join('')}</div></section>`).join(''));
+$('#files').insertAdjacentHTML('beforeend',DRAWERS.map(([t,c,line,list,log])=>`<section class="drawer" style="--c:${c}"><h2>${t}</h2><p>${line}</p><div class="cards">${
+ list.map(p=>{const[a,b]=split(p[1]);return `<button class="card" data-id="${p[0]}" aria-haspopup="dialog">${mug({id:p[0]},1)}<b>${a}</b><em>${b}</em></button>`}).join('')}${log?`<div class="log"><h3>${log[0]}</h3><dl>${log[1].map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl></div>`:''}</div></section>`).join(''));
 
 /* ---- one file ---- */
 const box=$('#file'); let at=0, from;
