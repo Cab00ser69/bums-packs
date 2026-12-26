@@ -1,6 +1,8 @@
 /* The words on https://mcbums.net/lore. One line per villager; change any of them here.
    [picture and link, name, what they're in for, what they say about it, Sally's note, the stamp]
    A drawer may end with a logbook: [title, [[time, what happened], ...]]. Pedro has one.
+   TALES are the ones friends told in the game (/tales) and staff said yes to: [who it's about, the words]. Only from the game's own list
+   (/bums admin tales), never with a player's name, and out again when its writer takes it back.
    This repository is public: no players' names, no private stories, no surprises nobody has opened yet. */
 const DRAWERS = [
   ['The Pickle People', '#8be04e', 'Two bars. One shaker. So many feelings.', [
@@ -78,4 +80,7 @@ const SUSPECTS = [
   ['barb', "I've got cake and two forks. Neither of them is evidence.", 'Not guilty. The second fork is for Bob.'],
   ['magnus', 'Ben needs both hands for the pickle jar. I open it with eye contact.', 'Not guilty. But that was a very good hint.'],
   ['ben', 'It was me. I put in the pickles.', 'GUILTY! He was holding the jar the whole time.'],
+];
+
+const TALES = [
 ];
