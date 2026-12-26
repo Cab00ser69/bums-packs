@@ -158,6 +158,7 @@ const SECTIONS=[
  ['/piggyback','Carry a friend, or hop on.',[['/piggyback carry NAME','Hop on, friend!'],['/piggyback ride NAME','May I?'],['/piggyback stop','Down you go'],'Who may do that with you',['/piggyback anyone','Surprise me'],['/piggyback ask','Ask me first'],['/piggyback nobody','Not today']]],
  ['/buddy','Show somebody new around, with Waffles the Welcome Wolf.',[['/buddy show NAME','Give a friend the tour'],['/buddy ask NAME','Ask a friend to show you around'],['/buddy alone','Just me and the wolf'],['/buddy more','A second walk, five more stops'],['/buddy stop','That’s enough for today'],['/buddy back','Back to where you were']]],
  ['/quilt','One big patchwork quilt for the whole town. Every thank-you, high five and hug sews on a patch.'],
+ ['/neighbors',"Who in town is off shift, and where? Click to go there.",[['/neighbors street','Slipper Street, where the villagers live, under the Palace']]],
  ['/tales','Tall tales about the people in town, made up by friends. Tell one yourself! Staff reads it first.'],
  ['/lantern','A friend is away? Leave a light on, and it glows for them when they come home.',[['/lantern for NAME','Light one for that friend'],['/lantern home','See yours once more']]],
  ['/show','Show everybody what you’re holding. Or write [item] in chat.',[['/show helmet','Or chestplate, leggings, boots, offhand']]],
