@@ -20,6 +20,8 @@ The page at https://mcbums.net, the optional packs for players, and the address 
 
 `website/nav.css` is the look of the bar at the top. The bar itself is a few lines of HTML at the start of each page: a new link goes into all four.
 
+Every game on the front page's arcade wall opens a card that explains it. The words are in `website/games-data.js`, one line per game; the name, color, logo and joke come from the tile in `index.html`. A new game needs both. `node tests/games.mjs` says if one is missing. `mcbums.net/#game-golf` opens a card straight away.
+
 `website/commands.html` is https://mcbums.net/commands. Its words are in `website/commands-data.js`, one line per command.
 
 ## Behind the curtain: mcbums.net/magic

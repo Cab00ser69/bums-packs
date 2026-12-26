@@ -33,7 +33,7 @@ const SECTIONS=[
  ['/luckybums','Pillars made of lucky blocks. Stand on luck, hope hard.',[['/luckybums join','Get in'],['/luckybums practice','On your own'],['/luckybums watch','Watch'],['/luckybums rules','How it works']],{g:2,t:'Lucky Bums'}],
  ['/spleef','Dig the snow out from under everybody else.',[['/spleef join','Get in'],['/spleef practice','On your own'],['/spleef watch','Watch'],['/spleef rules','How it works']],{g:3,t:'Spleef Chaos'}],
  ['/tntrun','The floor falls away behind your feet. Never stop.',[['/tntrun join','Get in'],['/tntrun practice','On your own'],['/tntrun watch','Watch'],['/tntrun rules','How it works']],{g:4,t:'TNT Run'}],
- ['/hotpotato','Pass the lit TNT on before it goes BOOM.',[['/hotpotato join','Get in'],['/hotpotato practice','On your own'],['/hotpotato watch','Watch'],['/hotpotato rules','How it works']],{g:5,t:'Hot Potato'}],
+ ['/hotpotato','Pass the lit TNT on before it goes BOOM.',[['/hotpotato join','Get in'],['/hotpotato watch','Watch'],['/hotpotato rules','How it works']],{g:5,t:'Hot Potato'}],
  ['/lavafloor','Slime, ice, honey... and LAVA. The floor keeps changing.',[['/lavafloor join','Get in'],['/lavafloor practice','On your own'],['/lavafloor watch','Watch'],['/lavafloor rules','How it works']],{g:6,t:'Floor is Lava'}],
  ['/kingpillar','Stand on the gold, and knock everybody else off it.',[['/kingpillar join','Get in'],['/kingpillar practice','On your own'],['/kingpillar watch','Watch'],['/kingpillar rules','How it works']],{g:7,t:'King of the Pillar'}],
  ['/luckylands','Your own island with a house made of lucky blocks.',[['/luckylands join','Get in'],['/luckylands maps','The maps'],['/luckylands blocks','What the lucky blocks do']],{g:8,t:'Lucky Lands'}],
