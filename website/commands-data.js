@@ -147,6 +147,7 @@ const SECTIONS=[
  ['/chests','How to make big chests, copper to diamond.',[['/furnaces','Faster furnaces, too'],['/chests join','For two that already stood side by side. New ones join by themselves']]],
  ['/land','Whose spot is this, and may I build here?',[['/land trust NAME','A friend may build on your land'],['/land untrust NAME','Not anymore'],['/land builders','Who builds in town'],'To claim a spot of your own, use a golden hoe']],
  ['/stuff','Played r5? Where your bags, trophies and bases went.',[['/stuff storage','Take me to it']]],
+ ['/craft','A crafting table, right where you are.',[],'soon'],
  ['/enderchest','Opens anywhere.',[['/workbench','A crafting table, anywhere'],['/stonecutter','A stonecutter'],['/grindstone','A grindstone']]],
  ['/fly','Comes with your rank. First over the islands, from Diamond on everywhere.',[['/campfire','How far are you?']]]
 ]},
