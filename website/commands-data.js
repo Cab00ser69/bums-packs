@@ -61,6 +61,7 @@ const SECTIONS=[
 ]},
 {id:'fun',n:'Fun things',s:'Nobody wins, nobody loses',c:'#ff9be8',i:'balloon',cmds:[
  ['/treasure','One hidden chest a day. Friends make it easier.',[['/treasure big_hint','Stuck? A big hint'],['/treasure nose','Warmer, colder, on or off'],['/treasure found','Everything you found']]],
+ ['/palacehunt','Find today’s four suns and four stars in the Palace. 2 coins for each four.'],
  ['/grove','Giggle Grove. A surprise in every block, and nothing can hurt you.',[['/grove book','What you found today'],['/grove tools','Lost yours? Here'],['/grove to NAME','Go to a friend in there'],['/grove leave','Back home. What you found waits for you']]],
  ['/fish','Silly catches, and evenings by the water.',[['/fish book','Your catches, and hints for the rest'],['/fish records','The biggest of each, ever'],['/fish evening','Start a fishing evening right here'],['/fish join','Go to the evening'],['/fish back','Back to where you were'],['/fish lake','Ferdie’s lake in town']]],
  ['/chairs','Musical chairs. The music stops... SIT!',[['/chairs go','Don’t wait for more friends'],['/chairs leave','Out of the game'],['/chairs stop','Fold the chairs up']]],
@@ -74,10 +75,11 @@ const SECTIONS=[
  ['/booth','Every sound we made, for your ears only.',[['/booth surprise','Any sound'],['/booth favorites','The ones you liked']]],
  ['/nap','Doze off. Friends can tuck you in.',[['/nap tuck NAME','Tuck somebody in'],['/nap off','Never by itself. /nap on brings it back']]],
  ['/dreams','Go to sleep, and a friend may turn up in a silly dream.',[['/dreams tell','Tell the friend who was in it'],['/dreams off','No dreams, and stay out of theirs. /dreams on brings them back']]],
- ['/pets','Your own cats, dogs and chickens follow you. Click one and it stays put. Names are in the menu.',[['/pets adopt','No pet yet? A cat, a dog, a chicken: up to two'],['/pets call','Everybody, come here!'],['/pets live','They live on your island and stroll about'],['/pets fly','They fly big slow circles over it'],['/pets home','Home you go, all of you']]],
+ ['/pets','Your own cats, dogs and chickens follow you. Click one and it stays put. Names are in the menu.',[['/pets adopt','No pet yet? A cat, a dog, a chicken: up to two'],['/pets call','Everybody, come here!'],['/pets live','They live on your island and stroll about'],['/pets fly','They fly big slow circles over it'],['/pets hat PET','Pick a hat from your pockets for it. Add off to take it back'],['/pets home','Home you go, all of you']]],
  ['/pet','Pet the animal in front of you.'],
+ ['/carry','Carry an animal home over your head. /carry again sets it down.'],
  ['/birthday','Is it yours today? Press it, if you feel like it.',[['/birthday stop','End the party'],['/birthday back','Back to where you were']]],
- ['/dance','Dance anywhere. Pick one from the list, or say which.',[['/dance floss','That one, right now'],['/dance moonwalk','Walk, run, jump, and keep dancing. Tap sneak to stop','soon'],['/dance stop','And stop']]],
+ ['/dance','Dance anywhere. Pick one from the list, or say which.',[['/dance floss','That one, right now'],['/dance moonwalk','Walk, run, jump, and keep dancing. Tap sneak to stop'],['/dance stop','And stop']]],
  ['/emote','Wave, bow, sit, hug, take a selfie. Our friend packs show the moves.',[['/emote t-pose','That one, right now'],['/emote stop','And stop']]],
  ['/oldmagic','Magic words your chat understands.',[['I wish to be special','Say it in chat and see']]]
 ]},
