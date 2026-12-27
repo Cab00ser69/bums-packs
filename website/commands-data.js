@@ -193,7 +193,7 @@ const SECTIONS=[
  ['/fly','Comes with your rank. First over the islands, from Diamond on everywhere.',[['/campfire','How far are you?']]]
 ]},
 {id:'progress',n:'My progress',s:'Ranks, stamps and records',where:'My progress',c:'#ffaa5c',i:'fire',cmds:[
- ['/campfire','Your rank. It grows from playing and being kind, never from money.',[['/campfire ranks','What each rank gives'],['/campfire logs','What makes it grow'],['/campfire love','Who mined the most for friends'],['/campfire club','The Million Club'],['/campfire rekindle','High up already? Start a new fire. It asks first']]],
+ ['/campfire','Your rank. It grows from playing and being kind, never from money. A new one brings you a tiny parade.',[['/campfire ranks','What each rank gives'],['/campfire logs','What makes it grow'],['/campfire love','Who mined the most for friends'],['/campfire club','The Million Club'],['/campfire rekindle','High up already? Start a new fire. It asks first']]],
  ['/passport','Stamps for seeing places and trying things.'],
  ['/daily','Today’s quests, and the climb: up to 25 a day.'],
  ['/explore week','Seven outings before Monday, for coins.'],
