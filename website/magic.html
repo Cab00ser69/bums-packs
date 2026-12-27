@@ -71,6 +71,15 @@ textarea:focus,input:focus,select:focus{outline:0;border-color:var(--gold)}
 .add{background:#4a1460;padding:18px 20px 22px;margin:0 0 26px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label>em{font-style:normal;color:var(--pale);display:block;margin-bottom:4px}
+/* how magic gets made */
+.how{background:#4a1460;padding:22px 22px 26px;margin-bottom:34px}
+.how ol{display:grid;gap:18px;margin:16px 0 20px}
+.how li b{font-weight:400;color:var(--gold);font-size:22px}
+.how li p{font-size:22px;line-height:1.25}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.shots figure{margin:0;background:var(--ink)}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{padding:8px 12px 12px;line-height:1.2}
 /* sign-in */
 #door{max-width:640px;margin:10px auto;background:var(--ink);padding:26px 26px 32px;text-align:center;display:grid;gap:16px;justify-items:center}
 #door form{width:100%;margin:0}
@@ -79,7 +88,7 @@ label>em{font-style:normal;color:var(--pale);display:block;margin-bottom:4px}
 footer{padding:34px 16px 46px;text-align:center;color:#d9ccff;background:#16073a}
 #say{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#3c8527;color:#fff;padding:12px 24px 16px;box-shadow:0 0 0 5px var(--ink);font-size:21px;transition:transform .18s;z-index:9;width:max-content;max-width:92vw;visibility:hidden}
 #say.on{transform:translate(-50%,0);visibility:visible}
-@media(max-width:760px){.in,.two{grid-template-columns:minmax(0,1fr)}.card>button{grid-template-columns:1fr auto;gap:8px 12px}.state{justify-self:start;padding-inline:14px}.card h3{grid-row:2;grid-column:1/-1}main{padding-top:26px}}
+@media(max-width:760px){.in,.two,.shots{grid-template-columns:minmax(0,1fr)}.card>button{grid-template-columns:1fr auto;gap:8px 12px}.state{justify-self:start;padding-inline:14px}.card h3{grid-row:2;grid-column:1/-1}main{padding-top:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
