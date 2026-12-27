@@ -125,7 +125,7 @@ footer p{font-size:clamp(22px,3vw,30px);color:var(--pale);text-wrap:balance;marg
 {
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* how far down each head starts in its 640 px picture, so every face lands in the frame */
-const HEAD={evan:93,mason:41,wade:109,paul:106,peter:102,pierce:106,poppy:128,chester:47,barb:92,biologist:62,edward:2,sally:82,mario:99,juniper:65,fiona:127,charles:106,egbert:110,magnus:94,ben:62,marigold:98,marley:38,bart:106,maurice:62,sue:96,darryl:95,barry:150,kaydence:81,mcbums:106,betty:92,hattie:128,bob:105,morgan:62,pat:106};
+const HEAD={evan:93,mason:41,wade:109,paul:106,peter:102,pierce:106,poppy:128,chester:47,barb:92,biologist:62,edward:2,sally:82,mario:99,juniper:65,fiona:127,charles:106,egbert:110,magnus:94,ben:62,marigold:98,marley:38,bart:106,maurice:62,sue:96,darryl:95,barry:150,kaydence:81,mcbums:106,betty:92,hattie:128,bob:105,drbum:33,morgan:62,pat:106};
 const PHOTO=['gubbins','pip','wizbum','finley','pedro','evil-pedro'];
 const all=DRAWERS.flatMap(([title,color,,list])=>list.map(p=>({id:p[0],name:p[1],crime:p[2],says:p[3],note:p[4],stamp:p[5],title,color})));
 const mug=(p,lazy)=>`<span class="mug">${p.id==='randy'?'<i>?</i>':`<img ${PHOTO.includes(p.id)?'class="photo" width="480" height="480"':`width="313" height="640" style="top:${8-HEAD[p.id]/313*100}%"`} src="lore/${p.id}.webp"${lazy?' loading="lazy"':''} alt="">`}</span>`;
