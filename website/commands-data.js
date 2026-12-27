@@ -193,7 +193,7 @@ const SECTIONS=[
  ['/tidy','Stacks and sorts your pockets. Your hotbar stays as it is.',[['/tidy chest','The chest you look at']]],
  ['/storage','Your storage terminal. Look at it first.',[['/storage info','What is this one?'],['/storage share','Everybody may use it'],['/storage private','Only me again'],['/storage trust NAME','Let a friend use all your storage'],['/storage untrust NAME','Not anymore'],['/storage trusted','Who may']]],
  ['/chests','How to make big chests, copper to diamond.',[['/furnaces','Faster furnaces, too'],['/chests join','For two that already stood side by side. New ones join by themselves']]],
- ['/land','Whose spot is this, and may I build here?',[['/land trust NAME','A friend may build on your land'],['/land untrust NAME','Not anymore'],['/land builders','Who builds in town'],'To claim a spot of your own, use a golden hoe']],
+ ['/land','Whose spot is this, and may I build here?',[['/land trust NAME','Stand on your land: that friend may build there too'],['/land untrust NAME','Not anymore'],['/land builders','Who builds in town'],'To claim a spot of your own, use a golden hoe']],
  ['/stuff','Died? Your things wait here. Also where your r5 bags, trophies and bases went.',[['/stuff back','Right back into your pockets'],['/stuff storage','Take me to it']]],
  ['/note','One line to yourself before you go. It greets you when you come back.',[['/note WORDS','Leave it all at once'],['/note +','Just read it? Keep it for next time, too']]],
  ['/craft','A crafting table, right where you are.',[]],
