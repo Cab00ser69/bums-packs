@@ -61,6 +61,7 @@ const DRAWERS = [
   ]],
   ['Loose in town', '#ffb35c', 'We know where they are. That has never helped.', [
     ['gubbins', 'Gubbins the Goblin', 'He came in to report a theft. Then he remembered it was him.', "Nothing's rubbish. It's just waiting for the right weirdo.", 'He sells left shoes. I have forty left mittens. We start a business on Monday.', 'SOLD'],
+    ['drbum', 'Dr Bum, the Soda Doctor', 'Prescribing root beer for a broken arm, a broken fence and a Tuesday.', 'All three are feeling better.', 'I went in with a cough. I came out with a cherry on my head. The cough is gone.', 'FIZZY'],
     ['wizbum', 'Wizbum the Genie', 'Granting wishes much louder than requested.', 'Sorry, I was napping in the spout.', 'I wished for a lighter filing cabinet. It is on the ceiling now.', 'GRANTED'],
     ['finley', 'Finley the Fortune Fox', 'Tearing one treasure map into three.', 'So it would be fair. And because I was chewing it.', 'We took the map as evidence. He finished the evidence. Evan is having a hard year.', 'CHEWED'],
     ['edward', 'Edward the Enchanter', 'Owning a hat that bites.', 'Does a cursed hat count as a dangerous animal?', "Only while it's biting. I looked it up in the law book. Then it bit the law book.", 'BITES'],
