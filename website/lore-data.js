@@ -59,6 +59,14 @@ const DRAWERS = [
     ['betty', 'Betty the Baker', 'Three cheesecakes. Every single day.', "One for sad, one for happy, one for whoever says they don't want any.", "I said I didn't want any. I had two.", 'FLOURY'],
     ['egbert', 'Egbert the Egg Expert', 'egg.', 'egg.', 'egg.', 'egg.'],
   ]],
+  ['The Big Top', '#ffcb3a', 'Six performers. One very small car. Say hi with /carnival.', [
+    ['barnaby', 'Barnaby the Big Top Buddy', 'Announcing everything. Including lunch.', 'Ladies, gentlebums and officers!', 'I asked for a name. I got a drum roll.', 'TA-DAA!'],
+    ['jojo', 'Jojo the Juggler', 'Dropping the evidence. Four times.', 'Catch! Oh. Butterfingers.', 'Red, gold, teal and purple. We have three of them. The fourth is still in the air.', 'OOPS'],
+    ['polly', 'Popcorn Polly', 'Knowing everything that happened today, before it happened.', 'Popcorn! Gossip! Both fresh!', 'I told Polly one secret. By lunch I had heard it from the chief, the goblin and a duck.', 'PSST'],
+    ['mo', 'Mighty Mo the Strongbum', 'Lifting our police car. Pierce was in it.', "It says ten. It's ten marshmallows. Shh.", 'We counted. There are eight. Mo looked at the floor for a while.', 'FLUFFY'],
+    ['bonkers', 'Bonkers the Bumbling Clown', 'Taking a pie to the face, then asking for seconds.', 'Mmm! Banana cream!', "There are no bananas here. Ask Wade. I'm keeping this file open.", 'SPLAT'],
+    ['pickles', 'Pickles the Prankster', 'Not the pickles. We checked twice.', 'I did practice. On Bonkers.', 'Named Pickles. Nothing to do with the pickles. The longest afternoon of my career.', 'NOT THOSE'],
+  ]],
   ['Loose in town', '#ffb35c', 'We know where they are. That has never helped.', [
     ['gubbins', 'Gubbins the Goblin', 'He came in to report a theft. Then he remembered it was him.', "Nothing's rubbish. It's just waiting for the right weirdo.", 'He sells left shoes. I have forty left mittens. We start a business on Monday.', 'SOLD'],
     ['drbum', 'Dr Bum, the Soda Doctor', 'Prescribing root beer for a broken arm, a broken fence and a Tuesday.', 'All three are feeling better.', 'I went in with a cough. I came out with a cherry on my head. The cough is gone.', 'FIZZY'],
