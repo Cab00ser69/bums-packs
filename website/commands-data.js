@@ -16,7 +16,7 @@ const SECTIONS=[
  ['/museum','What friends built in r5, our world before this one.',[['/museum places','The whole list'],['/museum to NAME','Straight to one build']]],
  ['/farm','Commons Fields. Everybody plants, picks and eats.'],
  ['/fork','Fork It All, the restaurant in town. Order from anywhere.',[['/fork go','Walk in'],['/fork menu','What’s cooking'],['/fork cook','The recipes'],['/fork hours','When it’s open'],['/fork book','Book a table'],['/fork talk NAME','Chat with the staff and guests']]],
- ['/menu','Everywhere to eat and drink in town. At Bob’s and Barb’s everything is 1 coin.'],
+ ['/menu','Everywhere to eat and drink in town. At Bob’s, Barb’s and Dr Bum’s soda stall everything is 1 coin.'],
  ['/partyhall','Birthdays, dancers and Bob the Bartender.'],
  ['/clubpanda','Songs, dances and a floor that spins.',[['/club play','Pick a song'],['/club dance','Dance'],['/club requests','What’s up next'],['/club mute','Quiet, just for you'],['/dizzy','How much the room may spin for you'],['/dizzy off','Not at all, thank you']]],
  ['/map','How to open the map.']
