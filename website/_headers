@@ -6,3 +6,6 @@
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   Cache-Control: no-cache
+
+/packs/MC-BUMS-Phone.mrpack
+  Content-Type: application/octet-stream

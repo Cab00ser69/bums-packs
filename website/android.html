@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Java on Android - MC BUMS</title>
+<meta name="claude:search" content="Steps page of mcbums.net, a friends-only Minecraft server: how to play Minecraft Java 26.4.1 on an Android phone with MojoLauncher and the server's small phone pack. Four numbered steps with big buttons, and what to do when it won't start.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Real Java, on your Android phone. Four steps.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e0a48">
+<meta property="og:title" content="MC BUMS on your Android">
+<meta property="og:description" content="Real Java, on your phone. Four steps.">
+<meta property="og:url" content="https://mcbums.net/android">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="nav.css">
+<style>
+@font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#2c083a;--gold:#ffc842;--cream:#fffaf0;--red:#a3172a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:linear-gradient(#2f7de0,#1fae8e);color:#fff;font:400 clamp(20px,2.4vw,23px)/1.35 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ol{margin:0;font-weight:400}
+:focus-visible{outline:4px solid #6ad2ff;outline-offset:4px}
+main{max-width:760px;margin:auto;padding:clamp(32px,6vw,60px) max(5vw,22px) 72px}
+h1{font:400 clamp(40px,8vw,76px)/1 Lucky,Lilita,sans-serif;color:var(--cream);-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink));text-align:center;text-wrap:balance}
+.lead{text-align:center;margin:18px 0 40px;text-wrap:balance;text-shadow:0 2px 0 #0b3b5a}
+ol{list-style:none;padding:0;counter-reset:s;display:grid;gap:30px}
+li{counter-increment:s;position:relative;background:var(--cream);color:#5a3c68;box-shadow:0 0 0 6px var(--ink),0 0 0 12px var(--gold);padding:24px clamp(18px,4vw,32px) 26px clamp(74px,14vw,104px)}
+li::before{content:counter(s);position:absolute;left:clamp(16px,3vw,26px);top:20px;font:400 clamp(44px,8vw,58px)/1 Lucky,Lilita,sans-serif;color:#ce2638}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;color:var(--ink);margin-bottom:6px}
+li b{font-weight:400;color:var(--ink)}
+.get{display:inline-block;margin-top:16px;background:#3c8527;color:#fff;text-decoration:none;font-size:clamp(23px,3.4vw,29px);line-height:1.1;box-shadow:inset 0 -7px 0 #1d4d13,0 0 0 5px var(--ink);padding:12px 24px 19px}
+.get:hover{background:#469a2e}.get:active{transform:translateY(3px)}
+.oops{margin-top:52px;background:var(--ink);padding:24px clamp(18px,4vw,32px) 28px}
+.oops h2{color:var(--gold)}
+.oops p{margin-top:12px}
+.oops b{font-weight:400;color:var(--gold)}
+.oops a{color:#8fe0ff;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="mcbums.net">
+  <a class="home" href="/"><img src="logo.webp" width="711" height="564" alt="Home"></a>
+  <a href="/#games" style="--c:#ff9a50">Games</a>
+  <a href="/#world" style="--c:#ffe04a">World</a>
+  <a href="lore" style="--c:#7dc0ff">Lore</a>
+  <a href="pets" style="--c:#ff9ecb">Pets</a>
+  <a href="/#join" style="--c:#ff8a8a">Join</a>
+  <a href="/#packs" style="--c:#d9a3ff">Packs</a>
+  <a href="commands" style="--c:#9bff6b">Commands</a>
+</nav>
+<main>
+  <h1>Java on your Android</h1>
+  <p class="lead">The real Minecraft Java, 26.4.1, on your phone. You need the Microsoft account you own Java with.</p>
+  <ol>
+    <li><h2>Get MojoLauncher</h2><p>Tap the button. Under <b>Assets</b>, tap the file that ends in <b>.apk</b>, then open it. Have it already? Get the newest one too: an old one can’t start 26.4.1.</p><a class="get" href="https://github.com/MojoLauncher/MojoLauncher/releases/latest">Get MojoLauncher</a></li>
+    <li><h2>Get our phone pack</h2><p>One tiny file. It sets up 26.4.1 and everything that makes it run smoother.</p><a class="get" href="packs/MC-BUMS-Phone.mrpack" download>Get the phone pack</a></li>
+    <li><h2>Put it in</h2><p>Open MojoLauncher and sign in. Then tap <b>Create new instance</b>, <b>Create modpack instance</b>, <b>Import local modpack</b>, and pick the file.</p></li>
+    <li><h2>Play!</h2><p>Press <b>Play</b>, then <b>Multiplayer</b>. MC BUMS is already in your list. New here? A friend who plays can type <b>/invite</b> and your name first.</p></li>
+  </ol>
+  <section class="oops">
+    <h2>Hiccup?</h2>
+    <p><b>“Download failed”:</b> your MojoLauncher is too old. Get the newest one in step 1.</p>
+    <p><b>A bit slow?</b> Options, Video Settings, Render Distance: 4.</p>
+    <p><b>No Java account, or an iPhone?</b> The normal Minecraft app works too. <a href="/#join">Here’s how</a></p>
+  </section>
+</main>
+</body>
+</html>
