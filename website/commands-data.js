@@ -149,7 +149,7 @@ const SECTIONS=[
 {id:'coins',n:'Coins and shops',s:'Never real money',where:'Shops',c:'#ffd166',i:'coin',cmds:[
  ['/daily','A box to open every day, and small quests for coins.',[['/daily gift','Just the box, please']]],
  ['/shop','Blocks, food, gear, hats and looks.',[['/shop gear','Magnets, wings, paxels, the Charm of Keeping'],['/shop color','Everything colorful'],['/shop stone','Stone and bricks'],['/shop nature','Wood and nature'],['/shop fancy','Shiny and useful'],['/shop looks','Trails, halos, wings, and a tiny rainbow dragon for your shoulder. Right click tries him on, free']]],
- ['/broom','Your magic broom. Hop on and fly!',[['/shop brooms','Wizbum’s broom shelf'],['/broom surprise','A look nobody expected'],['/broom called NAME','Give it a name']]],
+ ['/broom','Your magic broom. Hop on and fly! It comes along to Bums on Brooms, too.',[['/shop brooms','Wizbum’s broom shelf'],['/broom surprise','A look nobody expected'],['/broom called NAME','Give it a name']]],
  ['/wish','Rain, sun, autumn, a giant rainbow. Wizbum listens.',[['/wizbum','Visit his lamp house. One small wish a day is free there'],['/wish rain','Or just say “I wish for rain” in chat'],['/wish no','Never mind'],'You see the price first, and nothing happens until you say yes']],
  ['/coins','Your coins.',[['/coins pay NAME 5','Give some to a friend'],['/coins hold 10','Take some out to hold'],['/coins put','Put them all back']]],
  ['/bank','A savings jar, coins for a friend, the town pot.',[['/bank jar','Your savings jar'],['/bank send','Coins to a friend, also when they’re away'],['/bank pot','Vote for the next town treat'],['/bank tills','What each place in town sold']]],
@@ -195,6 +195,7 @@ const SECTIONS=[
  ['/tidy','Stacks and sorts your pockets. Your hotbar stays as it is.',[['/tidy chest','The chest you look at']]],
  ['/storage','Your storage terminal. Look at it first.',[['/storage info','What is this one?'],['/storage share','Everybody may use it'],['/storage private','Only me again'],['/storage trust NAME','Let a friend use all your storage'],['/storage untrust NAME','Not anymore'],['/storage trusted','Who may']]],
  ['/chests','How to make big chests, copper to diamond.',[['/furnaces','Faster furnaces, too'],['/chests join','For two that already stood side by side. New ones join by themselves']]],
+ ['/bigbuild','Building something really big? Creative on your own island, old base or claim. Your own things wait safely until you’re done.',[['/bigbuild start','Put my things away and build'],['/bigbuild done','My own things back, please'],'/creative is the same thing']],
  ['/land','Whose spot is this, and may I build here?',[['/land trust NAME','Stand on your land: that friend may build there too'],['/land untrust NAME','Not anymore'],['/land builders','Who builds in town'],'To claim a spot of your own, use a golden hoe']],
  ['/stuff','Died? Your things wait here. Also where your r5 bags, trophies and bases went.',[['/stuff back','Right back into your pockets'],['/stuff storage','Take me to it']]],
  ['/note','One line to yourself before you go. It greets you when you come back.',[['/note WORDS','Leave it all at once'],['/note +','Just read it? Keep it for next time, too']]],
