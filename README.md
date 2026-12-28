@@ -24,7 +24,7 @@ The page at https://mcbums.net, the optional packs for players, and the address 
 
 Every game on the front page's arcade wall opens a card that explains it. The words are in `website/games-data.js`, one line per game; the name, color, logo and joke come from the tile in `index.html`. A new game needs both. `node tests/games.mjs` says if one is missing. `mcbums.net/#game-golf` opens a card straight away.
 
-`website/commands.html` is https://mcbums.net/commands. Its words are in `website/commands-data.js`, one line per command.
+`website/commands.html` is https://mcbums.net/commands. Its words are in `website/commands-data.js`, one line per command. Holiday lines have days (`{on:'12-20..01-06'}`) and come and go by themselves; `node tests/commands.mjs` checks them.
 
 ## Behind the curtain: mcbums.net/magic
 

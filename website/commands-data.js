@@ -1,6 +1,7 @@
 /* Every command on the page. One line per command: [command, what it does, [its sub commands], 'soon' if it comes with the next update].
    A word in CAPITALS is something you fill in. In a list of sub commands, a plain string is a small heading.
    where: the page of the BUMS compass that has these things, by its name there.
+   {on:'12-20..01-06'} at the end of a line: it's only on the page on those days, Mountain time, both included, every year.
    Only what everybody can use: anybody can read this file. */
 const SECTIONS=[
 {id:'places',n:'Go places',s:'Town, the Palace, home',where:'Go somewhere',c:'#7cffcb',i:'sign',cmds:[
@@ -72,7 +73,7 @@ const SECTIONS=[
  ['/guesswho','Twenty living mobs each. Name your friend’s secret one.',[['/guesswho join','Get in'],['/guesswho board NAME','Another set of mobs'],['/guesswho menu','The menu']],{g:22,t:'Guess Who'}],
  '@The casino',
  ['/casino','Slots, 21, Hold’em, roulette, Plinko, the Big Wheel and the Duck Derby.',[['/casino go','Take me there'],['/casino practice','Free chips. Nothing to lose'],['/casino coins','Back to real BUMS coins'],['/casino help GAME','How that one works'],['/casino bar','Something to drink']],{g:26,t:'Casino'}],
- ['/casino pool','8-ball. Sharky hustles.',[['/casino pool friend','Against a friend'],['/casino pool shark','Against Sharky'],['/casino pool solo','Just knock some balls around'],['/casino pool bet COINS','Both put in the same, winner takes both'],['/casino pool leave','Put the cue down']],{g:30,t:'Pool'}]
+ ['/casino pool','8-ball at the pool table in the casino. Sharky hustles.',[['/casino go','First walk over: it starts at the table'],['/casino pool friend','Against a friend'],['/casino pool shark','Against Sharky'],['/casino pool solo','Just knock some balls around'],['/casino pool bet COINS','Both put in the same, winner takes both'],['/casino pool leave','Put the cue down']],{g:30,t:'Pool'}]
 ]},
 {id:'fun',n:'Fun things',s:'Nobody wins, nobody loses',where:'Fun things',c:'#ff9be8',i:'balloon',cmds:[
  ['/treasure','One hidden chest a day. Friends make it easier.',[['/treasure big_hint','Stuck? A big hint'],['/treasure nose','Warmer, colder, on or off'],['/treasure found','Everything you found']]],
@@ -115,7 +116,7 @@ const SECTIONS=[
  ['/duck','Hide a rubber duck on a friend’s island, right where you look. It quacks until they find it.',[['/duck listen','On your own island: is one hiding here? Warm or cold'],['/duck shelf','The ducks you found'],['/duck out','Yours that are still hiding. Call one back'],['/duck no','No ducks for me. /duck yes for yes again']]],
  ['/socks','Odd socks! One turns up now and then, and a friend finds the other. Make the pair and wear it.',[['/socks drawer','All your pairs'],['/socks wear SOCK','Put a pair on. They show over your boots, too'],['/socks off','Bare feet again'],['/socks call','Lost a sock? It comes back'],['/socks no','No socks for me. /socks yes for yes again']]],
  ['/plane','Fold a silly line into a paper plane. Right-click throws it. Aim for a friend’s nose!',[['/plane WORDS','Your own line on it'],['/plane menu','Write, pick a fold and a color'],['/plane board','The longest flights, today and ever'],['/plane off','Planes fly right past me. /plane on brings the boops back']]],
- ['/cans NAME','Two tin cans on a string. Whisper to a friend far away, and it comes out a bit wobbly. Sometimes it’s soup.',[['/can WORDS','Whisper into your can. A right-click with it works too'],['/cans','The menu. No friend around? Talk to yourself'],['/cans what','What?! Hear the last one without the wobble'],['/cans cut','Cut the string'],['/cans off','No cans for me. /cans on for yes again']]],
+ ['/cans ask NAME','Two tin cans on a string. Whisper to a friend far away, and it comes out a bit wobbly. Sometimes it’s soup.',[['/can WORDS','Whisper into your can. A right-click with it works too'],['/cans','The menu. No friend around? Talk to yourself'],['/cans what','What?! Hear the last one without the wobble'],['/cans cut','Cut the string'],['/cans off','No cans for me. /cans on for yes again']]],
  ['/windup','A tiny clockwork you. It waddles, waves, bonks into walls and falls over.',[['Right-click the ground with it','Off it goes'],['Right-click it','Wind it up. Once too often and it goes wild'],['Left-click it','Tip it over. Sneak and left-click puts it away'],['/windup give NAME','A tiny you for a friend. Right-clicking them with it works too']]],
  ['/think','A little cloud over your head with a cake, a sheep or a friend in it.',[['/think this','What you’re holding'],['/think of NAME','A friend’s face'],['/think surprise','Anything'],['/think off','Pop!']]],
  ['/kite','A kite on a real string: a shark, a slice of bread, a very long dragon... Jump into a gust and up you go.',[['Right-click with it','Up it goes. Again and it does a loop'],['Right-click a fence','Tie it there, and it stays up. An empty hand takes it back'],['Sneak + right-click','Reel it in'],['/kite menu','Pick a kite and how long the string is'],['/kite home','All your tied kites come down'],['/kite pull off','The wind leaves you alone. /kite pull on brings it back']]],
@@ -125,7 +126,7 @@ const SECTIONS=[
  ['/carry','Carry an animal home over your head. /carry again sets it down.'],
  ['/birthday','Is it yours today? Press it, if you feel like it.',[['/birthday stop','End the party'],['/birthday back','Back to where you were']]],
  ['/dance','Dance anywhere. Pick one from the list, or say which.',[['/dance floss','That one, right now'],['/dance moonwalk','Walk, run, jump, and keep dancing. Tap sneak to stop'],['/dance stop','And stop']]],
- ['/emote','Wave, bow, sit, hug, take a selfie. Our friend packs show the moves.',[['/emote t-pose','That one, right now'],['/emote stop','And stop']]],
+ ['/emote','Wave, bow, sit, hug, take a selfie. Our friend packs show the moves. Lie down in flat snow with /emote Lay down and leave a snow angel.',[['/emote t-pose','That one, right now'],['/emote stop','And stop']]],
  ['/oldmagic','Magic words your chat understands.',[['I wish to be special','Say it in chat and see']]]
 ]},
 {id:'island',n:'Room and island',s:'Both are yours, and free',where:'My place',c:'#7cff7c',i:'house',cmds:[
@@ -138,7 +139,7 @@ const SECTIONS=[
  ['/is base','What you built in r5, just the way you left it.',[['/is base list','If you have a few'],['/is base visit','Everybody else’s'],['/is base set','Arrive right here from now on']]],
  ['/goose','Gertie the Glamorous Goose stands by your door, and friends who visit dress her up.',[['/goose here','Put her here, or move her here'],['Click her','Dress her up'],['/goose surprise','Any outfit'],['/goose book','What your friends came up with'],['/goose friends off','Only I dress her. /goose friends on lets them again'],['/goose bye','Off on holiday. Her book stays']]],
  ['/gnome','Norman the Naughty Gnome moves in on your island. He only moves when nobody looks.',[['/gnome invite','Move in, Norman!'],['/gnome album','What you caught him at'],['/gnome here','Come over here. Then look away'],['/gnome hat','Another hat'],['/gnome bye','Off you go. The album stays']]],
- ['/film','Watch your island grow, one picture for each day somebody is there.',[['/film NAME','A friend’s island, if they trust you'],['/film show','Show yours to everybody near you'],['/film stop','Stop the film']]],
+ ['/film','Watch your island grow, one picture for every day you built something.',[['/film NAME','A friend’s island, if they trust you'],['/film show','Show yours to everybody near you'],['/film stop','Stop the film']]],
  ['/globe','Your island in a snow globe. Stand on it and pay 5 coins.',[['/globe for NAME','Make it a gift. The label says it’s from you']]],
  ['/bottle','Throw a note off your island. Whose shore will it reach?',[['/bottle write','Write one'],['/bottle open','Open one that washed up'],['/bottle found','The ones you found'],['/bottle mine','The ones you sent'],['/bottle no','No bottles for me. /bottle yes for yes again']]],
  ['/doorbell','Pick a silly doorbell for your suite door and your island’s friend doors.'],
@@ -193,7 +194,7 @@ const SECTIONS=[
  ['/tidy','Stacks and sorts your pockets. Your hotbar stays as it is.',[['/tidy chest','The chest you look at']]],
  ['/storage','Your storage terminal. Look at it first.',[['/storage info','What is this one?'],['/storage share','Everybody may use it'],['/storage private','Only me again'],['/storage trust NAME','Let a friend use all your storage'],['/storage untrust NAME','Not anymore'],['/storage trusted','Who may']]],
  ['/chests','How to make big chests, copper to diamond.',[['/furnaces','Faster furnaces, too'],['/chests join','For two that already stood side by side. New ones join by themselves']]],
- ['/land','Whose spot is this, and may I build here?',[['/land trust NAME','A friend may build on your land'],['/land untrust NAME','Not anymore'],['/land builders','Who builds in town'],'To claim a spot of your own, use a golden hoe']],
+ ['/land','Whose spot is this, and may I build here?',[['/land trust NAME','Stand on your land: that friend may build there too'],['/land untrust NAME','Not anymore'],['/land builders','Who builds in town'],'To claim a spot of your own, use a golden hoe']],
  ['/stuff','Died? Your things wait here. Also where your r5 bags, trophies and bases went.',[['/stuff back','Right back into your pockets'],['/stuff storage','Take me to it']]],
  ['/note','One line to yourself before you go. It greets you when you come back.',[['/note WORDS','Leave it all at once'],['/note +','Just read it? Keep it for next time, too']]],
  ['/craft','A crafting table, right where you are.',[]],
@@ -211,11 +212,11 @@ const SECTIONS=[
  ['/trophies','Little statues of what friends did in r5.',[['/trophies take all','All of mine, please'],['/trophies case','A case to put them in'],['/trophies NAME','What a friend did'],['/trophies friends','What everybody did'],['/trophies move','Nudge the case you look at']]]
 ]},
 {id:'holidays',n:'Holidays',s:'Only for a little while',where:'Fun things',c:'#ff6b6b',i:'gift',cmds:[
- ['/tree','The big Christmas tree in town, until January 6. There’s a present with your name on it.',[['/tree back','Back to where you were']]],
- ['/santa','Secret Santa. Draw a friend, wrap something silly.',[['/santa join','Put my name in the hat'],['/santa box','Fill the box and wrap it'],['/santa shake','Shake yours'],['/santa open','Open yours'],['/santa who','Guess who it was']]],
- ['/sleigh','At night around Christmas, until December 30: fly over town with Santa.',[['/sleigh donut','Ride the donut'],['/sleigh toss','Drop a present'],['/sleigh off','Hop off']]],
- ['/capsule','The time capsule, until the end of January 5: one thing and a note to next year’s you.',[['/capsule in','Put in what I’m holding'],['/capsule note','Write the note'],['/capsule back','Take it out again, while the lid is up']]],
- ['/newyear','New Year’s Eve at the Palace. A ball drop every hour, all day.',[['/newyear party','What’s next, and where to go'],['/newyear home','Your own midnight, if it’s another one'],['/newyear toast','A glass at Bob’s, after midnight'],['/newyear quiet','No hourly bangs for me'],['/newyear back','Back to where you were']]]
+ ['/tree','The big Christmas tree in the town park. There’s a present with your name on it.',[['/tree back','Back to where you were']],{on:'12-20..01-06'}],
+ ['/santa','Secret Santa. Draw a friend, wrap something silly.',[['/santa join','Put my name in the hat'],['/santa box','Fill the box and wrap it'],['/santa shake','Shake yours'],['/santa open','Open yours'],['/santa who','Guess who it was']],{on:'12-01..01-06'}],
+ ['/sleigh','At night around Christmas, until December 30: fly over town with Santa.',[['/sleigh donut','Ride the donut'],['/sleigh toss','Drop a present'],['/sleigh off','Hop off']],{on:'12-20..12-30'}],
+ ['/capsule','The time capsule, until the end of January 5: one thing and a note to next year’s you.',[['/capsule in','Put in what I’m holding'],['/capsule note','Write the note'],['/capsule back','Take it out again, while the lid is up']],{on:'12-24..01-05'}],
+ ['/newyear','New Year’s Eve at the Palace. A ball drop every hour, all day.',[['/newyear party','What’s next, and where to go'],['/newyear home','Your own midnight, if it’s another one'],['/newyear toast','A glass at Bob’s, after midnight'],['/newyear quiet','No hourly bangs for me'],['/newyear back','Back to where you were']],{on:'12-24..01-01'}]
 ]},
 {id:'phone',n:'On a phone',s:'Or a tablet, or a console',where:'Help',c:'#8de1ff',i:'phone',cmds:[
  ['/couch','The short menu. Feet up, no typing.'],
