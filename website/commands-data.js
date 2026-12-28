@@ -1,6 +1,7 @@
 /* Every command on the page. One line per command: [command, what it does, [its sub commands], 'soon' if it comes with the next update].
    A word in CAPITALS is something you fill in. In a list of sub commands, a plain string is a small heading.
    where: the page of the BUMS compass that has these things, by its name there.
+   {on:'12-20..01-06'} at the end of a line: it's only on the page on those days, Mountain time, both included, every year.
    Only what everybody can use: anybody can read this file. */
 const SECTIONS=[
 {id:'places',n:'Go places',s:'Town, the Palace, home',where:'Go somewhere',c:'#7cffcb',i:'sign',cmds:[
@@ -211,11 +212,11 @@ const SECTIONS=[
  ['/trophies','Little statues of what friends did in r5.',[['/trophies take all','All of mine, please'],['/trophies case','A case to put them in'],['/trophies NAME','What a friend did'],['/trophies friends','What everybody did'],['/trophies move','Nudge the case you look at']]]
 ]},
 {id:'holidays',n:'Holidays',s:'Only for a little while',where:'Fun things',c:'#ff6b6b',i:'gift',cmds:[
- ['/tree','The big Christmas tree in town, until January 6. There’s a present with your name on it.',[['/tree back','Back to where you were']]],
- ['/santa','Secret Santa. Draw a friend, wrap something silly.',[['/santa join','Put my name in the hat'],['/santa box','Fill the box and wrap it'],['/santa shake','Shake yours'],['/santa open','Open yours'],['/santa who','Guess who it was']]],
- ['/sleigh','At night around Christmas, until December 30: fly over town with Santa.',[['/sleigh donut','Ride the donut'],['/sleigh toss','Drop a present'],['/sleigh off','Hop off']]],
- ['/capsule','The time capsule, until the end of January 5: one thing and a note to next year’s you.',[['/capsule in','Put in what I’m holding'],['/capsule note','Write the note'],['/capsule back','Take it out again, while the lid is up']]],
- ['/newyear','New Year’s Eve at the Palace. A ball drop every hour, all day.',[['/newyear party','What’s next, and where to go'],['/newyear home','Your own midnight, if it’s another one'],['/newyear toast','A glass at Bob’s, after midnight'],['/newyear quiet','No hourly bangs for me'],['/newyear back','Back to where you were']]]
+ ['/tree','The big Christmas tree in the town park. There’s a present with your name on it.',[['/tree back','Back to where you were']],{on:'12-20..01-06'}],
+ ['/santa','Secret Santa. Draw a friend, wrap something silly.',[['/santa join','Put my name in the hat'],['/santa box','Fill the box and wrap it'],['/santa shake','Shake yours'],['/santa open','Open yours'],['/santa who','Guess who it was']],{on:'12-01..01-06'}],
+ ['/sleigh','At night around Christmas, until December 30: fly over town with Santa.',[['/sleigh donut','Ride the donut'],['/sleigh toss','Drop a present'],['/sleigh off','Hop off']],{on:'12-20..12-30'}],
+ ['/capsule','The time capsule, until the end of January 5: one thing and a note to next year’s you.',[['/capsule in','Put in what I’m holding'],['/capsule note','Write the note'],['/capsule back','Take it out again, while the lid is up']],{on:'12-24..01-05'}],
+ ['/newyear','New Year’s Eve at the Palace. A ball drop every hour, all day.',[['/newyear party','What’s next, and where to go'],['/newyear home','Your own midnight, if it’s another one'],['/newyear toast','A glass at Bob’s, after midnight'],['/newyear quiet','No hourly bangs for me'],['/newyear back','Back to where you were']],{on:'12-24..01-01'}]
 ]},
 {id:'phone',n:'On a phone',s:'Or a tablet, or a console',where:'Help',c:'#8de1ff',i:'phone',cmds:[
  ['/couch','The short menu. Feet up, no typing.'],
