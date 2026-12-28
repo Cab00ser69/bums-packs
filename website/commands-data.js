@@ -149,6 +149,7 @@ const SECTIONS=[
 {id:'coins',n:'Coins and shops',s:'Never real money',where:'Shops',c:'#ffd166',i:'coin',cmds:[
  ['/daily','A box to open every day, and small quests for coins.',[['/daily gift','Just the box, please']]],
  ['/shop','Blocks, food, gear, hats and looks.',[['/shop gear','Magnets, wings, paxels, the Charm of Keeping'],['/shop color','Everything colorful'],['/shop stone','Stone and bricks'],['/shop nature','Wood and nature'],['/shop fancy','Shiny and useful'],['/shop looks','Trails, halos, wings, and a tiny rainbow dragon for your shoulder. Right click tries him on, free']]],
+ ['/broom','Your magic broom. Hop on and fly!',[['/shop brooms','Wizbum’s broom shelf'],['/broom surprise','A look nobody expected'],['/broom called NAME','Give it a name']]],
  ['/wish','Rain, sun, autumn, a giant rainbow. Wizbum listens.',[['/wizbum','Visit his lamp house. One small wish a day is free there'],['/wish rain','Or just say “I wish for rain” in chat'],['/wish no','Never mind'],'You see the price first, and nothing happens until you say yes']],
  ['/coins','Your coins.',[['/coins pay NAME 5','Give some to a friend'],['/coins hold 10','Take some out to hold'],['/coins put','Put them all back']]],
  ['/bank','A savings jar, coins for a friend, the town pot.',[['/bank jar','Your savings jar'],['/bank send','Coins to a friend, also when they’re away'],['/bank pot','Vote for the next town treat'],['/bank tills','What each place in town sold']]],
