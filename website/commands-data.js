@@ -217,9 +217,10 @@ const SECTIONS=[
  ['/trophies','Little statues of what friends did in r5.',[['/trophies take all','All of mine, please'],['/trophies case','A case to put them in'],['/trophies NAME','What a friend did'],['/trophies friends','What everybody did'],['/trophies move','Nudge the case you look at']]]
 ]},
 {id:'holidays',n:'Holidays',s:'Only for a little while',where:'Fun things',c:'#ff6b6b',i:'gift',cmds:[
- ['/tree','The big Christmas tree in the town park. There’s a present with your name on it.',[['/tree back','Back to where you were']],{on:'12-20..01-01'}],
- ['/santa','Secret Santa. Draw a friend, wrap something silly.',[['/santa join','Put my name in the hat'],['/santa box','Fill the box and wrap it'],['/santa shake','Shake yours'],['/santa open','Open yours'],['/santa who','Guess who it was']],{on:'12-01..01-06'}],
- ['/sleigh','At night around Christmas, until December 30: fly over town with Santa.',[['/sleigh donut','Ride the donut'],['/sleigh toss','Drop a present'],['/sleigh off','Hop off']],{on:'12-20..12-30'}],
+ ['/tree','The big Christmas tree in the town park. There’s a present with your name on it.',[['/tree back','Back to where you were']],{on:'12-20..12-26'}],
+ ['/tree','The big New Year’s tree in the town park. All our faces are on it, and there’s a present with your name on it.',[['/tree back','Back to where you were']],{on:'12-27..01-01'}],
+ ['/santa','Secret Santa. Draw a friend, wrap something silly.',[['/santa join','Put my name in the hat'],['/santa box','Fill the box and wrap it'],['/santa shake','Shake yours'],['/santa open','Open yours'],['/santa who','Guess who it was']],{on:'12-01..12-26'}],
+ ['/sleigh','At night around Christmas, until December 26: fly over town with Santa.',[['/sleigh donut','Ride the donut'],['/sleigh toss','Drop a present'],['/sleigh off','Hop off']],{on:'12-20..12-26'}],
  ['/capsule','The time capsule, until the end of January 5: one thing and a note to next year’s you.',[['/capsule in','Put in what I’m holding'],['/capsule note','Write the note'],['/capsule back','Take it out again, while the lid is up']],{on:'12-24..01-05'}],
  ['/newyear','New Year’s Eve at the Palace. A big midnight for everybody, every hour, all day.',[['/newyear party','What’s next, and where to go'],['/newyear home','Tell us which midnight is yours, and we’ll cheer'],['/newyear toast','One glass at Bob’s, at any midnight you like'],['/newyear quiet','Only my own midnight, please'],['/newyear back','Back to where you were']],{on:'12-24..01-01'}]
 ]},
