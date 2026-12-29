@@ -36,7 +36,7 @@ const SECTIONS=[
  ['/luckybums','Pillars made of lucky blocks. Stand on luck, hope hard.',[['/luckybums join','Get in'],['/luckybums practice','On your own'],['/luckybums watch','Watch'],['/luckybums rules','How it works']],{g:2,t:'Lucky Bums'}],
  ['/luckylands','Your own island with a house made of lucky blocks.',[['/luckylands join','Get in'],['/luckylands maps','The maps'],['/luckylands blocks','What the lucky blocks do']],{g:8,t:'Lucky Lands'}],
  ['/hungry','The hunger games on a giant pie. Run before your slice gets eaten.',[['/hungrygames join','Get in'],['/hungrygames food','What’s worth eating'],['/hungrygames slices','What each slice does to you'],['/hungrygames gift','Out already? Send a friend a gift by chicken']],{g:31,t:'Hungry Games'}],
- ['/glitter','A battle royale where every block drops random loot.',[['/glitter join','Get in'],['/glitter ready','I have enough loot: let the fight begin'],['/glitter menu','The menu']],{g:12,t:'GLITTERizer'}],
+ ['/glitter','A battle royale where every block drops random loot.',[['/glitter join','Get in'],['/glitter ready','I have enough loot: let the fight begin'],['/glitter menu','The menu'],['/glitter things','Tick what can drop: silly gadgets, netherite mixes, treasure and more']],{g:12,t:'GLITTERizer'}],
  ['/hotpotato','Pass the lit TNT on before it goes BOOM.',[['/hotpotato join','Get in'],['/hotpotato watch','Watch'],['/hotpotato rules','How it works']],{g:5,t:'Hot Potato'}],
  ['/tntrun','The floor falls away behind your feet. Never stop.',[['/tntrun join','Get in'],['/tntrun practice','On your own'],['/tntrun watch','Watch'],['/tntrun rules','How it works']],{g:4,t:'TNT Run'}],
  ['/spleef','Dig the snow out from under everybody else.',[['/spleef join','Get in'],['/spleef practice','On your own'],['/spleef watch','Watch'],['/spleef rules','How it works']],{g:3,t:'Spleef Chaos'}],
@@ -157,7 +157,7 @@ const SECTIONS=[
  ['/bank','A savings jar, coins for a friend, the town pot.',[['/bank jar','Your savings jar'],['/bank send','Coins to a friend, also when they’re away'],['/bank pot','Vote for the next town treat'],['/bank tills','What each place in town sold']]],
  ['/forge','Dream up something of your own.',[['/forge dream WORDS','Say what you’re dreaming of'],['/forge ideas','Some ideas'],['/forge wilder','Make it wilder!'],['/forge make','Yes, that one'],['/forge claim','A dream of yours is finished? Take it']]],
  ['/gubbins','Gubbins the Goblin. Three odd things a day.',[['/gubbins haggle','Try it'],['/gubbins tale','A story'],['/gubbins found','What you got from him so far']]],
- ['/edward','Enchants, more and bigger than you know them.',[['/edward sets','Sets of armor that go together'],['/edward save','Put your enchanted books in the library']]],
+ ['/edward','Enchants, more and bigger than you know them. Try Toot Toot trousers: sneak, jump, and up you go!',[['/edward sets','Sets of armor that go together'],['/edward save','Put your enchanted books in the library']]],
  ['/gift','Give a friend a look from the shop.',[['/unwrap','Open one you got']]],
  ['/trash','Randy the Raccoon takes what you don’t want. He only asks about very special things.']
 ]},
