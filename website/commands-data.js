@@ -234,7 +234,7 @@ const SECTIONS=[
  ['/phone GAMERTAG','Type it once on your computer. Then you’re the same you on both. Join from the phone within 30 minutes.',[['/phoneunlink','Undo it']]]
 ]},
 {id:'help',n:'Help',s:'Stuck? Start here',where:'Help',c:'#ffe27a',i:'ask',cmds:[
- ['/bums','The BUMS compass. One menu for everything here.',[['/bums compass','Lost it? Here’s another. Or put it away'],['/bums new','What’s new since you last looked'],['/bums tell','An idea, a bug, or something you love. We read all of them']]],
+ ['/bums','The BUMS compass. One menu for everything here.',[['/compass','Lost it? Here’s another'],['/bums compass','Put it away, or bring it back'],['/bums new','What’s new since you last looked'],['/bums tell','An idea, a bug, or something you love. We read all of them']]],
  ['/help','How do I...? Or just ask in chat.'],
  ['/all','This whole list in the game, to scroll through. Click one and it runs.',[['/commands','The same thing']]],
  ['/guide','How everything works, a short chapter at a time.',[['/guide book','A real book to carry']]],
