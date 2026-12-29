@@ -1,17 +1,15 @@
 // The whole of functions/api, against a real local Pages server with its own empty database, and the page in a real browser if playwright is there.
 //   node tests/magic.mjs        (needs npx; starts wrangler by itself)
 import { spawn } from "node:child_process";
-import { createServer } from "node:http";
 import { generateKeyPairSync, sign, createHash, randomBytes, randomUUID } from "node:crypto";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const PORT = 8799, AT = `http://localhost:${PORT}`, { publicKey, privateKey } = generateKeyPairSync("ed25519"), other = generateKeyPairSync("ed25519").privateKey;
-// stands in for Claude: remembers what it was sent, says what we tell it to
-const heard = []; let says = { stop_reason: "end_turn", content: [{ type: "text", text: "Heard you! See https://evil.example/x <b>now</b>" }] };
-const pretend = createServer((q, r) => { let b = ""; q.on("data", d => b += d); q.on("end", () => { heard.push({ key: q.headers["x-api-key"], ...JSON.parse(b) }); r.end(JSON.stringify(says)); }); }).listen(8798);
-const server = spawn("npx", ["--yes", "wrangler@4", "pages", "dev", "website", "--port", `${PORT}`, "--d1", "MAGIC", "--persist-to", mkdtempSync(join(tmpdir(), "magic-")), "--compatibility-date", "2026-12-01", "--binding", `GAME_KEY=${publicKey.export({ type: "spki", format: "der" }).toString("base64")}`, "--binding", "CLAUDE_KEY=pretend", "--binding", "CLAUDE_AT=http://127.0.0.1:8798"], { detached: true, stdio: ["ignore", "pipe", "pipe"] });
+// a file of first ideas: only its fingerprint is known to the server
+const FIRST = JSON.stringify([{ kind: "idea", title: "Old pond", words: "It's \"wet\"", size: "s", bees: ["Dig", "Fill"], stage: "making", stars: [] }, { kind: "game", title: "Climbing", words: "Up", size: "q", bees: [], stage: "idea", stars: [] }]);
+const server = spawn("npx", ["--yes", "wrangler@4", "pages", "dev", "website", "--port", `${PORT}`, "--d1", "MAGIC", "--persist-to", mkdtempSync(join(tmpdir(), "magic-")), "--compatibility-date", "2026-12-01", "--binding", `GAME_KEY=${publicKey.export({ type: "spki", format: "der" }).toString("base64")}`, "--binding", `SEED=${createHash("sha256").update(FIRST).digest("hex")}`], { detached: true, stdio: ["ignore", "pipe", "pipe"] });
 let out = ""; server.stdout.on("data", d => out += d); server.stderr.on("data", d => out += d);
 let bad = 0; const ok = (what, yes, more = "") => { console.log(yes ? "ok  " : "FAIL", what, yes ? "" : more); if (!yes) bad++; };
 const sha = s => createHash("sha256").update(s).digest("hex");
@@ -24,7 +22,7 @@ const web = async (what, body, cookie = "", origin = AT) => {
   const r = await fetch(`${AT}/api/${what}`, { method: body ? "POST" : "GET", headers: { ...(body && { "content-type": "application/json" }), ...(origin && { origin }), cookie }, body: body && JSON.stringify(body) });
   return { status: r.status, cookie: (r.headers.get("set-cookie") || "").split(";")[0], flags: r.headers.get("set-cookie") || "", text: "", ...await r.json() };
 };
-const A = randomUUID(), H = randomUUID(), S = randomUUID(), both = [{ who: A, name: "Ann", role: "admin" }, { who: H, name: "Hal", role: "helper" }];
+const A = randomUUID(), B = randomUUID(), C = randomUUID(), H = randomUUID(), S = randomUUID(), both = [{ who: A, name: "Ann", role: "admin" }, { who: B, name: "Bea", role: "admin" }, { who: C, name: "Cat", role: "admin" }, { who: H, name: "Hal", role: "helper" }];
 let codes = 0;
 const knock = async who => { const t = randomBytes(32).toString("base64url"), code = "K" + String(codes++).padStart(7, "2"); return { t, code, r: await game({ kind: "ticket", hash: sha(t), code: sha(code), who }) }; };
 const enter = async who => (await web("in", { ticket: (await knock(who)).t })).cookie;
@@ -37,7 +35,7 @@ try {
   ok("a changed message", (await game({ kind: "list", people: both }, privateKey, " ")).status === 403);
   ok("an old message", (await game({ kind: "list", people: both, at: Date.now() - 180000 })).status === 403);
   ok("a message for somewhere else", (await game({ kind: "list", people: both, to: "elsewhere" })).status === 403);
-  ok("the list", (await game({ kind: "list", people: both })).people === 2);
+  ok("the list", (await game({ kind: "list", people: both })).people === 4);
   ok("an older list changes nothing", (await game({ kind: "list", people: [], at: Date.now() - 60000 })).old === true);
   ok("no ticket for somebody who isn't on it", (await knock(S)).r.status === 409);
 
@@ -54,38 +52,58 @@ try {
   const late = randomBytes(32).toString("base64url"); await game({ kind: "ticket", hash: sha(late), code: sha("LATE"), who: H, at: Date.now() - 118000 });
   ok("a ticket sent late still works", (await web("hello", { ticket: late })).name === "Hal");
 
-  await web("add", { title: "A slide", asker: "Bea", why: "Whee <b>" }, hal);
-  let b = await web("add", { title: "Secret cake", asker: "Ann", why: "Shh" }, ann);
-  const id = t => b.requests.find(r => r.title === t).id, slide = id("A slide"), cake = id("Secret cake");
-  b = await web("surprise", { id: cake, on: true }, ann); await web("note", { id: cake, words: "Shhh, cake" }, ann); await web("test", { id: cake, words: "Eat it" }, ann);
+  const bea = await enter(B), cat = await enter(C), idea = (b, t) => (b.ideas || []).find(i => i.title === t);
+  await web("add", { title: "A slide", words: "Whee <b>", size: "s" }, hal);
+  let b = await web("add", { title: "Secret cake", words: "Shh", size: "q" }, ann);
+  const slide = idea(b, "A slide").id, cake = idea(b, "Secret cake").id, get = async (t, who = ann) => idea(await web("board", null, who), t);
+  await web("surprise", { id: cake, on: true }, ann); await web("note", { id: cake, words: "Shhh, cake" }, ann); await web("mark", { id: cake, mark: "star" }, ann);
   const seen = JSON.stringify(await web("board", null, hal));
-  ok("a helper sees nothing of a surprise", /A slide/.test(seen) && !/cake|Shh|Eat it/i.test(seen), seen);
-  ok("a helper can't touch a surprise", (await web("note", { id: cake, words: "hi" }, hal)).status === 404);
-  for (const [what, body] of [["move", { id: slide, to: "live" }], ["surprise", { id: slide, on: true }], ["edit", { id: slide, title: "x", asker: "x", why: "x" }], ["test", { id: slide, words: "x" }], ["tried", { test: 1, on: true }]]) ok(`a helper can't ${what}`, (await web(what, body, hal)).status === 403);
-  ok("a helper can add a note", (await web("note", { id: slide, words: "Yes please" }, hal)).requests?.[0].notes[0].by === "Hal");
-  ok("no such state", (await web("move", { id: slide, to: "gone" }, ann)).status === 400);
-  ok("empty and too long", (await web("add", { title: " ", asker: "a", why: "b" }, ann)).status === 400 && (await web("add", { title: "x".repeat(81), asker: "a", why: "b" }, ann)).status === 400);
-  b = await web("move", { id: slide, to: "testing" }, ann); b = await web("test", { id: slide, words: "Slide down" }, ann);
-  const t = b.requests.find(r => r.id === slide).tests[0].id; b = await web("tried", { test: t, on: true }, ann);
-  const s = b.requests.find(r => r.id === slide); ok("moved, with who did it, and tried", s.state === "testing" && s.notes.some(n => n.kind === "move" && n.by === "Ann") && s.tests[0].tried === 1);
-  b = await web("edit", { id: slide, title: "A long slide", asker: "Bea", why: "Whee" }, ann); ok("changed words", b.requests.find(r => r.id === slide).title === "A long slide");
+  ok("a helper sees nothing of a surprise", /A slide/.test(seen) && !/cake|Shh/i.test(seen), seen);
+  ok("a helper can't touch a surprise", (await web("note", { id: cake, words: "hi" }, hal)).status === 404 && (await web("mark", { id: cake, mark: "star" }, hal)).status === 404);
+  for (const [what, body] of [["move", { id: slide, to: "talk" }], ["surprise", { id: slide, on: true }], ["hold", { id: slide, on: true }], ["gone", { id: slide }], ["add", { kind: "game", title: "x", words: "x", size: "q" }]]) ok(`a helper can't ${what}`, (await web(what, body, hal)).status === 403);
+  ok("a helper can comment, star and change their own words", idea(await web("note", { id: slide, words: "Yes please" }, hal), "A slide").notes[0].by === "Hal" && idea(await web("mark", { id: slide, mark: "star" }, hal), "A slide").marks[0].by === "Hal" && (await web("edit", { id: slide, title: "A slide", words: "Wheee", size: "s" }, hal)).status === 200);
+  await web("add", { title: "Ann's", words: "a", size: "q" }, ann);
+  ok("but not somebody else's", (await web("edit", { id: (await get("Ann's")).id, title: "x", words: "x", size: "q" }, hal)).status === 403);
+  ok("empty, too long, no such size, stage or mark", (await Promise.all([web("add", { title: " ", words: "b", size: "q" }, ann), web("add", { title: "x".repeat(81), words: "b", size: "q" }, ann), web("add", { title: "x", words: "b", size: "toString" }, ann), web("move", { id: slide, to: "gone" }, ann), web("mark", { id: slide, mark: "keep" }, ann)])).every(r => r.status === 400));
   ok("odd names for actions", (await web("constructor", {}, ann)).status === 404 && (await web("__proto__", {}, ann)).status === 404);
 
-  const before = heard.length, two = await Promise.all([1, 2].map(() => web("answer", { id: slide }, hal)));
-  b = await web("board", null, ann); const mine = b.requests.find(r => r.id === slide).notes.filter(n => n.kind === "claude");
-  ok("Claude answers once, without links", mine.length === 1 && heard.length === before + 1 && mine[0].by === "Claude" && !/evil/.test(mine[0].words) && two.every(r => r.status === 200), JSON.stringify(mine));
-  ok("Claude only talks, and hears only this request", !heard.at(-1).tools && heard.at(-1).key === "pretend" && !/cake/i.test(JSON.stringify(heard.at(-1).messages)));
-  ok("no answer to its own answer", (await web("answer", { id: slide }, ann)).status === 200 && heard.length === before + 1);
-  ok("no answer for a helper on a surprise, or a stranger", (await web("answer", { id: cake }, hal)).status === 404 && (await web("answer", { id: slide })).status === 401);
-  says = { stop_reason: "refusal", content: [] }; await web("note", { id: slide, words: "And now?" }, ann);
-  ok("no good answer is said kindly, and can be asked again", (await web("answer", { id: slide }, ann)).status === 503 && (await web("answer", { id: slide }, ann)).status === 503 && heard.length === before + 3);
-  says = { stop_reason: "end_turn", content: [{ type: "text", text: "Whee <img src=x>" }] };
-  const spare = (await web("add", { title: "Spare", asker: "a", why: "b".repeat(1500) }, ann)).requests.find(r => r.title === "Spare").id;
-  ok("a helper can't take one off, an admin can", (await web("gone", { id: spare }, hal)).status === 403 && !(await web("gone", { id: spare }, ann)).requests.some(r => r.id === spare));
+  await web("mark", { id: slide, mark: "star" }, ann); await web("mark", { id: slide, mark: "star" }, ann);
+  let s = await get("A slide"); ok("one star each, with names", s.marks.length === 2 && s.marks.filter(m => m.mine).length === 1, JSON.stringify(s.marks));
+  s = idea(await web("mark", { id: slide, mark: null }, ann), "A slide"); ok("a star can come off", s.marks.length === 1 && s.marks[0].by === "Hal");
+  const words = idea(await web("board", null, ann), "A slide").notes[0].id; await web("unsay", { note: words }, ann); ok("nobody takes back somebody else's words", (await get("A slide")).notes.length === 1);
+  await web("unsay", { note: words }, hal); ok("your own you can", (await get("A slide")).notes.length === 0);
 
-  const w = { kind: "add", id: "x1", title: "From the console", asker: "Dot", why: "Because", by: "Claude" }, first = await game(w);
+  ok("nothing starts straight from an idea", (await web("move", { id: slide, to: "making" }, ann)).status === 409);
+  s = idea(await web("move", { id: slide, to: "talk" }, ann), "A slide"); const days = (s.until - Date.now()) / 864e5;
+  ok("a swarm gets three days to talk", s.stage === "talk" && days > 2.99 && days <= 3 && !s.free, days);
+  s = idea(await web("move", { id: cake, to: "talk" }, ann), "Secret cake"); ok("a quick win gets one", (s.until - Date.now()) / 864e5 <= 1);
+  ok("not before the others spoke", (await web("move", { id: slide, to: "making" }, ann)).status === 409);
+  for (const who of [ann, bea, hal]) await web("mark", { id: slide, mark: "star" }, who);
+  ok("a helper's star doesn't stand in for an admin's", !(await get("A slide")).free);
+  await web("mark", { id: slide, mark: "star" }, cat); ok("all admins starred it: it's free", (await get("A slide")).free);
+  s = idea(await web("hold", { id: slide, on: true }, cat), "A slide"); ok("wait, let's talk", s.hold === "Cat" && !s.free && (await web("move", { id: slide, to: "making" }, ann)).status === 409);
+  await web("hold", { id: slide, on: false }, cat); s = idea(await web("move", { id: slide, to: "making" }, ann), "A slide"); ok("go on, and it starts", s.stage === "making" && s.notes.map(n => n.words).join() === "talk,wait,go on,making", JSON.stringify(s.notes));
+  s = idea(await web("move", { id: cake, to: "making", anyway: true }, ann), "Secret cake"); ok("starting early works, and the board says who", s.stage === "making" && s.notes.at(-1).words === "making early" && s.notes.at(-1).by === "Ann");
+
+  const plant = body => fetch(`${AT}/api/seed`, { method: "POST", body }).then(async r => ({ status: r.status, ...await r.json() }));
+  ok("only the right file fills the board", (await plant(FIRST + " ")).status === 403 && (await plant("undefined")).status === 403 && (await plant("")).status === 403);
+  const sown = await Promise.all([plant(FIRST), plant(FIRST)]); ok("and only once", (await plant(FIRST)).old === true && (await web("board", null, ann)).ideas.filter(i => i.title === "Old pond").length === 1, JSON.stringify(sown));
+  s = await get("Old pond"); ok("with its small jobs", s.bees.join() === "Dig,Fill" && s.stage === "making" && s.words === 'It\'s "wet"' && s.by === "Claude");
+  const climb = (await get("Climbing")).id; await web("mark", { id: climb, mark: "keep" }, ann); await web("mark", { id: climb, mark: "retire" }, ann); await web("mark", { id: climb, mark: "polish" }, bea);
+  ok("one word each on a game", (await get("Climbing")).marks.map(m => m.mark).sort().join() === "polish,retire");
+  ok("a game has no stars and no roadmap", (await web("mark", { id: climb, mark: "star" }, ann)).status === 400 && (await web("move", { id: climb, to: "talk" }, ann)).status === 400);
+
+  s = idea(await web("add", { kind: "wish", title: "A hat for Dot", words: "Tall", size: "q" }, hal), "A hat for Dot");
+  ok("magic for one: no waiting", s.kind === "wish" && (await web("move", { id: s.id, to: "talk" }, ann)).status === 400 && idea(await web("move", { id: s.id, to: "making" }, ann), "A hat for Dot").notes.at(-1).words === "making");
+  s = idea(await web("kind", { id: s.id, to: "idea" }, ann), "A hat for Dot"); ok("good for everybody: then everybody gets their time", s.kind === "idea" && s.stage === "idea" && (await web("move", { id: s.id, to: "making" }, ann)).status === 409 && (await web("kind", { id: s.id, to: "wish" }, hal)).status === 403 && (await web("kind", { id: climb, to: "wish" }, ann)).status === 400);
+
+  const w = { kind: "add", id: "x1", title: "From the console", asker: "Claude", why: "Because", by: "Claude" }, first = await game(w);
   ok("the console writes one down, once", first.id > 0 && (await game(w)).old === true && (await game({ kind: "note", request: first.id, by: "Claude", words: "On it" })).ok);
-  ok("the console reads it all", (await game({ kind: "board" })).requests.length === 3);
+  ok("the console can't start early either", (await game({ kind: "note", request: first.id, by: "Claude", words: "to: making" })).status === 409 && (await game({ kind: "note", request: first.id, by: "Claude", words: "to: moon" })).status === 400);
+  ok("but it moves things along", (await game({ kind: "note", request: slide, by: "Claude", words: "to: testing" })).ok && (await get("A slide")).stage === "testing");
+  const all = (await game({ kind: "board" })).requests, r = all.find(r => r.id === slide);
+  ok("the console reads it all, in the game's words", all.length === 7 && ["id", "title", "asker", "why", "state", "surprise"].every(k => r[k] !== undefined) && Array.isArray(r.tests) && r.notes.every(n => n.kind && n.by && n.words) && r.asker.includes("star: Bea") && r.state === "testing", JSON.stringify(r));
+  ok("an admin can take one off", !idea(await web("gone", { id: first.id }, ann), "From the console"));
 
   const again = await enter(A); await web("out", {}, ann);
   ok("signing out works everywhere", (await web("board", null, ann)).status === 401 && (await web("board", null, again)).status === 401);
@@ -103,21 +121,26 @@ try {
       await p.goto(`${AT}/in`); await p.waitForSelector("#code"); await wide("door"); await shot("door");
       await p.fill("#code", "WRONG"); await p.press("#code", "Enter"); await p.waitForSelector(".oops");
       const k = await knock(A); await p.goto(`${AT}/magic#${k.t}`); await p.waitForSelector("[data-do=in]"); ok(`${size}: the ticket is out of the address`, !p.url().includes(k.t)); await shot("hi");
-      await p.click("[data-do=in]"); await p.waitForSelector(".cards"); await p.reload(); await p.waitForSelector(".cards"); await shot("board");
-      ok(`${size}: titles have room`, await p.evaluate(() => [...document.querySelectorAll(".card h3")].every(h => h.offsetWidth > innerWidth * .5)));
-      await p.click("[data-do=adding]"); await p.fill("#new-title", `Pond ${size}`); await p.fill("#new-asker", "Cal"); await p.fill("#new-why", "Ducks <img src=x onerror=alert(1)>"); await p.click("[data-form=add] .go");
-      const c = p.locator(".card", { has: p.locator("h3", { hasText: `Pond ${size}` }) }); await c.locator("[data-form=note] input").fill("Quack"); await c.locator("[data-form=note] button").click(); await c.getByText("Quack").waitFor(); await c.getByText("Whee <img src=x>").first().waitFor();
-      await c.locator("[data-form=test] input").fill("Swim"); await c.locator("[data-form=test] button").click(); await c.locator("[data-do=tried]").click(); await c.locator(".tests .ok").waitFor();
-      await c.locator("[data-to=making]").click(); await c.getByText("Ann moved it to Being made").waitFor(); await c.locator("[data-do=surprise]").click(); await c.locator(".shh").waitFor();
-      await c.locator("[data-do=edit]").click(); await c.locator("[data-form=edit] input").first().fill(`Big pond ${size}`); await c.locator("[data-form=edit] .go").click(); await p.locator("h3", { hasText: `Big pond ${size}` }).waitFor();
-      ok(`${size}: the example's pictures`, await p.evaluate(async () => { const all = [...document.querySelectorAll(".shots img")]; await Promise.all(all.map(i => i.decode())); return all.length === 3; }));
-      ok(`${size}: words stay words`, await p.locator(".card img").count() === 0); await wide("board"); await shot("board2");
-      const h = await knock(H); await p.goto(`${AT}/magic#${h.t}`); await p.click("[data-do=in]"); await p.locator("text=a helper").waitFor(); ok(`${size}: a helper sees no pond`, !/pond/i.test(await p.textContent("#view"))); await shot("helper");
+      await p.click("[data-do=in]"); await p.waitForSelector("#road"); await p.reload(); await p.waitForSelector("#road"); await wide("board"); await shot("board");
+      const d = p.locator("dialog[open]"), pond = `Pond ${size}`, star = d.locator("[data-do=star]");
+      await p.click("[data-do=add][data-k=idea]"); await p.fill("#idea-title", pond); await p.fill("#idea-words", "Ducks <img src=x onerror=alert(1)>"); await p.selectOption("#idea-size", "s"); await p.click("[data-form=add] .go");
+      await d.locator("h2", { hasText: pond }).waitFor(); await star.click(); await d.locator("[data-do=star][aria-pressed=true]").waitFor();
+      ok(`${size}: focus stays on the star`, await p.evaluate(() => document.activeElement?.dataset.do === "star" && !!document.activeElement.closest("dialog")));
+      await d.locator("textarea").fill("Quack"); await d.locator("[data-form=note] .go").click(); await d.locator(".talk li", { hasText: "Quack" }).waitFor(); ok(`${size}: the box is empty again`, await d.locator("textarea").inputValue() === "");
+      await d.locator("[data-to=talk]").click(); await d.locator("[data-to=making]", { hasText: "Start early" }).click(); await d.locator("[data-to=making]", { hasText: "Really" }).waitFor(); await d.locator("[data-do=hold]").click(); await d.getByText("Ann said wait").waitFor();
+      await wide("dialog"); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${size}-one.png` });
+      await d.locator("[data-do=edit]").click(); await d.locator("#edit-title").fill(`Big pond ${size}`); await d.locator("[data-form=edit] .go").click(); await d.locator("h2", { hasText: `Big pond ${size}` }).waitFor();
+      ok(`${size}: words stay words`, await p.locator("main img:not(.shots img), dialog img").count() === 0);
+      await p.keyboard.press("Escape"); await p.waitForFunction(() => !document.querySelector("dialog[open]"));
+      const play = p.locator("#games .n", { hasText: "Climbing" }); await play.locator("[data-k=keep]").click(); await play.locator("[data-k=polish]").click(); await play.locator("[data-k=polish][aria-pressed=true]").waitFor(); ok(`${size}: one vote`, await play.locator("[aria-pressed=true]").count() === 1);
+      await p.click("[data-do=f][data-k=b]"); await p.click("[data-do=f][data-k=all]"); await p.waitForTimeout(300); await p.reload(); await p.waitForSelector("#road"); await wide("board, full"); await shot("board2");
+      const b2 = await knock(B); await p.goto(`${AT}/magic#${b2.t}`); await p.click("[data-do=in]"); await p.waitForSelector("#road"); ok(`${size}: another admin sees who starred`, await p.locator("#road .n", { hasText: `Big pond ${size}` }).getByText("★ Ann").count() === 1);
+      const h = await knock(H); await p.goto(`${AT}/magic#${h.t}`); await p.click("[data-do=in]"); await p.locator("text=a helper").waitFor(); ok(`${size}: a helper sees no cake`, !/cake/i.test(await p.textContent("body"))); await p.locator("#road .t1").first().click(); await d.waitFor(); ok(`${size}: and no admin buttons`, await d.locator("[data-do=move],[data-do=gone],[data-do=hold]").count() === 0); await p.keyboard.press("Escape");
       await p.click("[data-do=out]"); await p.waitForSelector("#code"); ok(`${size}: no errors`, !er.length, er.join("; ")); await ctx.close();
     }
     await br.close();
   }
   let last; for (let i = 0; i < 40; i++) last = await web("in", { code: "NOPE" + i });
   ok("guessing codes gets shut", last.status === 429); ok("the button still works then", (await web("in", { ticket: (await knock(A)).t })).status === 200);
-} catch (e) { bad++; console.error(e, out.slice(-3000)); } finally { pretend.close(); try { process.kill(-server.pid); } catch {} }
+} catch (e) { bad++; console.error(e, out.slice(-3000)); } finally { try { process.kill(-server.pid); } catch {} }
 console.log(bad ? `${bad} FAILED` : "ALL GOOD"); process.exit(bad ? 1 : 0);
