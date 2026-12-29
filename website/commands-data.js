@@ -73,7 +73,7 @@ const SECTIONS=[
  ['/guesswho','Twenty living mobs each. Name your friend’s secret one.',[['/guesswho join','Get in'],['/guesswho board NAME','Another set of mobs'],['/guesswho menu','The menu']],{g:22,t:'Guess Who'}],
  '@The casino',
  ['/casino','Slots, 21, Hold’em, roulette, Plinko, the Big Wheel and the Duck Derby.',[['/casino go','Take me there'],['/casino practice','Free chips. Nothing to lose'],['/casino coins','Back to real BUMS coins'],['/casino help GAME','How that one works'],['/casino bar','Something to drink']],{g:26,t:'Casino'}],
- ['/casino poker','Alone at the Hold’em table? Eight sharks take turns, for free chips or real coins. Up to 50 to win a day.',[['/casino poker easy','They pay to see almost anything'],['/casino poker medium','They know what their cards are worth'],['/casino poker hard','They bluff']]],
+ ['/casino poker','Alone at the Hold’em table? Eight sharks take turns, for free chips or real coins. Up to 200 to win a day.',[['/casino poker easy','They pay to see almost anything'],['/casino poker medium','They know what their cards are worth'],['/casino poker hard','They bluff']]],
  ['/casino pool','8-ball at the pool table in the casino. Sharky hustles.',[['/casino go','First walk over: it starts at the table'],['/casino pool friend','Against a friend'],['/casino pool shark','Against Sharky'],['/casino pool solo','Just knock some balls around'],['/casino pool bet COINS','Both put in the same, winner takes both'],['/casino pool leave','Put the cue down']],{g:30,t:'Pool'}]
 ]},
 {id:'fun',n:'Fun things',s:'Nobody wins, nobody loses',where:'Fun things',c:'#ff9be8',i:'balloon',cmds:[
