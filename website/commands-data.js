@@ -184,7 +184,7 @@ const SECTIONS=[
  ['/chatcolor','Your words in chat.',[['/chatcolor reset','Back to plain']]],
  ['/glow','A glowing outline in one of 16 colors. In games it goes dark by itself.',[['/glow pink','That color, right now'],['/glow off','Lights out. /glow on brings it back']]],
  ['/bumscape','One of twelve capes, free.',[['/bumscape frost','Or black, cherry, sculk, prismarine, redstone, embers, end, copper, aurora, moss, amethyst'],['/bumscape off','No cape']]],
- ['/armor','Hide your armor. It still keeps you safe.',[['/armor hide','Hide it all'],['/armor hide helmet','Just one piece'],['/armor show','Show it again']]],
+ ['/armor','One page for what shows on you: hide your backpack, armor, hat, socks, cape or shop looks. All of it still works.',[['/armor hide','Hide all my armor'],['/armor hide backpack','Just one thing'],['/armor show','Show my armor again']]],
  ['/trinkets','Double jump, cat slippers, a whoopee cushion and more.',[['/trinkets off','All off'],['/trinkets slippers','Your cat slippers']]],
  ['/shrink','Small. Again: big.',[['/shrink small','Small'],['/shrink tiny','Tiny!'],['/shrink off','Big again']]],
  ['/badges','The little pictures behind your name.',[['/badges mining','For mining One Blocks'],['/badges shop','The badge shop'],['/badges off','No badge']]],
