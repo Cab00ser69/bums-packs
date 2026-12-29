@@ -1,21 +1,25 @@
-// https://mcbums.net/api/...: signing in from the game, and the change requests behind https://mcbums.net/magic. See README.md.
+// https://mcbums.net/api/...: signing in from the game, and the planning board behind https://mcbums.net/magic. See README.md.
 // Everything people write lives in the D1 database bound as MAGIC, never in this repository.
 import { GAME_KEY } from "./_key.js";
-import { answer, awake } from "./_claude.js";
+import { SEEDS } from "./_seeds.js";
 
 const MINUTE = 60_000, DAY = 86_400_000;
 const TICKET = 10 * MINUTE, STAY = { admin: 7 * DAY, helper: 30 * DAY };
-const STATES = ["asked", "making", "testing", "live", "later"];
-const WRITES_A_DAY = 200, WRONG_CODES = 30, BIGGEST = 200_000, LONG = 1500, ANSWERS_A_DAY = 60;
+const STAGES = ["idea", "talk", "making", "testing", "live", "later"], VOTES = ["keep", "polish", "retire"];
+/** How long an idea stays open for everybody's word before anybody starts on it, by its size: quick win, swarm, big. */
+const TALK = { q: DAY, s: 3 * DAY, b: 3 * DAY };
+const WRITES_A_DAY = 400, WRONG_CODES = 30, BIGGEST = 200_000, LONG = 1500;
 
 const TABLES = [
   "CREATE TABLE IF NOT EXISTS people (who TEXT PRIMARY KEY, name TEXT NOT NULL, role TEXT NOT NULL)",
   "CREATE TABLE IF NOT EXISTS tickets (hash TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, who TEXT NOT NULL, until INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0)",
   "CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, who TEXT NOT NULL, until INTEGER NOT NULL)",
-  "CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, asker TEXT NOT NULL, why TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'asked', surprise INTEGER NOT NULL DEFAULT 0, by_name TEXT NOT NULL, at INTEGER NOT NULL, changed INTEGER NOT NULL)",
-  "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, request INTEGER NOT NULL, kind TEXT NOT NULL, by_name TEXT NOT NULL, words TEXT NOT NULL, at INTEGER NOT NULL)",
-  "CREATE TABLE IF NOT EXISTS tests (id INTEGER PRIMARY KEY AUTOINCREMENT, request INTEGER NOT NULL, words TEXT NOT NULL, tried INTEGER NOT NULL DEFAULT 0)",
   "CREATE TABLE IF NOT EXISTS facts (name TEXT PRIMARY KEY, value INTEGER NOT NULL)",
+  // kind: idea (for the whole server), wish (magic for one person: no waiting) or game. until: when its time to talk is over. hold: who said "wait". bees: the small jobs of a swarm, as JSON
+  "CREATE TABLE IF NOT EXISTS ideas (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL DEFAULT 'idea', title TEXT NOT NULL, words TEXT NOT NULL, size TEXT NOT NULL DEFAULT 'q', bees TEXT NOT NULL DEFAULT '[]', stage TEXT NOT NULL DEFAULT 'idea', until INTEGER NOT NULL DEFAULT 0, hold TEXT NOT NULL DEFAULT '', surprise INTEGER NOT NULL DEFAULT 0, by_name TEXT NOT NULL, at INTEGER NOT NULL, changed INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, idea INTEGER NOT NULL, kind TEXT NOT NULL, who TEXT NOT NULL, by_name TEXT NOT NULL, words TEXT NOT NULL, at INTEGER NOT NULL)",
+  // one per person and idea: a star, or for a game keep, polish or retire
+  "CREATE TABLE IF NOT EXISTS marks (idea INTEGER NOT NULL, who TEXT NOT NULL, mark TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (idea, who))",
 ];
 let ready = false;
 
@@ -38,15 +42,16 @@ export async function onRequest({ request, env, params }) {
     if (!ready) { await db.batch(TABLES.map(t => db.prepare(t))); ready = true; }
     const what = (params.path || []).join("/"), now = Date.now();
     if (what === "game") return json(await game(request, env, db, now));
-    if (request.method === "GET" && what === "board") return json({ ...await board(db, await me(request, db, now)), claude: awake(env) });
+    if (what === "seed") return json(await seed(request, env, db, now));
+    if (request.method === "GET" && what === "board") return json(await board(db, await me(request, db, now), now));
     if (request.method !== "POST" || !Object.hasOwn(DO, what)) throw new No(404, "Nothing here.");
     // only our own page may send things: a browser always says where a POST comes from
     if (request.headers.get("origin") !== new URL(request.url).origin) throw new No(403, "Not from here.");
     const body = await read(request);
-    if (what === "hello" || what === "in") return await DO[what](db, body, now, null, env);
+    if (what === "hello" || what === "in") return await DO[what](db, body, now);
     const you = await me(request, db, now);
     if (what !== "out") await enough(db, you, now);
-    return (await DO[what](db, body, now, you, env)) || json({ ...await board(db, you), claude: awake(env) });
+    return (await DO[what](db, body, now, you)) || json(await board(db, you, now));
   } catch (e) {
     if (e instanceof No) return json({ no: e.message }, e.status);
     console.error("magic", e);
@@ -101,13 +106,13 @@ const DO = {
   // who is this ticket for? Looking doesn't use it up, so a link preview can't either.
   async hello(db, body, now) { return json({ name: (await ticket(db, body, now)).name }); },
 
-  async in(db, body, now, nobody, env) {
+  async in(db, body, now) {
     const t = await ticket(db, body, now);
     const took = await db.prepare("UPDATE tickets SET used = 1 WHERE hash = ? AND used = 0 RETURNING who").bind(t.hash).first();
     if (!took) throw new No(410, "This one is used up or too old. Type /magic in the game for a new one.");
     const key = [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, "0")).join(""), stay = STAY[t.role] || DAY;
     await db.prepare("INSERT INTO sessions (hash, who, until) VALUES (?, ?, ?)").bind(await sha(key), t.who, now + stay).run();
-    return json({ ...await board(db, t), claude: awake(env) }, 200, { "set-cookie": `__Host-bums=${key}; Path=/; Max-Age=${stay / 1000}; HttpOnly; Secure; SameSite=Lax` });
+    return json(await board(db, t, now), 200, { "set-cookie": `__Host-bums=${key}; Path=/; Max-Age=${stay / 1000}; HttpOnly; Secure; SameSite=Lax` });
   },
 
   // everywhere, not only in this browser
@@ -116,82 +121,116 @@ const DO = {
     return json({ out: true }, 200, { "set-cookie": "__Host-bums=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" });
   },
 
-  async add(db, b, now, you) { await add(db, words(b.title, 80, "The name"), words(b.asker, 40, "Who asked"), words(b.why, LONG, "The why"), you.name, now); },
-
-  async note(db, b, now, you) {
-    const r = await one(db, b.id, you);
-    await db.batch([note(db, r.id, "note", you.name, words(b.words, LONG, "The note"), now), touch(db, r.id, now)]);
-  },
-
-  /** Claude's quick answer to the newest words. The page asks for it after somebody wrote; asking twice gives one answer. */
-  async answer(db, b, now, you, env) {
-    const r = await one(db, b.id, you);
-    if (!awake(env)) return;
-    const all = (await db.prepare("SELECT id, kind, by_name, words FROM notes WHERE request = ? ORDER BY id").bind(r.id).all()).results, last = all.filter(n => n.kind !== "move").at(-1);
-    if (last?.kind === "claude") return;
-    const once = `answer:${r.id}:${last?.id || 0}`;
-    if (!await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING value").bind(once, now).first()) return;
-    let said = null;
-    if (await room(db, `answers:${Math.floor(now / DAY)}`, ANSWERS_A_DAY)) try { said = await answer(env, await db.prepare("SELECT title, asker, why, state FROM requests WHERE id = ?").bind(r.id).first(), all); } catch (e) { console.error("claude", e); }
-    if (!said) { await db.prepare("DELETE FROM facts WHERE name = ?").bind(once).run(); throw new No(503, "It's saved! Claude has no quick answer right now."); }
-    await db.batch([db.prepare("INSERT INTO notes (request, kind, by_name, words, at) SELECT id, 'claude', 'Claude', ?, ? FROM requests WHERE id = ?").bind(said, Date.now(), r.id), touch(db, r.id, now)]);
-  },
-
-  /** Off the board, with its notes and tests. The game keeps a daily copy of everything for two weeks. */
-  async gone(db, b, now, you) {
-    admin(you); const r = await one(db, b.id, you);
-    await db.batch([db.prepare("DELETE FROM notes WHERE request = ?").bind(r.id), db.prepare("DELETE FROM tests WHERE request = ?").bind(r.id), db.prepare("DELETE FROM requests WHERE id = ?").bind(r.id)]);
+  async add(db, b, now, you) {
+    if (b.kind === "game") admin(you);
+    await add(db, { kind: ["game", "wish"].includes(b.kind) ? b.kind : "idea", title: words(b.title, 80, "The name"), words: words(b.words, LONG, "The idea"), size: size(b.size), by: you.name }, now);
   },
 
   async edit(db, b, now, you) {
-    admin(you); const r = await one(db, b.id, you);
-    await db.prepare("UPDATE requests SET title = ?, asker = ?, why = ?, changed = ? WHERE id = ?").bind(words(b.title, 80, "The name"), words(b.asker, 40, "Who asked"), words(b.why, LONG, "The why"), now, r.id).run();
+    const r = await one(db, b.id, you);
+    if (you.role !== "admin" && r.by_name !== you.name) throw new No(403, "Only admins and whoever wrote it can do that.");
+    await db.prepare("UPDATE ideas SET title = ?, words = ?, size = ?, changed = ? WHERE id = ?").bind(words(b.title, 80, "The name"), words(b.words, LONG, "The idea"), size(b.size), now, r.id).run();
   },
 
+  /** Off the board, with its comments and stars. The game keeps a daily copy of everything for two weeks. */
+  async gone(db, b, now, you) {
+    admin(you); const r = await one(db, b.id, you);
+    await db.batch(["comments WHERE idea", "marks WHERE idea", "ideas WHERE id"].map(t => db.prepare(`DELETE FROM ${t} = ?`).bind(r.id)));
+  },
+
+  async note(db, b, now, you) { const r = await one(db, b.id, you); await comment(db, r.id, "note", you, words(b.words, LONG, "The comment"), now).run(); },
+  /** Taking back your own words. */
+  async unsay(db, b, now, you) { await db.prepare("DELETE FROM comments WHERE id = ? AND who = ? AND kind = 'note'").bind(number(b.note), you.who).run(); },
+
+  /** A star on an idea, or your word on a game. null takes it back. */
+  async mark(db, b, now, you) {
+    const r = await one(db, b.id, you);
+    if (b.mark === null) { await db.prepare("DELETE FROM marks WHERE idea = ? AND who = ?").bind(r.id, you.who).run(); return; }
+    if (!(r.kind === "game" ? VOTES : ["star"]).includes(b.mark)) throw new No(400, "What?");
+    await db.prepare("INSERT INTO marks (idea, who, mark, at) VALUES (?, ?, ?, ?) ON CONFLICT (idea, who) DO UPDATE SET mark = excluded.mark, at = excluded.at").bind(r.id, you.who, b.mark, now).run();
+  },
+
+  /** Along the roadmap. Starting before everybody had their time needs a second, clear yes (anyway), and the board says who gave it. */
   async move(db, b, now, you) {
     admin(you); const r = await one(db, b.id, you);
-    if (!STATES.includes(b.to)) throw new No(400, "Where to?");
-    if (b.to !== r.state) await db.batch([db.prepare("UPDATE requests SET state = ?, changed = ? WHERE id = ?").bind(b.to, now, r.id), note(db, r.id, "move", you.name, b.to, now)]);
+    if (r.kind === "game" || !STAGES.includes(b.to) || r.kind === "wish" && b.to === "talk") throw new No(400, "Where to?");
+    if (b.to === r.stage) return;
+    const early = r.kind === "idea" && b.to === "making" && ["idea", "talk"].includes(r.stage) && !free(r, await everybody(db), await starred(db, r.id), now);
+    if (early && b.anyway !== true) throw new No(409, "The others still have time to talk about this one.");
+    await db.batch(move(db, r, b.to, you, now, early));
+  },
+
+  /** "Wait, let's talk": it stays put until somebody says go on. */
+  async hold(db, b, now, you) {
+    admin(you); const r = await one(db, b.id, you);
+    if (!["talk", "making"].includes(r.stage) || !!r.hold === !!b.on) return;
+    await db.batch([db.prepare("UPDATE ideas SET hold = ?, changed = ? WHERE id = ?").bind(b.on ? you.name : "", now, r.id), comment(db, r.id, "move", you, b.on ? "wait" : "go on", now)]);
+  },
+
+  /** Magic for one that turns out to be good for everybody, or the other way round. It starts as an idea again, so everybody gets their time. */
+  async kind(db, b, now, you) {
+    admin(you); const r = await one(db, b.id, you);
+    if (r.kind === "game" || !["idea", "wish"].includes(b.to)) throw new No(400, "What?");
+    if (b.to !== r.kind) await db.batch([db.prepare("UPDATE ideas SET kind = ?, stage = 'idea', until = 0, hold = '', changed = ? WHERE id = ?").bind(b.to, now, r.id), comment(db, r.id, "move", you, b.to === "wish" ? "for one" : "for everybody", now)]);
   },
 
   async surprise(db, b, now, you) {
     admin(you); const r = await one(db, b.id, you);
-    await db.prepare("UPDATE requests SET surprise = ?, changed = ? WHERE id = ?").bind(b.on ? 1 : 0, now, r.id).run();
-  },
-
-  async test(db, b, now, you) {
-    admin(you); const r = await one(db, b.id, you);
-    await db.batch([db.prepare("INSERT INTO tests (request, words) VALUES (?, ?)").bind(r.id, words(b.words, 200, "What to try")), touch(db, r.id, now)]);
-  },
-
-  async tried(db, b, now, you) {
-    admin(you);
-    await db.prepare("UPDATE tests SET tried = ? WHERE id = ?").bind(b.on ? 1 : 0, number(b.test)).run();
+    await db.prepare("UPDATE ideas SET surprise = ?, changed = ? WHERE id = ?").bind(b.on ? 1 : 0, now, r.id).run();
   },
 };
 
-const note = (db, id, kind, name, text, now) => db.prepare("INSERT INTO notes (request, kind, by_name, words, at) VALUES (?, ?, ?, ?, ?)").bind(id, kind, name, text, now);
-const touch = (db, id, now) => db.prepare("UPDATE requests SET changed = ? WHERE id = ?").bind(now, id);
-const add = (db, title, asker, why, by, now) => db.prepare("INSERT INTO requests (title, asker, why, by_name, at, changed) VALUES (?, ?, ?, ?, ?, ?) RETURNING id").bind(title, asker, why, by, now, now).first();
+const size = v => { if (!Object.hasOwn(TALK, v)) throw new No(400, "How big is it?"); return v; };
+const comment = (db, id, kind, you, text, now) => db.prepare("INSERT INTO comments (idea, kind, who, by_name, words, at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, kind, you.who, you.name, text, now);
+const add = (db, i, now) => db.prepare("INSERT INTO ideas (kind, title, words, size, by_name, at, changed) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id").bind(i.kind, i.title, i.words, i.size, i.by, now, now).first();
+const move = (db, r, to, you, now, early) => [
+  db.prepare("UPDATE ideas SET stage = ?, until = ?, hold = '', changed = ? WHERE id = ?").bind(to, to === "talk" ? now + TALK[r.size] : 0, now, r.id),
+  comment(db, r.id, "move", you, early ? `${to} early` : to, now)];
+
+/** Everybody had their say: the time is up, or every admin starred it. Nobody said wait. */
+const free = (r, admins, stars, now) => r.stage === "talk" && !r.hold && (r.until <= now || admins.length > 0 && admins.every(a => stars.includes(a.who)));
+const everybody = async db => (await db.prepare("SELECT who, name FROM people WHERE role = 'admin' ORDER BY name").all()).results;
+const starred = async (db, id) => (await db.prepare("SELECT who FROM marks WHERE idea = ? AND mark = 'star'").bind(id).all()).results.map(m => m.who);
+
 /** A helper gets the same answer for a surprise as for one that doesn't exist. */
 async function one(db, id, you) {
-  const r = await db.prepare("SELECT id, state, surprise FROM requests WHERE id = ?").bind(number(id)).first();
+  const r = await db.prepare("SELECT id, kind, size, stage, until, hold, surprise, by_name FROM ideas WHERE id = ?").bind(number(id)).first();
   if (!r || (r.surprise && you.role !== "admin")) throw new No(404, "That one isn't here any more.");
   return r;
 }
 
 /** What this person may see, and nothing else: surprises never leave the server for a helper. */
-async function board(db, you) {
-  const see = you.role === "admin" ? "1 = 1" : "r.surprise = 0";
-  const [r, n, t] = await db.batch([
-    db.prepare(`SELECT r.id, r.title, r.asker, r.why, r.state, r.surprise, r.by_name AS "by", r.at, r.changed FROM requests r WHERE ${see} ORDER BY r.changed DESC, r.id DESC LIMIT 1000`),
-    db.prepare(`SELECT n.request, n.kind, n.by_name AS "by", n.words, n.at FROM notes n JOIN requests r ON r.id = n.request WHERE ${see} ORDER BY n.id`),
-    db.prepare(`SELECT t.id, t.request, t.words, t.tried FROM tests t JOIN requests r ON r.id = t.request WHERE ${see} ORDER BY t.id`),
+async function board(db, you, now) {
+  const see = you.role === "admin" ? "1 = 1" : "i.surprise = 0";
+  const [i, c, m, a] = await db.batch([
+    db.prepare(`SELECT i.id, i.kind, i.title, i.words, i.size, i.bees, i.stage, i.until, i.hold, i.surprise, i.by_name AS "by", i.at, i.changed FROM ideas i WHERE ${see} ORDER BY i.id LIMIT 2000`),
+    db.prepare(`SELECT c.id, c.idea, c.kind, c.who, c.by_name AS "by", c.words, c.at FROM comments c JOIN ideas i ON i.id = c.idea WHERE ${see} ORDER BY c.id`),
+    db.prepare(`SELECT m.idea, m.who, m.mark, p.name AS "by" FROM marks m JOIN people p ON p.who = m.who JOIN ideas i ON i.id = m.idea WHERE ${see} ORDER BY m.at, p.name`),
+    db.prepare("SELECT who, name FROM people WHERE role = 'admin' ORDER BY name"),
   ]);
-  const all = r.results.map(x => ({ ...x, notes: [], tests: [] })), by = new Map(all.map(x => [x.id, x]));
-  for (const { request, ...x } of n.results) by.get(request)?.notes.push(x);
-  for (const { request, ...x } of t.results) by.get(request)?.tests.push(x);
-  return { you: { name: you.name, role: you.role }, requests: all };
+  const all = i.results.map(x => ({ ...x, bees: JSON.parse(x.bees), notes: [], marks: [] })), by = new Map(all.map(x => [x.id, x]));
+  for (const { idea, who, ...x } of c.results) by.get(idea)?.notes.push({ ...x, mine: who === you.who });
+  for (const { idea, who, ...x } of m.results) by.get(idea)?.marks.push({ ...x, mine: who === you.who });
+  for (const x of all) x.free = free(x, a.results, m.results.filter(k => k.idea === x.id && k.mark === "star").map(k => k.who), now);
+  return { you: { name: you.name, role: you.role }, admins: a.results.map(p => p.name), now, ideas: all };
+}
+
+/** The first ideas. This repository is public, so it only holds the fingerprint of the file: exactly that file goes in, exactly once, whoever sends it. */
+async function seed(request, env, db, now) {
+  if (request.method !== "POST") throw new No(404, "Nothing here.");
+  const text = await request.text();
+  if (text.length > BIGGEST) throw new No(413, "That's too much.");
+  const print = await sha(text);
+  if (![...SEEDS, env.SEED].includes(print)) throw new No(403, "Not that one.");
+  if (await db.prepare("SELECT 1 FROM facts WHERE name = ?").bind(`seed:${print}`).first()) return { ok: true, old: true };
+  const first = (await db.prepare("SELECT COALESCE(MAX(id), 0) AS id FROM ideas").first()).id;
+  // all or nothing, and the first line only works once: [{kind, title, words, size, bees, stage, stars: [who]}]
+  await db.batch([
+    db.prepare("INSERT INTO facts (name, value) VALUES (?, ?)").bind(`seed:${print}`, now),
+    db.prepare(`INSERT INTO ideas (id, kind, title, words, size, bees, stage, by_name, at, changed) SELECT ?1 + key + 1, value ->> 'kind', value ->> 'title', value ->> 'words', value ->> 'size', COALESCE(value -> 'bees', '[]'), value ->> 'stage', 'Claude', ?2, ?2 FROM json_each(?3)`).bind(first, now, text),
+    db.prepare(`INSERT INTO marks (idea, who, mark, at) SELECT ?1 + e.key + 1, s.value, 'star', ?2 FROM json_each(?3) e, json_each(COALESCE(e.value -> 'stars', '[]')) s`).bind(first, now, text),
+  ]);
+  return { ok: true, ideas: JSON.parse(text).length };
 }
 
 // ---- the game server ----
@@ -229,7 +268,7 @@ const GAME = {
       db.prepare("DELETE FROM tickets WHERE who NOT IN (SELECT who FROM people)"),
       db.prepare("DELETE FROM sessions WHERE until < ?").bind(m.at),
       db.prepare("DELETE FROM tickets WHERE until < ?").bind(m.at - DAY),
-      db.prepare("DELETE FROM facts WHERE (name LIKE 'day:%' AND name < ?) OR (name LIKE 'codes:%' AND name < ?) OR (name LIKE 'answers:%' AND name < ?)").bind(`day:${Math.floor(m.at / DAY)}`, `codes:${Math.floor(m.at / TICKET)}`, `answers:${Math.floor(m.at / DAY)}`),
+      db.prepare("DELETE FROM facts WHERE (name LIKE 'day:%' AND name < ?) OR (name LIKE 'codes:%' AND name < ?)").bind(`day:${Math.floor(m.at / DAY)}`, `codes:${Math.floor(m.at / TICKET)}`),
     ]);
     return { ok: true, people: all.length };
   },
@@ -245,16 +284,25 @@ const GAME = {
     return { ok: true };
   },
   async out(db, m) { await db.prepare("DELETE FROM sessions WHERE who = ?").bind(m.who).run(); return { ok: true }; },
-  // from the server's console: a Claude writes a request down, or reads what is waiting
+  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), or reads the whole board
   async add(db, m, now) {
     const once = await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING value").bind(`add:${words(m.id, 60, "The id")}`, m.at).first();
     if (!once) return { ok: true, old: true };
-    return { ok: true, id: (await add(db, words(m.title, 80, "The name"), words(m.asker, 40, "Who asked"), words(m.why, LONG, "The why"), words(m.by, 40, "By"), now)).id };
+    return { ok: true, id: (await add(db, { kind: "idea", title: words(m.title, 80, "The name"), words: words(m.why, LONG, "The idea"), size: "q", by: words(m.asker, 40, "Who asked") }, now)).id };
   },
   async note(db, m, now) {
-    const r = await one(db, m.request, { role: "admin" });
-    await db.batch([note(db, r.id, "note", words(m.by, 40, "By"), words(m.words, LONG, "The note"), now), touch(db, r.id, now)]);
+    const r = await one(db, m.request, { role: "admin" }), you = { who: "", name: words(m.by, 40, "By") }, said = words(m.words, LONG, "The comment");
+    const to = /^to: (\w+)$/.exec(said)?.[1];
+    if (!to) { await comment(db, r.id, "note", you, said, now).run(); return { ok: true }; }
+    if (r.kind === "game" || !STAGES.includes(to) || r.kind === "wish" && to === "talk") throw new No(400, "Where to?");
+    // nobody starts early from here: that takes an admin on the page
+    if (r.kind === "idea" && to === "making" && ["idea", "talk"].includes(r.stage) && !free(r, await everybody(db), await starred(db, r.id), now)) throw new No(409, "The others still have time to talk about this one.");
+    if (to !== r.stage) await db.batch(move(db, r, to, you, now));
     return { ok: true };
   },
-  async board(db) { return { ok: true, requests: (await board(db, { role: "admin" })).requests }; },
+  // in the words the game knows (bums-magic, Magic.list), with everything else beside them for the daily copy
+  async board(db, m, now) {
+    const { ideas } = await board(db, { role: "admin" }, now);
+    return { ok: true, requests: ideas.map(({ words: why, stage, ...i }) => ({ ...i, why, tests: [], state: i.kind === "game" ? "game" : (i.kind === "wish" ? "for one, " : "") + stage + (i.hold ? `, wait: ${i.hold}` : i.free ? ", everybody had their say" : ""), asker: [i.by, ...i.marks.map(k => `${k.mark}: ${k.by}`)].join(", ") })) };
+  },
 };
