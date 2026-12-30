@@ -35,6 +35,7 @@ The planning board for the people who run the server: big ideas, a roadmap, star
 - **The database:** Cloudflare D1, bound to the Pages project as `MAGIC` (production only). It makes its own tables. Ideas, comments and names live only there, **never in this public repository**. Without the binding the page says it isn't open yet.
 - **The roadmap:** idea, time to talk, being made, try it, live, or resting. "Let's do it" gives every admin time to answer first: three days, a quick win one. It may start sooner when all admins starred it, and "Wait, let's talk" stops it. Starting early is possible, takes a second click, and the board says who did it.
 - **Magic for one:** a wish for one person needs no waiting. "Good for everybody!" turns it into an idea for the server.
+- **Look what we made:** everything finished, on shelves, with search. Its words come once from `/api/done`; stars and comments work as on any idea. An idea that goes live joins it by itself.
 - **Games:** keep, polish or let go, one vote each. A vote never removes anything by itself.
 - **Helpers** star, vote, comment and add. They never see what's hidden from them, and don't move anything.
 - **The key:** the game server signs what it says, and `functions/api/_key.js` holds the public half of its key, which is no secret. The private half never leaves the server. With an empty key nobody can sign in.
