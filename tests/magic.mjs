@@ -101,6 +101,7 @@ try {
   ok("the console writes one down, once", first.id > 0 && (await game(w)).old === true && (await game({ kind: "note", request: first.id, by: "Claude", words: "On it" })).ok);
   ok("the console can't start early either", (await game({ kind: "note", request: first.id, by: "Claude", words: "to: making" })).status === 409 && (await game({ kind: "note", request: first.id, by: "Claude", words: "to: moon" })).status === 400);
   ok("but it moves things along", (await game({ kind: "note", request: slide, by: "Claude", words: "to: testing" })).ok && (await get("A slide")).stage === "testing");
+  ok("and says how big it is", (await game({ kind: "note", request: first.id, by: "Claude", words: "size: b" })).ok && (await get("From the console")).size === "b" && (await game({ kind: "note", request: first.id, by: "Claude", words: "size: huge" })).status === 400);
   const all = (await game({ kind: "board" })).requests, r = all.find(r => r.id === slide);
   ok("the console reads it all, in the game's words", all.length === 7 && ["id", "title", "asker", "why", "state", "surprise"].every(k => r[k] !== undefined) && Array.isArray(r.tests) && r.notes.every(n => n.kind && n.by && n.words) && r.asker.includes("star: Bea") && r.state === "testing", JSON.stringify(r));
   ok("an admin can take one off", !idea(await web("gone", { id: first.id }, ann), "From the console"));

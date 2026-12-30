@@ -284,7 +284,7 @@ const GAME = {
     return { ok: true };
   },
   async out(db, m) { await db.prepare("DELETE FROM sessions WHERE who = ?").bind(m.who).run(); return { ok: true }; },
-  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), or reads the whole board
+  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), says how big it is ("size: s"), or reads the whole board
   async add(db, m, now) {
     const once = await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING value").bind(`add:${words(m.id, 60, "The id")}`, m.at).first();
     if (!once) return { ok: true, old: true };
@@ -292,6 +292,8 @@ const GAME = {
   },
   async note(db, m, now) {
     const r = await one(db, m.request, { role: "admin" }), you = { who: "", name: words(m.by, 40, "By") }, said = words(m.words, LONG, "The comment");
+    const big = /^size: (\w+)$/.exec(said)?.[1];
+    if (big) { await db.prepare("UPDATE ideas SET size = ?, changed = ? WHERE id = ?").bind(size(big), now, r.id).run(); return { ok: true }; }
     const to = /^to: (\w+)$/.exec(said)?.[1];
     if (!to) { await comment(db, r.id, "note", you, said, now).run(); return { ok: true }; }
     if (r.kind === "game" || !STAGES.includes(to) || r.kind === "wish" && to === "talk") throw new No(400, "Where to?");
