@@ -15,9 +15,11 @@ const TABLES = [
   "CREATE TABLE IF NOT EXISTS tickets (hash TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, who TEXT NOT NULL, until INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0)",
   "CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, who TEXT NOT NULL, until INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS facts (name TEXT PRIMARY KEY, value INTEGER NOT NULL)",
-  // kind: idea (for the whole server), wish (magic for one person: no waiting) or game. until: when its time to talk is over. hold: who said "wait". bees: the small jobs of a swarm, as JSON
+  // kind: idea (for the whole server), wish (magic for one person: no waiting), game or done (finished long ago). until: when its time to talk is over. hold: who said "wait". bees: the small jobs of a swarm, as JSON
   "CREATE TABLE IF NOT EXISTS ideas (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL DEFAULT 'idea', title TEXT NOT NULL, words TEXT NOT NULL, size TEXT NOT NULL DEFAULT 'q', bees TEXT NOT NULL DEFAULT '[]', stage TEXT NOT NULL DEFAULT 'idea', until INTEGER NOT NULL DEFAULT 0, hold TEXT NOT NULL DEFAULT '', surprise INTEGER NOT NULL DEFAULT 0, by_name TEXT NOT NULL, at INTEGER NOT NULL, changed INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, idea INTEGER NOT NULL, kind TEXT NOT NULL, who TEXT NOT NULL, by_name TEXT NOT NULL, words TEXT NOT NULL, at INTEGER NOT NULL)",
+  // what's finished (kind 'done'): which shelf it stands on, how to try it, and its numbers on GitHub
+  "CREATE TABLE IF NOT EXISTS done (idea INTEGER PRIMARY KEY, area TEXT NOT NULL, how TEXT NOT NULL, refs TEXT NOT NULL)",
   // one per person and idea: a star, or for a game keep, polish or retire
   "CREATE TABLE IF NOT EXISTS marks (idea INTEGER NOT NULL, who TEXT NOT NULL, mark TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (idea, who))",
 ];
@@ -44,6 +46,7 @@ export async function onRequest({ request, env, params }) {
     if (what === "game") return json(await game(request, env, db, now));
     if (what === "seed") return json(await seed(request, env, db, now));
     if (request.method === "GET" && what === "board") return json(await board(db, await me(request, db, now), now));
+    if (request.method === "GET" && what === "done") return json(await done(db, await me(request, db, now)));
     if (request.method !== "POST" || !Object.hasOwn(DO, what)) throw new No(404, "Nothing here.");
     // only our own page may send things: a browser always says where a POST comes from
     if (request.headers.get("origin") !== new URL(request.url).origin) throw new No(403, "Not from here.");
@@ -135,7 +138,7 @@ const DO = {
   /** Off the board, with its comments and stars. The game keeps a daily copy of everything for two weeks. */
   async gone(db, b, now, you) {
     admin(you); const r = await one(db, b.id, you);
-    await db.batch(["comments WHERE idea", "marks WHERE idea", "ideas WHERE id"].map(t => db.prepare(`DELETE FROM ${t} = ?`).bind(r.id)));
+    await db.batch(["comments WHERE idea", "marks WHERE idea", "done WHERE idea", "ideas WHERE id"].map(t => db.prepare(`DELETE FROM ${t} = ?`).bind(r.id)));
   },
 
   async note(db, b, now, you) { const r = await one(db, b.id, you); await comment(db, r.id, "note", you, words(b.words, LONG, "The comment"), now).run(); },
@@ -153,7 +156,7 @@ const DO = {
   /** Along the roadmap. Starting before everybody had their time needs a second, clear yes (anyway), and the board says who gave it. */
   async move(db, b, now, you) {
     admin(you); const r = await one(db, b.id, you);
-    if (r.kind === "game" || !STAGES.includes(b.to) || r.kind === "wish" && b.to === "talk") throw new No(400, "Where to?");
+    if (["game", "done"].includes(r.kind) || !STAGES.includes(b.to) || r.kind === "wish" && b.to === "talk") throw new No(400, "Where to?");
     if (b.to === r.stage) return;
     const early = r.kind === "idea" && b.to === "making" && ["idea", "talk"].includes(r.stage) && !free(r, await everybody(db), await starred(db, r.id), now);
     if (early && b.anyway !== true) throw new No(409, "The others still have time to talk about this one.");
@@ -170,7 +173,7 @@ const DO = {
   /** Magic for one that turns out to be good for everybody, or the other way round. It starts as an idea again, so everybody gets their time. */
   async kind(db, b, now, you) {
     admin(you); const r = await one(db, b.id, you);
-    if (r.kind === "game" || !["idea", "wish"].includes(b.to)) throw new No(400, "What?");
+    if (["game", "done"].includes(r.kind) || !["idea", "wish"].includes(b.to)) throw new No(400, "What?");
     if (b.to !== r.kind) await db.batch([db.prepare("UPDATE ideas SET kind = ?, stage = 'idea', until = 0, hold = '', changed = ? WHERE id = ?").bind(b.to, now, r.id), comment(db, r.id, "move", you, b.to === "wish" ? "for one" : "for everybody", now)]);
   },
 
@@ -199,11 +202,16 @@ async function one(db, id, you) {
   return r;
 }
 
-/** What this person may see, and nothing else: surprises never leave the server for a helper. */
+/** Everything finished. It's long and hardly ever changes, so the page asks for it once; stars and comments on it come with the board. */
+async function done(db, you) {
+  return { done: (await db.prepare(`SELECT i.id, i.kind, i.title, i.words, i.size, i.stage, i.surprise, i.by_name AS "by", i.at, i.changed, d.area, d.how, d.refs FROM ideas i JOIN done d ON d.idea = i.id WHERE ${you.role === "admin" ? "1 = 1" : "i.surprise = 0"} ORDER BY i.id`).all()).results };
+}
+
+/** What this person may see, and nothing else: surprises never leave the server for a helper. Finished things are only in it once somebody starred them or said something. */
 async function board(db, you, now) {
   const see = you.role === "admin" ? "1 = 1" : "i.surprise = 0";
   const [i, c, m, a] = await db.batch([
-    db.prepare(`SELECT i.id, i.kind, i.title, i.words, i.size, i.bees, i.stage, i.until, i.hold, i.surprise, i.by_name AS "by", i.at, i.changed FROM ideas i WHERE ${see} ORDER BY i.id LIMIT 2000`),
+    db.prepare(`SELECT i.id, i.kind, i.title, i.words, i.size, i.bees, i.stage, i.until, i.hold, i.surprise, i.by_name AS "by", i.at, i.changed FROM ideas i WHERE ${see} AND (i.kind <> 'done' OR i.id IN (SELECT idea FROM comments UNION SELECT idea FROM marks)) ORDER BY i.id LIMIT 2000`),
     db.prepare(`SELECT c.id, c.idea, c.kind, c.who, c.by_name AS "by", c.words, c.at FROM comments c JOIN ideas i ON i.id = c.idea WHERE ${see} ORDER BY c.id`),
     db.prepare(`SELECT m.idea, m.who, m.mark, p.name AS "by" FROM marks m JOIN people p ON p.who = m.who JOIN ideas i ON i.id = m.idea WHERE ${see} ORDER BY m.at, p.name`),
     db.prepare("SELECT who, name FROM people WHERE role = 'admin' ORDER BY name"),
@@ -224,11 +232,12 @@ async function seed(request, env, db, now) {
   if (![...SEEDS, env.SEED].includes(print)) throw new No(403, "Not that one.");
   if (await db.prepare("SELECT 1 FROM facts WHERE name = ?").bind(`seed:${print}`).first()) return { ok: true, old: true };
   const first = (await db.prepare("SELECT COALESCE(MAX(id), 0) AS id FROM ideas").first()).id;
-  // all or nothing, and the first line only works once: [{kind, title, words, size, bees, stage, stars: [who]}]
+  // all or nothing, and the first line only works once: [{kind, title, words, size, bees, stage, stars: [who], area, how, refs}]
   await db.batch([
     db.prepare("INSERT INTO facts (name, value) VALUES (?, ?)").bind(`seed:${print}`, now),
     db.prepare(`INSERT INTO ideas (id, kind, title, words, size, bees, stage, by_name, at, changed) SELECT ?1 + key + 1, value ->> 'kind', value ->> 'title', value ->> 'words', value ->> 'size', COALESCE(value -> 'bees', '[]'), value ->> 'stage', 'Claude', ?2, ?2 FROM json_each(?3)`).bind(first, now, text),
     db.prepare(`INSERT INTO marks (idea, who, mark, at) SELECT ?1 + e.key + 1, s.value, 'star', ?2 FROM json_each(?3) e, json_each(COALESCE(e.value -> 'stars', '[]')) s`).bind(first, now, text),
+    db.prepare(`INSERT INTO done (idea, area, how, refs) SELECT ?1 + key + 1, value ->> 'area', COALESCE(value ->> 'how', ''), COALESCE(value ->> 'refs', '') FROM json_each(?2) WHERE value ->> 'kind' = 'done'`).bind(first, text),
   ]);
   return { ok: true, ideas: JSON.parse(text).length };
 }
@@ -284,7 +293,7 @@ const GAME = {
     return { ok: true };
   },
   async out(db, m) { await db.prepare("DELETE FROM sessions WHERE who = ?").bind(m.who).run(); return { ok: true }; },
-  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), or reads the whole board
+  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), says how big it is ("size: s"), or reads the whole board
   async add(db, m, now) {
     const once = await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING value").bind(`add:${words(m.id, 60, "The id")}`, m.at).first();
     if (!once) return { ok: true, old: true };
@@ -292,9 +301,11 @@ const GAME = {
   },
   async note(db, m, now) {
     const r = await one(db, m.request, { role: "admin" }), you = { who: "", name: words(m.by, 40, "By") }, said = words(m.words, LONG, "The comment");
+    const big = /^size: (\w+)$/.exec(said)?.[1];
+    if (big) { await db.prepare("UPDATE ideas SET size = ?, changed = ? WHERE id = ?").bind(size(big), now, r.id).run(); return { ok: true }; }
     const to = /^to: (\w+)$/.exec(said)?.[1];
     if (!to) { await comment(db, r.id, "note", you, said, now).run(); return { ok: true }; }
-    if (r.kind === "game" || !STAGES.includes(to) || r.kind === "wish" && to === "talk") throw new No(400, "Where to?");
+    if (["game", "done"].includes(r.kind) || !STAGES.includes(to) || r.kind === "wish" && to === "talk") throw new No(400, "Where to?");
     // nobody starts early from here: that takes an admin on the page
     if (r.kind === "idea" && to === "making" && ["idea", "talk"].includes(r.stage) && !free(r, await everybody(db), await starred(db, r.id), now)) throw new No(409, "The others still have time to talk about this one.");
     if (to !== r.stage) await db.batch(move(db, r, to, you, now));
@@ -303,6 +314,6 @@ const GAME = {
   // in the words the game knows (bums-magic, Magic.list), with everything else beside them for the daily copy
   async board(db, m, now) {
     const { ideas } = await board(db, { role: "admin" }, now);
-    return { ok: true, requests: ideas.map(({ words: why, stage, ...i }) => ({ ...i, why, tests: [], state: i.kind === "game" ? "game" : (i.kind === "wish" ? "for one, " : "") + stage + (i.hold ? `, wait: ${i.hold}` : i.free ? ", everybody had their say" : ""), asker: [i.by, ...i.marks.map(k => `${k.mark}: ${k.by}`)].join(", ") })) };
+    return { ok: true, requests: ideas.map(({ words: why, stage, ...i }) => ({ ...i, why, tests: [], state: ["game", "done"].includes(i.kind) ? i.kind : (i.kind === "wish" ? "for one, " : "") + stage + (i.hold ? `, wait: ${i.hold}` : i.free ? ", everybody had their say" : ""), asker: [i.by, ...i.marks.map(k => `${k.mark}: ${k.by}`)].join(", ") })) };
   },
 };

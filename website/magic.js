@@ -8,9 +8,13 @@ const NEXT={idea:[['talk','Let\'s do it']],talk:[['making','Start making it'],['
 const FORONE={idea:[['making','Let\'s do it'],['later','Let it rest']],making:NEXT.making,testing:NEXT.testing,live:NEXT.live,later:NEXT.later};
 const SHOTS=[['reaper','Something big? The Reaper comes himself.'],['ring','A ring of souls, monsters only.'],['cat','Never a cat.']];
 const VOTES={keep:['💛','Keep'],polish:['🔧','Polish'],retire:['👋','Let go']},SIZE={q:'Quick win',s:'Swarm',b:'Big'};
+// the shelves of everything that's finished
+const SHELF={game:'🎮 Games',toy:'🧸 Silly toys',pet:'🐾 Pets',kind:'💛 Friends',town:'🏘️ Town',palace:'🏨 Palace',isle:'🏝️ Islands and bases',look:'🎩 Looks',coin:'🪙 Coins, shop, casino',gear:'⛏️ Gear and storage',train:'🚂 Trains',time:'🎄 Seasons and nights',guide:'🧭 Finding your way',smooth:'🔧 Smoother and safer',web:'🌐 Website',r5:'📦 r5 days',new:'✨ From this board'};
+const HUB='https://github.com/Cab00ser69/',REPO={'':'GLITTERizer',S:'BMC6-Server',W:'bums-packs'},PAGE=24;
 const HUE=['#ffd84d,#6b5200','#ff9ec4,#7a1f4c','#8fe39c,#1a5c33','#86d5ff,#12507a','#ffb072,#7d3a0c','#c9b0ff,#4a329c','#ff9a8d,#86291f','#7fe5d6,#0c5a52'];
 const hue=i=>`--n:light-dark(${HUE[i%HUE.length]})`;
-let data=null,ticket='',hello='',oops='',f='all',g='all',adding='',editing=false,shown=0,sure='',allLive=false,order=[],since=0;
+let data=null,ticket='',hello='',oops='',f='all',g='all',adding='',editing=false,shown=0,sure='',order=[],since=0;
+let shelf=null,da='all',ds='new',dq='',dn=PAGE;
 const text={},val=id=>esc(text[id]||'');
 const when=t=>new Date(t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 const names=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1);
@@ -23,9 +27,12 @@ const ask=async(what,body)=>{
 
 // ---- reading the board ----
 const boss=()=>data.you.role=='admin',stars=i=>i.marks.filter(m=>m.mark=='star'),talked=i=>i.notes.filter(n=>n.kind=='note');
-const fresh=i=>i.at>since&&i.by!=data.you.name||i.notes.some(n=>n.at>since&&!n.mine);
+const fresh=i=>i.kind!='done'&&i.at>since&&i.by!=data.you.name||i.notes.some(n=>n.at>since&&!n.mine);
 const mine=i=>i.marks.some(m=>m.mine)||i.notes.some(n=>n.mine&&n.kind=='note');
 const ideas=()=>data.ideas.filter(i=>i.kind=='idea'),games=()=>data.ideas.filter(i=>i.kind=='game'),wishes=()=>data.ideas.filter(i=>i.kind=='wish'),at=s=>ideas().filter(i=>i.stage==s);
+/** The board, with the finished things in it: their words were read once, their stars and comments come with every answer. */
+const fit=o=>{if(!shelf)return o;const by=new Map(o.ideas.map(i=>[i.id,i]));o.ideas=[...o.ideas.filter(i=>i.kind!='done'),...shelf.map(d=>({bees:[],...d,notes:by.get(d.id)?.notes||[],marks:by.get(d.id)?.marks||[]}))];return o};
+const fetchShelf=async()=>{const r=await ask('done');if(r.o){shelf=r.o.done;if(data){data=fit(data);draw()}}};
 /** Most stars first, newest first. Only worked out when the page is opened, so nothing jumps away under your finger. */
 const sort=()=>{order=[...data.ideas].sort((a,b)=>stars(b).length-stars(a).length||b.at-a.at||a.id-b.id).map(i=>i.id)};
 const sorted=l=>l.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
@@ -42,6 +49,13 @@ const wish=i=>`<article class="n" style="${hue(i.id)}"><header>${title(i)}${star
 const small=i=>`<article class="n"><header>${title(i)}${starB(i)}</header><div class="m">${tags(i)}${state(i)}${who(i)}${sayB(i).replace(' Say something','')}</div></article>`;
 const votes=i=>`<div class="votes">${Object.entries(VOTES).map(([k,[e,n]])=>{const l=i.marks.filter(m=>m.mark==k);return`<button data-do="vote" data-id="${i.id}" data-k="${k}" aria-pressed="${l.some(m=>m.mine)}" aria-label="${n} ${esc(i.title)}">${e} ${n}<small>${esc(l.map(m=>m.by).join(', '))||'&nbsp;'}</small></button>`}).join('')}</div>`;
 const game=i=>`<article class="n" style="${hue(i.id)}"><header>${title(i)}${sayB(i).replace(' Say something','')}</header>${tags(i)?`<div class="m" style="margin:0">${tags(i)}</div>`:''}<p>${esc(i.words)}</p>${votes(i)}</article>`;
+const refs=i=>(i.refs||'').split(' ').filter(Boolean).map(r=>{const[,k,n]=/^([SW]?)(\d+)$/.exec(r);return`<a href="${HUB}${REPO[k]}/issues/${n}" target="_blank" rel="noopener noreferrer">#${n}</a>`}).join(' ');
+const area=i=>i.area||'new';
+const made=i=>`<article class="n" style="${hue(Object.keys(SHELF).indexOf(area(i)))}"><header>${title(i)}${starB(i)}</header><p>${esc(i.words)}</p>${i.how?`<p class="how1">👉 ${esc(i.how)}</p>`:''}<div class="m">${tags(i)}<span class="t">${SHELF[area(i)]}</span>${who(i)}${sayB(i).replace(' Say something','')}</div></article>`;
+const finished=()=>[...data.ideas.filter(i=>i.kind=='done'),...at('live')];
+const shelves=()=>[['all','Everything',finished().length],...Object.entries(SHELF).map(([k,n])=>[k,n,finished().filter(i=>area(i)==k).length])].filter(x=>x[2]);
+const wall=()=>{const q=dq.toLowerCase().split(/\s+/).filter(Boolean),l=finished().filter(i=>{const t=`${i.title} ${i.words} ${i.how||''} ${(i.refs||'').split(' ').map(r=>'#'+r.replace(/\D/,'')).join(' ')}`.toLowerCase();return(da=='all'||area(i)==da)&&q.every(w=>t.includes(w))&&(ds=='new'||ds=='star'&&stars(i).length||ds=='talk'&&talked(i).length)}).sort((a,b)=>ds=='star'&&stars(b).length-stars(a).length||b.id-a.id);
+ return`<p class="who" role="status">${l.length} ${l.length==1?'thing':'things'}</p><div class="g">${l.slice(0,dn).map(made).join('')||'<p>Nothing here. Try another word or shelf.</p>'}</div>${l.length>dn?`<div class="row more"><button class="go" data-do="more">Show more</button></div>`:''}`};
 const fields=(k,i)=>{const v=n=>esc(text[`${k}-${n}`]??i?.[n]??''),z=text[k+'-size']??i?.size??'q';return`<label for="${k}-title">Name<input type="text" id="${k}-title" maxlength="80" required value="${v('title')}"></label><label for="${k}-words">${i?.kind=='game'||k=='game'?'What is it?':i?.kind=='wish'||k=='wish'?'Who is it for, and how should it feel?':'What happens, and why would we love it?'}<textarea id="${k}-words" maxlength="1500" required>${v('words')}</textarea></label>${i&&i.kind!='idea'||k!='idea'&&!i?'':`<label for="${k}-size">How big?<select id="${k}-size"><option value="q"${z=='q'?' selected':''}>Quick win</option><option value="s"${z=='s'?' selected':''}>Swarm: several small jobs</option><option value="b"${z=='b'?' selected':''}>Big: needs a plan first</option></select></label>`}`};
 const bar=(d,now,l)=>`<div class="bar">${l.map(([k,n])=>`<button data-do="${d}" data-k="${k}" aria-pressed="${now==k}">${n}</button>`).join('')}</div>`;
 const form=k=>adding!=k?'':`<form class="new" data-form="add" data-k="${k}">${fields(k)}<div class="row"><button class="go">Put it on the board</button><button type="button" data-do="add" data-k="">Never mind</button></div></form>`;
@@ -50,10 +64,14 @@ const board=()=>{
  const turn=at('talk').filter(i=>!mine(i)),open=sorted(at('idea').filter(i=>f=='all'||f==i.size||f=='new'&&fresh(i)||f=='star'&&stars(i).length)),rest=at('later');
  const play=sorted(games().filter(i=>g=='all'||g=='mine'&&!i.marks.some(m=>m.mine)||g=='new'&&fresh(i)||g=='talk'&&(i.marks.some(m=>m.mark!='keep')||talked(i).length)));
  return`${turn.length?`<section class="band" id="turn" style="--c:light-dark(#ffe15a,#5c4a00)"><div class="w"><h2>⏳ Your word, please</h2><p class="lead">These start soon. Star it, or say what you'd change.</p><ul>${turn.map(i=>`<li><button data-do="open" data-id="${i.id}" data-k="turn">${esc(i.title)}</button></li>`).join('')}</ul></div></section>`:''}
- <section class="band" id="road" style="--c:light-dark(#e3f3ff,#10233f)"><div class="w"><h2>🗺️ The roadmap</h2><div class="road">${LANES.map(([k,c,no])=>{const l=at(k).sort((a,b)=>b.changed-a.changed||a.id-b.id),cut=k=='live'&&!allLive?5:l.length;return`<div class="lane" style="--l:${c}"><h3>${STAGES[k]}</h3>${l.slice(0,cut).map(small).join('')||`<p>${no}</p>`}${l.length>cut?`<button data-do="live">Show all ${l.length}</button>`:''}</div>`}).join('')}</div></div></section>
+ <section class="band" id="road" style="--c:light-dark(#e3f3ff,#10233f)"><div class="w"><h2>🗺️ The roadmap</h2><div class="road">${LANES.map(([k,c,no])=>{const l=at(k).sort((a,b)=>b.changed-a.changed||a.id-b.id),cut=k=='live'?5:l.length;return`<div class="lane" style="--l:${c}"><h3>${STAGES[k]}</h3>${l.slice(0,cut).map(small).join('')||`<p>${no}</p>`}${k=='live'?`<button data-do="jump" data-k="done">See everything we made</button>`:''}</div>`}).join('')}</div></div></section>
  <section class="band" id="ideas"><div class="w"><div class="top"><h2>💡 Big ideas</h2><button class="go" data-do="add" data-k="idea">Add an idea</button></div><p class="lead">For the whole server.</p>${form('idea')}
  ${bar('f',f,[['all','All'],['new','New for you'],['star','⭐ Starred'],['q','Quick wins'],['s','Swarms'],['b','Big ones']])}<div class="g">${open.map(card).join('')||'<p>Nothing here right now.</p>'}</div>
  ${rest.length?`<h2 style="font-size:28px;margin-top:40px">😴 Resting</h2><div class="g">${rest.map(card).join('')}</div>`:''}</div></section>
+ <section class="band" id="done" style="--c:light-dark(#fff0d6,#2c2145)"><div class="w"><h2>🏆 Look what we made!</h2><p class="lead">Everything that's finished. Star your favorites, say what it still needs, or get a new idea from it.</p>
+ <label for="dq" class="find">Find something<input type="search" id="dq" maxlength="60" placeholder="penguin, casino, bots..." value="${esc(dq)}"></label>
+ <label for="da" class="find onphone">Shelf<select id="da">${shelves().map(([k,n,c])=>`<option value="${k}"${k==da?' selected':''}>${n} (${c})</option>`).join('')}</select></label><div class="onbig">${bar('da',da,shelves().map(([k,n,c])=>[k,`${n} <small>${c}</small>`]))}</div>${bar('ds',ds,[['new','Newest first'],['star','⭐ Starred'],['talk','💬 Talked about']])}
+ <div id="wall">${shelf?wall():'<p class="lead">Carrying it all in...</p>'}</div></div></section>
  <section class="band" id="games" style="--c:light-dark(#e3dcff,#231c55)"><div class="w"><div class="top"><h2>🎮 Does it still spark?</h2>${boss()?'<button data-do="add" data-k="game">Add a game</button>':''}</div><p class="lead">Fewer and better is fine. Be honest!</p>${form('game')}
  ${bar('g',g,[['all','All'],['mine','Not voted yet'],['talk','Up for a talk'],['new','New for you']])}<div class="g s">${play.map(game).join('')||'<p>Nothing here right now.</p>'}</div></div></section>
  <section class="band" id="wishes" style="--c:light-dark(#ffe0ec,#4a1733)"><div class="w"><div class="top"><h2>🎁 Magic for one</h2><button data-do="add" data-k="wish">Add a wish</button></div><p class="lead">One thing for one friend. No waiting, just magic. Like this one:</p>${form('wish')}
@@ -67,16 +85,18 @@ const sheet=i=>{const ed=boss()||i.by==data.you.name,n=i.id;
  return`<div class="d"><header><h2 id="one-h">${esc(i.title)}</h2><button data-do="shut" aria-label="Close">✕</button></header>
  ${editing?`<form data-form="edit" data-id="${n}">${fields('edit',i)}<div class="row"><button class="go">Save</button><button type="button" data-do="edit">Never mind</button></div></form>`
  :`<p>${esc(i.words)}</p>${i.bees.length?`<ul class="bees">${i.bees.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}
- ${i.kind=='game'?votes(i):`<div class="row">${starB(i)}<span class="who">${stars(i).length?esc(names(stars(i).map(m=>m.by))):'No stars yet'}</span></div><div class="row"><span class="t">${STAGES[i.stage]}</span>${state(i)}<span class="t">${i.kind=='wish'?'🎁 For one':SIZE[i.size]}</span>${i.surprise?'<span class="t shh">Surprise: only admins see it</span>':''}</div>
- ${boss()?`<div class="row">${(i.kind=='wish'?FORONE:NEXT)[i.stage].map(([to,w],k)=>{const early=i.kind=='idea'&&to=='making'&&i.stage=='talk'&&!i.free,s=sure==to+n;return`<button class="${k||early||i.stage=='live'?'':'go'}" data-do="move" data-id="${n}" data-to="${to}"${early?' data-early="1"':''}>${early?s?'Really start before the others spoke?':'Start early':w}</button>`}).join('')}${i.kind=='idea'&&['talk','making'].includes(i.stage)?`<button data-do="hold" data-id="${n}" data-on="${i.hold?'':1}">${i.hold?'Go on':'✋ Wait, let\'s talk'}</button>`:''}</div>`:''}`}`}
+ ${i.how?`<p>👉 ${esc(i.how)}</p>`:''}${i.refs?`<p class="refs">On GitHub, for whoever has a key there: ${refs(i)}</p>`:''}
+ ${i.kind=='game'?votes(i):`<div class="row">${starB(i)}<span class="who">${stars(i).length?esc(names(stars(i).map(m=>m.by))):'No stars yet'}</span></div><div class="row">${i.kind=='done'?'':`<span class="t">${STAGES[i.stage]}</span>`}${state(i)}<span class="t">${i.kind=='done'?SHELF[area(i)]:i.kind=='wish'?'🎁 For one':SIZE[i.size]}</span>${i.surprise?'<span class="t shh">Surprise: only admins see it</span>':''}</div>
+ ${i.stage=='live'?`<div class="row"><button class="go" data-do="about" data-id="${n}">💡 I have an idea for this</button></div>`:''}
+ ${boss()&&i.kind!='done'?`<div class="row">${(i.kind=='wish'?FORONE:NEXT)[i.stage].map(([to,w],k)=>{const early=i.kind=='idea'&&to=='making'&&i.stage=='talk'&&!i.free,s=sure==to+n;return`<button class="${k||early||i.stage=='live'?'':'go'}" data-do="move" data-id="${n}" data-to="${to}"${early?' data-early="1"':''}>${early?s?'Really start before the others spoke?':'Start early':w}</button>`}).join('')}${i.kind=='idea'&&['talk','making'].includes(i.stage)?`<button data-do="hold" data-id="${n}" data-on="${i.hold?'':1}">${i.hold?'Go on':'✋ Wait, let\'s talk'}</button>`:''}</div>`:''}`}`}
  <h3>💬 Comments</h3><ul class="talk">${i.notes.map(c=>c.kind=='move'?`<li class="mv">${esc(c.by)} ${STEP[c.words]||`moved it to ${STAGES[c.words]||esc(c.words)}`}, ${when(c.at)}</li>`:`<li>${c.mine?`<button class="un" data-do="unsay" data-id="${c.id}">${sure=='un'+c.id?'Really?':'Take back'}</button>`:''}<b>${esc(c.by)}</b><time>${when(c.at)}</time><br>${esc(c.words)}</li>`).join('')||'<li class="mv">Nobody said anything yet.</li>'}</ul>
  <form data-form="note" data-id="${n}"><textarea id="note-${n}" maxlength="1500" required aria-label="Your comment" placeholder="Love it, change it, or no thanks?">${val('note-'+n)}</textarea><div class="row"><button class="go">Say it</button></div></form>
- ${editing||!ed?'':`<div class="row"><button data-do="edit">Change the words</button>${boss()?`${i.kind!='game'?`<button data-do="kind" data-id="${n}" data-to="${i.kind=='idea'?'wish':'idea'}">${i.kind=='idea'?'It\'s for one friend':'Good for everybody!'}</button><button data-do="surprise" data-id="${n}" data-on="${i.surprise?'':1}">${i.surprise?'Not a surprise any more':'Hide from helpers'}</button>`:''}<button data-do="gone" data-id="${n}">${sure=='gone'+n?'Really? Tap again':'Take it off the board'}</button>`:''}</div>`}</div>`};
+ ${editing||!ed?'':`<div class="row"><button data-do="edit">Change the words</button>${boss()?`${['idea','wish'].includes(i.kind)?`<button data-do="kind" data-id="${n}" data-to="${i.kind=='idea'?'wish':'idea'}">${i.kind=='idea'?'It\'s for one friend':'Good for everybody!'}</button>`:''}${i.kind!='game'?`<button data-do="surprise" data-id="${n}" data-on="${i.surprise?'':1}">${i.surprise?'Not a surprise any more':'Hide from helpers'}</button>`:''}<button data-do="gone" data-id="${n}">${sure=='gone'+n?'Really? Tap again':'Take it off the board'}</button>`:''}</div>`}</div>`};
 
 const door=()=>`<section id="door">${hello?`<h2>Hi, ${esc(hello)}!</h2><button class="go" data-do="in">Come in</button>`
  :`<h2>Knock knock</h2><p>Type <code>/magic</code> in the game and click the button you get.</p><form data-form="code"><label for="code">Or type the code from the game<input type="text" id="code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" value="${val('code')}"></label><div><button class="go">Knock</button></div></form>`}
  ${oops?`<p class="oops" role="alert">${esc(oops)}</p>`:''}</section>`;
-const TILES=()=>[['road','🗺️ On the roadmap',ideas().filter(i=>['talk','making','testing'].includes(i.stage)).length,'#86d5ff'],['ideas','💡 Big ideas',at('idea').length,'#ffe15a'],['games','🎮 Games to talk about',games().length,'#c9b0ff'],['new','✨ New for you',data.ideas.filter(fresh).length,'#7ee29b']];
+const TILES=()=>[['road','🗺️ On the roadmap',ideas().filter(i=>['talk','making','testing'].includes(i.stage)).length,'#86d5ff'],['ideas','💡 Big ideas',at('idea').length,'#ffe15a'],['games','🎮 Games to talk about',games().length,'#c9b0ff'],['done','🏆 Things we made',shelf?finished().length:'...','#ffb072'],['new','✨ New for you',data.ideas.filter(fresh).length,'#7ee29b']];
 
 /** The same button again after everything was drawn anew. */
 const again=e=>e?.id?'#'+CSS.escape(e.id):e?.dataset?.do?`[data-do="${e.dataset.do}"]${['id','k','to'].map(k=>e.dataset[k]===undefined?'':`[data-${k}="${e.dataset[k]}"]`).join('')}`:'';
@@ -89,11 +109,11 @@ const draw=()=>{const a=document.activeElement,inside=one.contains(a),key=again(
 
 // ---- doing things: one after the other, so quick fingers lose nothing ----
 let line=Promise.resolve(),waiting=0;
-const got=r=>{if(r.status==401){data=null;shown=0;hello='';oops=r.no;return}if(r.no){say(r.no);return}return true};
-const send=(what,body,done)=>{waiting++;return line=line.then(async()=>{const r=await ask(what,body);waiting--;const ok=got(r);if(ok&&!waiting)data=r.o;if(ok)done?.();if(!ok&&data&&!waiting){const b=await ask('board');if(b.o&&!waiting)data=b.o}draw()})};
+const got=r=>{if(r.status==401){data=shelf=null;shown=0;hello='';oops=r.no;return}if(r.no){say(r.no);return}return true};
+const send=(what,body,done)=>{waiting++;return line=line.then(async()=>{const r=await ask(what,body);waiting--;const ok=got(r);if(ok&&!waiting)data=fit(r.o);if(ok&&shelf?.some(d=>d.id==body.id)&&/^(edit|gone|surprise)$/.test(what))await fetchShelf();if(ok)done?.();if(!ok&&data&&!waiting){const b=await ask('board');if(b.o&&!waiting)data=fit(b.o)}draw()})};
 const mark=(id,m)=>{const i=data.ideas.find(i=>i.id==id),old=i.marks.find(x=>x.mine)?.mark,now=old==m?null:m;
  i.marks=i.marks.filter(x=>!x.mine);if(now)i.marks.push({by:data.you.name,mark:now,mine:true});draw();send('mark',{id,mark:now})};
-const come=async b=>{const r=await ask('in',b);if(r.no){oops=r.no;hello=ticket=''}else{data=r.o;oops='';delete text.code;sort()}draw()};
+const come=async b=>{const r=await ask('in',b);if(r.no){oops=r.no;hello=ticket=''}else{data=fit(r.o);oops='';delete text.code;sort();fetchShelf()}draw()};
 const twice=(k,then)=>{if(sure!=k){sure=k;draw();return}sure='';then()};
 const clear=k=>{for(const n of['title','words','size'])delete text[`${k}-${n}`]};
 const DO={
@@ -101,7 +121,8 @@ const DO={
  jump:b=>{const k=b.dataset.k;if(k=='new'){f='new';g='new';draw()}$(k=='new'?'#ideas':'#'+k).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
  star:b=>mark(+b.dataset.id,'star'),vote:b=>mark(+b.dataset.id,b.dataset.k),
  open:b=>{shown=+b.dataset.id;editing=false;sure='';draw()},shut:()=>one.close(),
- f:b=>{f=b.dataset.k;draw()},g:b=>{g=b.dataset.k;draw()},live:()=>{allLive=true;draw()},
+ f:b=>{f=b.dataset.k;draw()},g:b=>{g=b.dataset.k;draw()},more:()=>{dn+=PAGE;$('#wall').innerHTML=wall()},da:b=>{da=b.dataset.k;dn=PAGE;draw()},ds:b=>{ds=b.dataset.k;dn=PAGE;draw()},
+ about:b=>{const i=data.ideas.find(i=>i.id==b.dataset.id);clear('idea');text['idea-words']=`About ${i.title}: `;adding='idea';shown=0;draw();const e=$('#idea-title');$('#ideas').scrollIntoView();e.focus({preventScroll:true})},
  add:b=>{adding=adding==b.dataset.k?'':b.dataset.k;draw();if(adding)$(`#${adding}-title`).focus()},
  edit:()=>{editing=!editing;clear('edit');draw()},
  move:b=>{const id=+b.dataset.id,to=b.dataset.to,go=()=>send('move',{id,to,anyway:!!b.dataset.early},()=>say(to=='talk'?'Everybody gets time to talk now.':`Moved to ${STAGES[to]}`));b.dataset.early?twice(to+id,go):go()},
@@ -110,7 +131,7 @@ const DO={
  kind:b=>send('kind',{id:+b.dataset.id,to:b.dataset.to}),
  unsay:b=>twice('un'+b.dataset.id,()=>send('unsay',{note:+b.dataset.id})),
  gone:b=>twice('gone'+b.dataset.id,()=>send('gone',{id:+b.dataset.id},()=>{shown=0;say('Taken off.')})),
- out:async()=>{const r=await ask('out',{});if(r.no&&r.status!=401)return say(r.no);data=null;hello='';oops='';draw();scrollTo(0,0)}};
+ out:async()=>{const r=await ask('out',{});if(r.no&&r.status!=401)return say(r.no);data=shelf=null;hello='';oops='';draw();scrollTo(0,0)}};
 const FORM={
  code:()=>come({code:text.code||''}),
  add:e=>{const k=e.dataset.k;send('add',{kind:k,title:text[k+'-title'],words:text[k+'-words'],size:text[k+'-size']||'q'},()=>{clear(k);adding='';f=g='all';if(!waiting){sort();shown=Math.max(...data.ideas.map(i=>i.id))}say('It\'s on the board!')})},
@@ -118,7 +139,7 @@ const FORM={
  note:e=>{const k='note-'+e.dataset.id;send('note',{id:+e.dataset.id,words:text[k]},()=>delete text[k])}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)DO[b.dataset.do](b);else if(e.target==one)one.close()});
 document.addEventListener('submit',e=>{e.preventDefault();FORM[e.target.dataset.form](e.target)});
-document.addEventListener('input',e=>{if(e.target.id)text[e.target.id]=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id=='dq'){dq=e.target.value;dn=PAGE;$('#wall').innerHTML=shelf?wall():''}else if(e.target.id=='da'){da=e.target.value;dn=PAGE;draw()}else if(e.target.id)text[e.target.id]=e.target.value});
 one.addEventListener('close',()=>{if(!shown)return;const id=shown;shown=0;editing=false;sure='';one.innerHTML='';view.querySelector(`[data-do=open][data-id="${id}"]`)?.focus({preventScroll:true})});
 
 // what's new since this browser was last here
@@ -129,10 +150,10 @@ const start=async()=>{
  // the ticket comes after a #, so it is never sent along with the page itself; take it out of the address right away
  const t=/^#([0-9A-Za-z_-]{20,80})$/.exec(location.hash);if(location.hash)history.replaceState(null,'',location.pathname);
  if(t){ticket=t[1];const r=await ask('hello',{ticket});if(r.no)oops=r.no;else{data=null;hello=r.o.name;oops='';draw();return}}
- const r=await ask('board');if(r.o){data=r.o;sort()}else if(r.status!=401)oops=r.no;draw()};
+ const r=await ask('board');if(r.o){data=r.o;sort();fetchShelf()}else if(r.status!=401)oops=r.no;draw()};
 addEventListener('hashchange',()=>{if(location.hash)start()});
 // somebody else may have changed something: look again when the page comes back to the front
-document.addEventListener('visibilitychange',async()=>{if(document.hidden||!data||waiting)return;const r=await ask('board');if(waiting)return;if(got(r))data=r.o;draw()});
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||!data||waiting)return;const r=await ask('board');if(waiting)return;if(got(r))data=fit(r.o);draw()});
 start();
 
 // the picture: everything is made of blocks

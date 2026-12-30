@@ -8,7 +8,7 @@ import { join } from "node:path";
 
 const PORT = 8799, AT = `http://localhost:${PORT}`, { publicKey, privateKey } = generateKeyPairSync("ed25519"), other = generateKeyPairSync("ed25519").privateKey;
 // a file of first ideas: only its fingerprint is known to the server
-const FIRST = JSON.stringify([{ kind: "idea", title: "Old pond", words: "It's \"wet\"", size: "s", bees: ["Dig", "Fill"], stage: "making", stars: [] }, { kind: "game", title: "Climbing", words: "Up", size: "q", bees: [], stage: "idea", stars: [] }]);
+const FIRST = JSON.stringify([{ kind: "idea", title: "Old pond", words: "It's \"wet\"", size: "s", bees: ["Dig", "Fill"], stage: "making", stars: [] }, { kind: "game", title: "Climbing", words: "Up", size: "q", bees: [], stage: "idea", stars: [] }, { kind: "done", title: "Old duck", words: "Quacks", size: "s", stage: "live", area: "toy", how: "/duck", refs: "12 S3" }]);
 const server = spawn("npx", ["--yes", "wrangler@4", "pages", "dev", "website", "--port", `${PORT}`, "--d1", "MAGIC", "--persist-to", mkdtempSync(join(tmpdir(), "magic-")), "--compatibility-date", "2026-12-01", "--binding", `GAME_KEY=${publicKey.export({ type: "spki", format: "der" }).toString("base64")}`, "--binding", `SEED=${createHash("sha256").update(FIRST).digest("hex")}`], { detached: true, stdio: ["ignore", "pipe", "pipe"] });
 let out = ""; server.stdout.on("data", d => out += d); server.stderr.on("data", d => out += d);
 let bad = 0; const ok = (what, yes, more = "") => { console.log(yes ? "ok  " : "FAIL", what, yes ? "" : more); if (!yes) bad++; };
@@ -93,6 +93,12 @@ try {
   ok("one word each on a game", (await get("Climbing")).marks.map(m => m.mark).sort().join() === "polish,retire");
   ok("a game has no stars and no roadmap", (await web("mark", { id: climb, mark: "star" }, ann)).status === 400 && (await web("move", { id: climb, to: "talk" }, ann)).status === 400);
 
+  const made = async who => (await web("done", null, who)).done, duck = (await made(ann))[0];
+  ok("what's finished has a list of its own", (await made(ann)).length === 1 && duck.area === "toy" && duck.how === "/duck" && duck.refs === "12 S3" && !await get("Old duck") && (await web("done")).status === 401);
+  s = idea(await web("mark", { id: duck.id, mark: "star" }, ann), "Old duck"); ok("a star brings it onto the board", s?.marks.length === 1 && idea(await web("note", { id: duck.id, words: "More ducks" }, hal), "Old duck").notes.length === 1);
+  ok("it doesn't move", (await web("move", { id: duck.id, to: "talk" }, ann)).status === 400 && (await web("kind", { id: duck.id, to: "idea" }, ann)).status === 400 && (await game({ kind: "note", request: duck.id, by: "Claude", words: "to: idea" })).status === 400);
+  await web("surprise", { id: duck.id, on: true }, ann); ok("a helper sees no hidden one", (await made(hal)).length === 0 && !idea(await web("board", null, hal), "Old duck")); await web("surprise", { id: duck.id, on: false }, ann);
+
   s = idea(await web("add", { kind: "wish", title: "A hat for Dot", words: "Tall", size: "q" }, hal), "A hat for Dot");
   ok("magic for one: no waiting", s.kind === "wish" && (await web("move", { id: s.id, to: "talk" }, ann)).status === 400 && idea(await web("move", { id: s.id, to: "making" }, ann), "A hat for Dot").notes.at(-1).words === "making");
   s = idea(await web("kind", { id: s.id, to: "idea" }, ann), "A hat for Dot"); ok("good for everybody: then everybody gets their time", s.kind === "idea" && s.stage === "idea" && (await web("move", { id: s.id, to: "making" }, ann)).status === 409 && (await web("kind", { id: s.id, to: "wish" }, hal)).status === 403 && (await web("kind", { id: climb, to: "wish" }, ann)).status === 400);
@@ -101,8 +107,9 @@ try {
   ok("the console writes one down, once", first.id > 0 && (await game(w)).old === true && (await game({ kind: "note", request: first.id, by: "Claude", words: "On it" })).ok);
   ok("the console can't start early either", (await game({ kind: "note", request: first.id, by: "Claude", words: "to: making" })).status === 409 && (await game({ kind: "note", request: first.id, by: "Claude", words: "to: moon" })).status === 400);
   ok("but it moves things along", (await game({ kind: "note", request: slide, by: "Claude", words: "to: testing" })).ok && (await get("A slide")).stage === "testing");
+  ok("and says how big it is", (await game({ kind: "note", request: first.id, by: "Claude", words: "size: b" })).ok && (await get("From the console")).size === "b" && (await game({ kind: "note", request: first.id, by: "Claude", words: "size: huge" })).status === 400);
   const all = (await game({ kind: "board" })).requests, r = all.find(r => r.id === slide);
-  ok("the console reads it all, in the game's words", all.length === 7 && ["id", "title", "asker", "why", "state", "surprise"].every(k => r[k] !== undefined) && Array.isArray(r.tests) && r.notes.every(n => n.kind && n.by && n.words) && r.asker.includes("star: Bea") && r.state === "testing", JSON.stringify(r));
+  ok("the console reads it all, in the game's words", all.length === 8 && ["id", "title", "asker", "why", "state", "surprise"].every(k => r[k] !== undefined) && Array.isArray(r.tests) && r.notes.every(n => n.kind && n.by && n.words) && r.asker.includes("star: Bea") && r.state === "testing", JSON.stringify(r));
   ok("an admin can take one off", !idea(await web("gone", { id: first.id }, ann), "From the console"));
 
   const again = await enter(A); await web("out", {}, ann);
@@ -133,6 +140,8 @@ try {
       ok(`${size}: words stay words`, await p.locator("main img:not(.shots img), dialog img").count() === 0);
       await p.keyboard.press("Escape"); await p.waitForFunction(() => !document.querySelector("dialog[open]"));
       const play = p.locator("#games .n", { hasText: "Climbing" }); await play.locator("[data-k=keep]").click(); await play.locator("[data-k=polish]").click(); await play.locator("[data-k=polish][aria-pressed=true]").waitFor(); ok(`${size}: one vote`, await play.locator("[aria-pressed=true]").count() === 1);
+      const found = p.locator("#wall .n"); await p.fill("#dq", "quack nothing"); await p.waitForFunction(() => !document.querySelector("#wall .n")); await p.fill("#dq", "DUCK #12"); await found.waitFor(); ok(`${size}: search finds the duck and keeps its place`, await found.count() === 1 && await p.evaluate(() => document.activeElement.id === "dq"));
+      await (size === "phone" ? p.selectOption("#da", "toy") : p.click("[data-do=da][data-k=toy]")); await p.waitForFunction(() => document.querySelector("#da").value === "toy"); await found.locator(".t1").click(); await d.locator(".refs a").first().waitFor(); ok(`${size}: links to GitHub`, await d.locator(".refs a").count() === 2); await d.locator("[data-do=about]").click(); ok(`${size}: a new idea from it`, await p.inputValue("#idea-words") === "About Old duck: "); await p.click("[data-form=add] [data-do=add]"); await p.fill("#dq", "");
       await p.click("[data-do=f][data-k=b]"); await p.click("[data-do=f][data-k=all]"); await p.waitForTimeout(300); await p.reload(); await p.waitForSelector("#road"); await wide("board, full"); await shot("board2");
       const b2 = await knock(B); await p.goto(`${AT}/magic#${b2.t}`); await p.click("[data-do=in]"); await p.waitForSelector("#road"); ok(`${size}: another admin sees who starred`, await p.locator("#road .n", { hasText: `Big pond ${size}` }).getByText("★ Ann").count() === 1);
       const h = await knock(H); await p.goto(`${AT}/magic#${h.t}`); await p.click("[data-do=in]"); await p.locator("text=a helper").waitFor(); ok(`${size}: a helper sees no cake`, !/cake/i.test(await p.textContent("body"))); await p.locator("#road .t1").first().click(); await d.waitFor(); ok(`${size}: and no admin buttons`, await d.locator("[data-do=move],[data-do=gone],[data-do=hold]").count() === 0); await p.keyboard.press("Escape");

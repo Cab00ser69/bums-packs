@@ -25,7 +25,7 @@ p{max-width:68ch;overflow-wrap:anywhere}
 .hero svg{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--f,84px))}
 .hero .w{margin:0 auto;position:relative;width:100%;padding-top:clamp(24px,4vw,44px)}
 .hero .w>p{margin-top:10px;font-size:18px;max-width:42ch}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding-bottom:18px}
 .tiles button{padding:12px 16px;color:#1c1b3a;text-align:left;line-height:1.2;background:var(--k)}
 .tiles b{display:block;font:700 40px/1 var(--pix)}
 .band{padding-block:clamp(28px,4vw,50px);background:var(--c,var(--bg))}
@@ -91,10 +91,16 @@ dialog::backdrop{background:#0b0d22c9}
 .talk .un:hover{text-decoration:underline}.talk .un:focus-visible{outline:3px solid var(--fire)}
 form{display:grid;gap:12px}
 label{display:grid;gap:4px;font-weight:800}
-textarea,input[type=text],select{width:100%;font:inherit;font-weight:400;color:var(--ink);background:light-dark(#fff,#0c0e22);border:2px solid light-dark(#8583a8,#6a6da8);border-radius:6px;padding:9px 12px;min-height:46px}
+textarea,input[type=text],input[type=search],select{width:100%;font:inherit;font-weight:400;color:var(--ink);background:light-dark(#fff,#0c0e22);border:2px solid light-dark(#8583a8,#6a6da8);border-radius:6px;padding:9px 12px;min-height:46px}
 textarea{min-height:84px;resize:vertical}
 ::placeholder{color:var(--soft);opacity:1}
 .new{background:light-dark(#fff,#1f2348);border-radius:8px;padding:18px;margin-top:18px;max-width:760px}
+.find{max-width:480px;margin-top:18px}
+.onphone{display:none}
+.how1{font-size:15px;font-weight:600}
+.bar small{font-size:13px;opacity:.75}
+.more{margin-top:20px;justify-content:center}
+.refs a{color:inherit;font-weight:800;padding:6px 2px;display:inline-block}
 .how{display:grid;gap:8px;margin:14px 0 22px}
 /* sign-in */
 #door{background:var(--bg);color:var(--ink);border-radius:10px;padding:22px 24px 26px;margin:18px 0 40px;max-width:460px;display:grid;gap:14px;justify-items:start}
@@ -106,7 +112,7 @@ code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ff
 #say.on{transform:translate(-50%,0);visibility:visible}
 [hidden]{display:none!important}
 @media(max-width:1000px){.road{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.tiles{grid-template-columns:1fr 1fr}.tiles button{padding:8px 12px}.tiles b{font-size:30px}.hero{--f:130px;min-height:600px}.road,.shots{grid-template-columns:1fr}}
+@media(max-width:640px){.onphone{display:grid}.onbig{display:none}.tiles{grid-template-columns:1fr 1fr}.tiles button{padding:8px 12px}.tiles button:last-child{grid-column:1/-1}.tiles b{font-size:30px}.hero{--f:190px;min-height:660px}.road,.shots{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -127,6 +133,6 @@ code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ff
 <main id="view"><noscript><p class="w">This page needs JavaScript.</p></noscript></main>
 <dialog id="one" aria-labelledby="one-h"></dialog>
 <p id="say" role="status" popover="manual"></p>
-<script src="/magic.js?4"></script>
+<script src="/magic.js?5"></script>
 </body>
 </html>
