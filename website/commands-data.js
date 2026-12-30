@@ -167,7 +167,7 @@ const SECTIONS=[
 {id:'friends',n:'Friends',s:'The best part',where:'Friends',c:'#ff7a9a',i:'heart',cmds:[
  ['/invite NAME','Let a new friend in. All you need is their Minecraft name.',[['/invite .GAMERTAG','Only on a phone? A dot and their gamertag'],['/invites','Who you invited'],['/uninvite NAME','Oops, wrong name']]],
  ['/tpa NAME','Ask a friend if you may come over.',[['/tpahere NAME','Ask them to come to you'],['/tpaccept','Yes!'],['/tpdeny','Not now']]],
- ['/mail','Letters and treats, also for friends who are away.',[['/mail to NAME','Write to somebody'],['/mail open','Your letters'],['/mail old','The ones you kept']]],
+ ['/mail','Letters, treats, or things of your own, also for friends who are away.',[['/mail to NAME','Write to somebody. Add your own things too: 5 places, and a bundle or a full shulker box counts as one'],['/mail open','Your letters'],['/mail unpack','Changed your mind? Your things come back out'],['/mail old','The ones you kept']]],
  ['/highfive','High five a friend, wherever they are. A hand comes out of thin air in front of them.'],
  ['/thanks','Say thank you, once a day. They get a coin, it costs you nothing.',[['/thanks NAME WORDS','All in one go'],['/thanks notes','The kind words you got']]],
  ['/piggyback','Carry a friend, or hop on.',[['/piggyback carry NAME','Hop on, friend!'],['/piggyback ride NAME','May I?'],['/piggyback stop','Down you go'],'Who may do that with you',['/piggyback anyone','Surprise me'],['/piggyback ask','Ask me first'],['/piggyback nobody','Not today']]],
