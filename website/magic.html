@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The magic board</title>
-<meta name="claude:search" content="Sign-in page and shared planning board of mcbums.net, a friends-only Minecraft server. Admins come in with a command typed in the game, then star and comment on big ideas, follow a roadmap from talking to live, and say which games to keep, polish or let go. Night campfire picture made of blocks, bright sticky notes, pixel headings.">
+<meta name="claude:search" content="Sign-in page and shared planning board of mcbums.net, a friends-only Minecraft server. Admins come in with a command typed in the game, then star and comment on big ideas, follow a roadmap from talking to live, and say which games to keep, polish or put under review. Night campfire picture made of blocks, bright sticky notes, pixel headings.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#171a45">
@@ -62,9 +62,10 @@ button[aria-pressed=true]{background:var(--fire);color:#1c1b3a}
 .lane .say,.lane .star:not([aria-pressed=true]){background:#1c1b3a14}
 .lane>button{background:#1c1b3a1f;color:#1c1b3a}
 /* games */
-.votes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.votes{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px;margin-top:auto}
 .votes button{padding:5px 4px;font-size:14px;line-height:1.2;color:inherit;background:light-dark(#ffffffb8,#00000040)}
 .votes button[aria-pressed=true]{background:#1c1b3a;color:#ffe15a}
+.votes i{display:block;font-style:normal;font-size:17px}
 .votes small{display:block;font-size:13px;font-weight:600}
 .who{font-size:14px;font-weight:600}
 blockquote{margin:16px 0 0;padding:14px 18px;border-radius:8px;background:#1c1b3a;color:#ffe15a;font-weight:700;max-width:68ch}
@@ -133,6 +134,6 @@ code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ff
 <main id="view"><noscript><p class="w">This page needs JavaScript.</p></noscript></main>
 <dialog id="one" aria-labelledby="one-h"></dialog>
 <p id="say" role="status" popover="manual"></p>
-<script src="/magic.js?5"></script>
+<script src="/magic.js?6"></script>
 </body>
 </html>

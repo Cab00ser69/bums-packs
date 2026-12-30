@@ -20,7 +20,7 @@ const TABLES = [
   "CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, idea INTEGER NOT NULL, kind TEXT NOT NULL, who TEXT NOT NULL, by_name TEXT NOT NULL, words TEXT NOT NULL, at INTEGER NOT NULL)",
   // what's finished (kind 'done'): which shelf it stands on, how to try it, and its numbers on GitHub
   "CREATE TABLE IF NOT EXISTS done (idea INTEGER PRIMARY KEY, area TEXT NOT NULL, how TEXT NOT NULL, refs TEXT NOT NULL)",
-  // one per person and idea: a star, or for a game keep, polish or retire
+  // one per person and idea: a star, or for a game keep, polish or retire (the page calls it "Under review")
   "CREATE TABLE IF NOT EXISTS marks (idea INTEGER NOT NULL, who TEXT NOT NULL, mark TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (idea, who))",
 ];
 let ready = false;
@@ -314,6 +314,6 @@ const GAME = {
   // in the words the game knows (bums-magic, Magic.list), with everything else beside them for the daily copy
   async board(db, m, now) {
     const { ideas } = await board(db, { role: "admin" }, now);
-    return { ok: true, requests: ideas.map(({ words: why, stage, ...i }) => ({ ...i, why, tests: [], state: ["game", "done"].includes(i.kind) ? i.kind : (i.kind === "wish" ? "for one, " : "") + stage + (i.hold ? `, wait: ${i.hold}` : i.free ? ", everybody had their say" : ""), asker: [i.by, ...i.marks.map(k => `${k.mark}: ${k.by}`)].join(", ") })) };
+    return { ok: true, requests: ideas.map(({ words: why, stage, ...i }) => ({ ...i, why, tests: [], state: ["game", "done"].includes(i.kind) ? i.kind : (i.kind === "wish" ? "for one, " : "") + stage + (i.hold ? `, wait: ${i.hold}` : i.free ? ", everybody had their say" : ""), asker: [i.by, ...i.marks.map(k => `${k.mark === "retire" ? "under review" : k.mark}: ${k.by}`)].join(", ") })) };
   },
 };
