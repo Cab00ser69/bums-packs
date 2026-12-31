@@ -33,7 +33,7 @@ const fresh=i=>i.kind!='done'&&i.at>since&&i.by!=data.you.name||i.notes.some(n=>
 const mine=i=>i.marks.some(m=>m.mine)||i.notes.some(n=>n.mine&&n.kind=='note');
 const ideas=()=>data.ideas.filter(i=>i.kind=='idea'),games=()=>data.ideas.filter(i=>i.kind=='game'),wishes=()=>data.ideas.filter(i=>i.kind=='wish'),at=s=>ideas().filter(i=>i.stage==s),picks=()=>ideas().filter(i=>i.pick&&['idea','talk'].includes(i.stage)).sort((a,b)=>a.picked-b.picked||a.id-b.id);
 /** The board, with the finished things in it: their words were read once, their stars and comments come with every answer. */
-const fit=o=>{if(!shelf)return o;const by=new Map(o.ideas.map(i=>[i.id,i]));o.ideas=[...o.ideas.filter(i=>i.kind!='done'),...shelf.map(d=>({bees:[],...d,notes:by.get(d.id)?.notes||[],marks:by.get(d.id)?.marks||[]}))];return o};
+const fit=o=>{if(!shelf)return o;const by=new Map(o.ideas.map(i=>[i.id,i])),on=new Map(shelf.map(({id,area,how,refs})=>[id,{area,how,refs}]));o.ideas=[...o.ideas.filter(i=>i.kind!='done').map(i=>({...i,...on.get(i.id)})),...shelf.filter(d=>d.kind=='done').map(d=>({bees:[],...d,notes:by.get(d.id)?.notes||[],marks:by.get(d.id)?.marks||[]}))];return o};
 const fetchShelf=async()=>{const r=await ask('done');if(r.o){shelf=r.o.done;if(data){data=fit(data);draw()}}};
 /** Most stars first, newest first. Only worked out when the page is opened, so nothing jumps away under your finger. */
 const sort=()=>{order=[...data.ideas].sort((a,b)=>stars(b).length-stars(a).length||b.at-a.at||a.id-b.id).map(i=>i.id)};

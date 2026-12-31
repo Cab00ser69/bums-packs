@@ -124,6 +124,12 @@ try {
   ok("the console can take the pick back", (await game({ kind: "board" })).requests.find(r => r.id === sug).state === "pick, talk" && (await tell("pick: no")).ok && !(await get("Mine to mend")).pick);
   const next = await game({ kind: "add", id: "own-2", asker: "Claude", title: "Pick desk", why: "Yes?" }), nextP = await game({ kind: "add", id: "own-3", asker: "Claude", title: "Pick phone", why: "Yes?" });
   for (const x of [next, nextP]) await game({ kind: "note", request: x.id, by: "Claude", words: "pick: Because <i>" });
+  const tell2 = (n, w) => game({ kind: "note", request: n, by: "Claude", words: w }), fin = { kind: "add", id: "fin-1", asker: "Claude", title: "Loud socks", why: "They | squeak. | shelf: look | /socks | 12 W3" }, wall = async t => (await made(ann)).find(i => i.title === t);
+  const up = await game(fin), sock = await wall("Loud socks");
+  ok("one line puts a finished thing on the wall", up.id === sock?.id && (await game(fin)).old && sock.kind === "done" && sock.stage === "live" && sock.words === "They | squeak." && sock.area === "look" && sock.how === "/socks" && sock.refs === "12 W3" && !await get("Loud socks"), JSON.stringify(sock));
+  const gone = await game({ kind: "add", id: "fin-2", asker: "Claude", title: "Went live", why: "Soon" });
+  ok("a card that went live gets its shelf", (await tell2(gone.id, "shelf: town")).ok && (await get("Went live")).stage === "live" && (await wall("Went live")).area === "town" && (await tell2(gone.id, "shelf: pet | Pet it | 9")).ok && (await wall("Went live")).refs === "9" && (await get("Went live")).notes.length === 1);
+  ok("no such shelf, no odd numbers, no game", (await Promise.all([tell2(gone.id, "shelf: moon"), tell2(gone.id, "shelf: pet | x | <b>"), tell2(gone.id, "shelf: pet | x | 1 | 2"), tell2(climb, "shelf: game")])).every(r => r.status === 400) && (await game({ ...fin, id: "fin-3", title: "Nope", why: "x | shelf: moon" })).status === 400 && !await wall("Nope"));
   ok("an admin can take one off", !idea(await web("gone", { id: first.id }, ann), "From the console"));
 
   const use = (await game({ kind: "counts" })).people, annUse = use.find(p => p.name === "Ann");
