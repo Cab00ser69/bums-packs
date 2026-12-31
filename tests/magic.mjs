@@ -8,7 +8,7 @@ import { join } from "node:path";
 
 const PORT = 8799, AT = `http://localhost:${PORT}`, { publicKey, privateKey } = generateKeyPairSync("ed25519"), other = generateKeyPairSync("ed25519").privateKey;
 // a file of first ideas: only its fingerprint is known to the server
-const FIRST = JSON.stringify([{ kind: "idea", title: "Old pond", words: "It's \"wet\"", size: "s", bees: ["Dig", "Fill"], stage: "making", stars: [] }, { kind: "game", title: "Climbing", words: "Up", size: "q", bees: [], stage: "idea", stars: [] }, { kind: "done", title: "Old duck", words: "Quacks", size: "s", stage: "live", area: "toy", how: "/duck", refs: "12 S3" }]);
+const FIRST = JSON.stringify([{ kind: "idea", title: "Old pond", words: "It's \"wet\"", size: "s", bees: ["Dig", "Fill"], stage: "making", stars: [] }, { kind: "game", title: "Climbing", words: "Up", size: "q", bees: [], stage: "idea", stars: [] }, { kind: "done", title: "Old duck", words: "Quacks", size: "s", stage: "live", area: "toy", how: "/duck", refs: "12 S3", at: 1700000000000 }, { kind: "date", title: "Old duck", at: 1766700000000 }, { kind: "date", title: "A slide", at: 5 }]);
 const server = spawn("npx", ["--yes", "wrangler@4", "pages", "dev", "website", "--port", `${PORT}`, "--d1", "MAGIC", "--persist-to", mkdtempSync(join(tmpdir(), "magic-")), "--compatibility-date", "2026-12-01", "--binding", `GAME_KEY=${publicKey.export({ type: "spki", format: "der" }).toString("base64")}`, "--binding", `SEED=${createHash("sha256").update(FIRST).digest("hex")}`], { detached: true, stdio: ["ignore", "pipe", "pipe"] });
 let out = ""; server.stdout.on("data", d => out += d); server.stderr.on("data", d => out += d);
 let bad = 0; const ok = (what, yes, more = "") => { console.log(yes ? "ok  " : "FAIL", what, yes ? "" : more); if (!yes) bad++; };
@@ -96,7 +96,7 @@ try {
   ok("a game has no stars and no roadmap", (await web("mark", { id: climb, mark: "star" }, ann)).status === 400 && (await web("move", { id: climb, to: "talk" }, ann)).status === 400);
 
   const made = async who => (await web("done", null, who)).done, duck = (await made(ann))[0];
-  ok("what's finished has a list of its own", (await made(ann)).length === 1 && duck.area === "toy" && duck.how === "/duck" && duck.refs === "12 S3" && !await get("Old duck") && (await web("done")).status === 401);
+  ok("what's finished has a list of its own", (await made(ann)).length === 1 && duck.area === "toy" && duck.how === "/duck" && duck.refs === "12 S3" && duck.at === 1766700000000 && !await get("Old duck") && (await web("done")).status === 401);
   s = idea(await web("mark", { id: duck.id, mark: "star" }, ann), "Old duck"); ok("a star brings it onto the board", s?.marks.length === 1 && idea(await web("note", { id: duck.id, words: "More ducks" }, hal), "Old duck").notes.length === 1);
   ok("it doesn't move", (await web("move", { id: duck.id, to: "talk" }, ann)).status === 400 && (await web("kind", { id: duck.id, to: "idea" }, ann)).status === 400 && (await game({ kind: "note", request: duck.id, by: "Claude", words: "to: idea" })).status === 400);
   await web("surprise", { id: duck.id, on: true }, ann); ok("a helper sees no hidden one", (await made(hal)).length === 0 && !idea(await web("board", null, hal), "Old duck")); await web("surprise", { id: duck.id, on: false }, ann);
@@ -126,6 +126,8 @@ try {
   for (const x of [next, nextP]) await game({ kind: "note", request: x.id, by: "Claude", words: "pick: Because <i>" });
   ok("an admin can take one off", !idea(await web("gone", { id: first.id }, ann), "From the console"));
 
+  const use = (await game({ kind: "counts" })).people, annUse = use.find(p => p.name === "Ann");
+  ok("simple counts, the same day only once", use.length === 4 && annUse.week.days === 1 && annUse.ever.days === 1 && annUse.week.comments >= 1 && use.find(p => p.name === "Hal").ever.ideas >= 1 && (await game({ kind: "counts" }, other)).status === 403, JSON.stringify(use));
   const again = await enter(A); await web("out", {}, ann);
   ok("signing out works everywhere", (await web("board", null, ann)).status === 401 && (await web("board", null, again)).status === 401);
   const boss = await enter(A);
