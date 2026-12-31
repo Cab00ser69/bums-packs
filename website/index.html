@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS</title>
-<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. Pictures of its six most played games, a sortable table of all 42 minigames with pixel logos where every row opens and explains how the game goes, and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a line-up of silly villagers with a button to their lore page, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
+<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. Pictures of its six most played games, one little pop-up game that changes every day, a sortable table of all 57 games with pixel logos where every row opens and explains how the game goes, and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a line-up of silly villagers with a button to their lore page, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Welcome home. Bums is its own kind of magic.">
 <meta name="robots" content="noindex">
@@ -68,6 +68,18 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 /* the list of games: a table you can sort, and every row opens */
 #games h3{font:400 clamp(30px,4.4vw,48px)/1.05 Lucky,Lilita,sans-serif;color:var(--ink);text-wrap:balance}
 .stars+h3{margin-top:52px}
+/* one pop-up game a day */
+.today{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;gap:0 34px;max-width:940px!important;margin-block:8px 52px;padding:22px 26px 26px 22px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink);text-align:left}
+.today[hidden]{display:none}
+.today>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 0 0 5px var(--ink)}
+.today>i{justify-self:center;width:192px;height:192px;background:url(games.png?57) calc(var(--n)*-192px) 0/10944px 192px;image-rendering:pixelated}
+.today p{margin:0;font-size:20px;line-height:1.3}.today small{font-size:19px;color:#a02a6a}
+#games .today h3{margin:2px 0 6px;font-size:clamp(30px,3.6vw,42px)}
+.today .f label{grid-column:1/-1}
+.today .f{margin:16px 0 14px;grid-template-columns:minmax(0,1fr) auto}
+.today .all{background:none;color:#7a1f8a;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px;font-size:19px;text-align:left}
+.today .all:hover{color:var(--ink)}
+@media(max-width:700px){.today{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 16px 14px}.today>img{aspect-ratio:3/2}.today>i{width:128px;height:128px;background-size:7296px 128px;background-position-x:calc(var(--n)*-128px)}}
 .kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-block:22px 26px}
 .kinds button{background:var(--ink);color:var(--c);padding:7px 16px 11px;min-height:44px;font-size:19px;line-height:1.2}
 .kinds button:hover{background:#4a1460}
@@ -88,7 +100,7 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .rank i{display:block;height:8px;background:linear-gradient(var(--gold),var(--gold)) 0/var(--w) 100% no-repeat #5a2a70}
 .rank span{color:#d9ccff;font-size:17px}
 .name>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;align-items:center;font-size:18px;color:#efe6ff}
-.name i{grid-row:1/3;width:64px;height:64px;background:url(games.png?42) calc(var(--n)*-64px) 0/2688px 64px;image-rendering:pixelated}
+.name i{grid-row:1/3;width:64px;height:64px;background:url(games.png?57) calc(var(--n)*-64px) 0/3648px 64px;image-rendering:pixelated}
 .name button{padding:0;align-self:end;justify-self:start;text-align:left;font-size:26px;line-height:1.1;color:var(--c)}
 .name span{align-self:start;margin-top:3px}
 .kind{color:var(--k)}
@@ -115,7 +127,7 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .row{display:grid;grid-template-columns:auto auto minmax(0,1fr) 34px;gap:0 14px;padding:12px 12px 13px;border-top:2px solid #4a1460;align-items:center}
 .row td{padding:0;border:0}
 .row .name{grid-column:1/4}.row .arrow{grid-area:1/4;padding:0 6px 0 0}
-.name>div{grid-template-columns:52px minmax(0,1fr);gap:0 12px;font-size:16.5px}.name i{width:52px;height:52px;background-size:2184px 52px;background-position-x:calc(var(--n)*-52px)}
+.name>div{grid-template-columns:52px minmax(0,1fr);gap:0 12px;font-size:16.5px}.name i{width:52px;height:52px;background-size:2964px 52px;background-position-x:calc(var(--n)*-52px)}
 .name button{font-size:23px}
 .rank,.who,.time{grid-row:2;margin-top:6px;font-size:16px;color:#d9ccff}
 .rank{width:52px;text-align:center;order:-1}.rank b{font-size:20px;margin:0}.who::after{content:" players"}.rank i{display:none}.rank span{display:block;width:52px;font-size:13px;line-height:1}
@@ -240,10 +252,11 @@ footer small{font-size:15px}
 
 <section id="games">
   <h2>Bums is its own kind of magic</h2>
-  <p class="count"><b>42</b> games. Zero homework.</p>
+  <p class="count"><b>57</b> games. Zero homework.</p>
   <h3>Friends play these most</h3>
   <div class="stars"></div>
   <button id="pick">Pick one for me!</button>
+  <div class="today" hidden></div>
   <h3>All the games</h3>
   <div class="kinds" role="group" aria-label="Which kind of game"></div>
   <table class="list" role="table" aria-label="All the games"><thead role="rowgroup"><tr role="row"></tr></thead><tbody role="rowgroup"></tbody></table>
@@ -380,15 +393,16 @@ function pop(x,y,cols,n=22){
 const party=RB.map(c=>`rgb(${c})`).concat('#fff');
 
 /* ---- the games: everything about them stands in games-data.js ---- */
-const ids=Object.keys(GAMES), first=s=>parseInt(s)||999, top=Math.max(...ids.map(id=>GAMES[id].played)), go=$('#pick'), body=$('.list tbody');
-const loved=[...ids].sort((a,b)=>GAMES[b].played-GAMES[a].played), place=id=>loved.findIndex(o=>GAMES[o].played===GAMES[id].played)+1;
+const ids=Object.keys(GAMES), first=s=>parseInt(s)||(/^A few/.test(s)?5:999), top=Math.max(...ids.map(id=>GAMES[id].played)), go=$('#pick'), body=$('.list tbody');
+const much=id=>GAMES[id].played??-1; // pop-up games write no rounds: they come after the counted ones
+const loved=[...ids].sort((a,b)=>much(b)-much(a)), place=id=>loved.findIndex(o=>GAMES[o].played===GAMES[id].played)+1;
 const icon=x=>`<i style="--n:${x.icon}"></i>`, rows={};
 /* the six most played ones that have a picture */
 $('.stars').innerHTML=loved.filter(id=>GAMES[id].pic).slice(0,6).map(id=>{const x=GAMES[id];return `<figure data-g="${id}"><img src="${x.pic[0]}" loading="lazy" alt="${x.pic[1]}"><figcaption><b><button>${x.name}</button></b><span>${x.joke}</span></figcaption></figure>`}).join('');
 for(const id of loved){
   const x=GAMES[id], k=KINDS[x.kind], tr=document.createElement('tr'), more=document.createElement('tr');
   tr.className='row'; more.className='more'; more.hidden=true; more.id='how-'+id; tr.setAttribute('role','row'); more.setAttribute('role','row'); tr.style.setProperty('--c',x.color); more.style.setProperty('--c',x.color);
-  tr.innerHTML=`<td role="cell" class="rank" style="--w:${Math.max(4,Math.round(x.played/top*100))}%">${x.played?(place(id)>10?'':`<b>#${place(id)}</b>`)+'<i></i>':'<span>Be the first!</span>'}</td>
+  tr.innerHTML=`<td role="cell" class="rank" style="--w:${Math.max(4,Math.round(x.played/top*100))}%">${x.played?(place(id)>10?'':`<b>#${place(id)}</b>`)+'<i></i>':x.played===0?'<span>Be the first!</span>':x.kind==='pop'?'<span>Anywhere</span>':''}</td>
   <td role="cell" class="name"><div>${icon(x)}<button aria-expanded="false" aria-controls="how-${id}">${x.name}</button><span>${x.joke}</span></div></td>
   <td role="cell" class="kind" style="--k:${k[1]}">${k[0]}</td><td role="cell" class="who">${x.who}</td><td role="cell" class="time">${x.time||'As long as you like'}</td><td role="cell" class="arrow"></td>`;
   tr.addEventListener('click',()=>open(id,more.hidden));
@@ -415,7 +429,7 @@ function visit(id,focus){
 document.querySelectorAll('.stars figure').forEach(f=>f.addEventListener('click',()=>visit(f.dataset.g,true)));
 
 /* sorting: a click on a column, and once more turns it around */
-const cols=[['Most played',id=>-GAMES[id].played],['Game',id=>GAMES[id].name.toLowerCase()],['Kind',id=>Object.keys(KINDS).indexOf(GAMES[id].kind)],['Players',id=>first(GAMES[id].who)+(/or more/.test(GAMES[id].who)?.5:0)],['Time',id=>first(GAMES[id].time)]];
+const cols=[['Most played',id=>-much(id)],['Game',id=>GAMES[id].name.toLowerCase()],['Kind',id=>Object.keys(KINDS).indexOf(GAMES[id].kind)],['Players',id=>first(GAMES[id].who)+(/or more/.test(GAMES[id].who)?.5:0)],['Time',id=>first(GAMES[id].time)]];
 const head=$('.list thead tr'); head.innerHTML=cols.map((c,i)=>`<th role="columnheader" scope="col"${i===2?' class="k"':''}><button>${c[0]}</button></th>`).join('')+'<th role="presentation"></th>';
 let by=-1, down=false;
 function sort(i){
@@ -463,6 +477,12 @@ const copier=b=>b.addEventListener('click',async e=>{
   if(ok)pop(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,party,30);
   clearTimeout(b.t); b.t=setTimeout(()=>out.textContent=was,1800);
 });
+/* today's pop-up game: one a day, the same for everybody, so nobody has to read about all of them */
+const pops=ids.filter(id=>GAMES[id].kind==='pop'), day=new Date(), pick=pops[Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/864e5)%pops.length], box=$('.today');
+{const x=GAMES[pick]; box.hidden=false; box.dataset.g=pick;
+box.innerHTML=`${x.pic?`<img src="${x.pic[0]}" loading="lazy" alt="${x.pic[1]}">`:icon(x)}<div><small>Today’s pop-up game</small><h3>${x.name}</h3><p>${x.how[0]} ${x.how[1]}</p>
+<div class="f"><label>Type this wherever you stand</label><output>${x.join}</output><button data-copy="${x.join}">Copy</button></div><button class="all">See all ${pops.length} pop-up games</button></div>`;
+box.querySelector('.all').onclick=()=>{only('pop'); scrollTo({top:chips.getBoundingClientRect().top+scrollY-$('.nav').offsetHeight-20,behavior:still?'auto':'smooth'}); chips.querySelector('[data-k=pop]').focus({preventScroll:true})}}
 document.querySelectorAll('[data-copy]').forEach(copier); byLink();
 
 /* ---- the One Block: every texture is painted here ---- */
