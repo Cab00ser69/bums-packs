@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The magic board</title>
-<meta name="claude:search" content="Sign-in page and shared planning board of mcbums.net, a friends-only Minecraft server. Admins come in with a command typed in the game, then star and comment on big ideas, follow a roadmap from talking to live, and say which games to keep, polish or put under review. Night campfire picture made of blocks, bright sticky notes, pixel headings.">
+<meta name="claude:search" content="Sign-in page and shared planning board of mcbums.net, a friends-only Minecraft server. Admins come in with a command typed in the game, say yes to recommended ideas, star and comment on big ideas, follow a roadmap from talking to live, and say which games to keep, polish or put under review. Night campfire picture made of blocks, bright sticky notes, pixel headings.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#171a45">
@@ -25,7 +25,7 @@ p{max-width:68ch;overflow-wrap:anywhere}
 .hero svg{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--f,84px))}
 .hero .w{margin:0 auto;position:relative;width:100%;padding-top:clamp(24px,4vw,44px)}
 .hero .w>p{margin-top:10px;font-size:18px;max-width:42ch}
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding-bottom:18px}
 .tiles button{padding:12px 16px;color:#1c1b3a;text-align:left;line-height:1.2;background:var(--k)}
 .tiles b{display:block;font:700 40px/1 var(--pix)}
 .band{padding-block:clamp(28px,4vw,50px);background:var(--c,var(--bg))}
@@ -52,6 +52,9 @@ button[aria-pressed=true]{background:var(--fire);color:#1c1b3a}
 .m .say{margin-left:auto}
 .t{padding:2px 9px;border-radius:4px;font-weight:800;background:light-dark(#ffffffb8,#0000004d)}
 .t.new{background:#1c1b3a;color:#ffe15a}.t.shh{background:#ff8fd8;color:#1c1b3a}.t.ok{background:#7ee29b;color:#10231a}.t.wait{background:#ffd76a;color:#1c1b3a}
+.n .why{padding:8px 12px;border-radius:6px;background:light-dark(#ffffff8c,#0000003d);font-size:15px}
+.two{margin-top:2px}.two button{flex:1 1 130px;color:inherit;background:light-dark(#ffffffd9,#00000059)}.two button[aria-pressed=true]{background:#1c1b3a;color:#ffe15a}
+#hello .bar button:not(.go){background:light-dark(#fff,#6b2a4d)}
 /* the roadmap */
 .road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;align-items:start}
 .lane{background:var(--l);border-radius:8px;padding:14px 12px 12px;display:grid;gap:10px;color:#1c1b3a}
@@ -113,7 +116,7 @@ code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ff
 #say.on{transform:translate(-50%,0);visibility:visible}
 [hidden]{display:none!important}
 @media(max-width:1000px){.road{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.onphone{display:grid}.onbig{display:none}.tiles{grid-template-columns:1fr 1fr}.tiles button{padding:8px 12px}.tiles button:last-child{grid-column:1/-1}.tiles b{font-size:30px}.hero{--f:190px;min-height:660px}.road,.shots{grid-template-columns:1fr}}
+@media(max-width:640px){.onphone{display:grid}.onbig{display:none}.tiles{grid-template-columns:1fr 1fr}.tiles button{padding:8px 12px}.tiles b{font-size:30px}.hero{--f:190px;min-height:660px}.road,.shots{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -134,6 +137,6 @@ code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ff
 <main id="view"><noscript><p class="w">This page needs JavaScript.</p></noscript></main>
 <dialog id="one" aria-labelledby="one-h"></dialog>
 <p id="say" role="status" popover="manual"></p>
-<script src="/magic.js?6"></script>
+<script src="/magic.js?7"></script>
 </body>
 </html>

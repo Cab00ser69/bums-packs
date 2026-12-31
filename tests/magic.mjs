@@ -113,6 +113,15 @@ try {
   const own = await game({ kind: "add", id: "own-1", asker: "Claude", title: "Mine to mend", why: "Old words" });
   ok("the console mends its own words", (await game({ kind: "note", request: own.id, by: "Claude", words: "words: New words" })).ok && (await get("Mine to mend")).words === "New words");
   ok("and nobody else's", (await game({ kind: "note", request: slide, by: "Claude", words: "words: Ha" })).status === 403);
+  const sug = (await get("Mine to mend")).id, tell = w => game({ kind: "note", request: sug, by: "Claude", words: w });
+  ok("no yes before it's a pick", (await web("yes", { id: sug }, ann)).status === 400);
+  ok("the console picks one, and says why", (await tell("pick: It's <b>lovely")).ok && (await get("Mine to mend")).pick === "It's <b>lovely" && (await game({ kind: "note", request: climb, by: "Claude", words: "pick: x" })).status === 400 && (await tell("pick: " + "x".repeat(301))).status === 400);
+  ok("a helper can't say the yes", (await web("yes", { id: sug }, hal)).status === 403 && (await get("Mine to mend")).stage === "idea");
+  s = idea(await web("yes", { id: sug }, ann), "Mine to mend"); ok("a yes is a star, and the talk begins", s.stage === "talk" && s.marks.length === 1 && s.marks[0].by === "Ann" && !s.free && s.notes.at(-1).words === "talk", JSON.stringify(s));
+  s = idea(await web("yes", { id: sug }, bea), "Mine to mend"); ok("a second yes only adds a star", s.marks.length === 2 && s.notes.length === 1);
+  ok("the console can take the pick back", (await game({ kind: "board" })).requests.find(r => r.id === sug).state === "pick, talk" && (await tell("pick: no")).ok && !(await get("Mine to mend")).pick);
+  const next = await game({ kind: "add", id: "own-2", asker: "Claude", title: "Pick desk", why: "Yes?" }), nextP = await game({ kind: "add", id: "own-3", asker: "Claude", title: "Pick phone", why: "Yes?" });
+  for (const x of [next, nextP]) await game({ kind: "note", request: x.id, by: "Claude", words: "pick: Because <i>" });
   ok("an admin can take one off", !idea(await web("gone", { id: first.id }, ann), "From the console"));
 
   const again = await enter(A); await web("out", {}, ann);
@@ -133,6 +142,10 @@ try {
       const k = await knock(A); await p.goto(`${AT}/magic#${k.t}`); await p.waitForSelector("[data-do=in]"); ok(`${size}: the ticket is out of the address`, !p.url().includes(k.t)); await shot("hi");
       await p.click("[data-do=in]"); await p.waitForSelector("#road"); await p.reload(); await p.waitForSelector("#road"); await wide("board"); await shot("board");
       const d = p.locator("dialog[open]"), pond = `Pond ${size}`, star = d.locator("[data-do=star]");
+      ok(`${size}: a hello the first time`, await p.locator("#hello h2", { hasText: "Hi Ann" }).count() === 1);
+      const pk = p.locator("#picks .n", { hasText: `Pick ${size}` }); ok(`${size}: picks come first`, await p.evaluate(() => document.querySelector("#picks").compareDocumentPosition(document.querySelector("#road")) & 4) > 0);
+      await pk.locator("[data-do=yes]").click(); await pk.locator("[aria-pressed=true]", { hasText: "You said yes" }).waitFor(); await pk.locator("[data-k=change]").click(); await d.waitFor(); ok(`${size}: change it leads to the box`, await p.evaluate(() => document.activeElement.tagName === "TEXTAREA")); await p.keyboard.press("Escape");
+      await p.click("[data-do=hi]"); await p.reload(); await p.waitForSelector("#road"); ok(`${size}: the hello stays away after that`, await p.locator("#hello").count() === 0);
       await p.click("[data-do=add][data-k=idea]"); await p.fill("#idea-title", pond); await p.fill("#idea-words", "Ducks <img src=x onerror=alert(1)>"); await p.selectOption("#idea-size", "s"); await p.click("[data-form=add] .go");
       await d.locator("h2", { hasText: pond }).waitFor(); await star.click(); await d.locator("[data-do=star][aria-pressed=true]").waitFor();
       ok(`${size}: focus stays on the star`, await p.evaluate(() => document.activeElement?.dataset.do === "star" && !!document.activeElement.closest("dialog")));
