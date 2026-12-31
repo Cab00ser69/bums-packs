@@ -20,6 +20,8 @@ const TABLES = [
   "CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, idea INTEGER NOT NULL, kind TEXT NOT NULL, who TEXT NOT NULL, by_name TEXT NOT NULL, words TEXT NOT NULL, at INTEGER NOT NULL)",
   // what's finished (kind 'done'): which shelf it stands on, how to try it, and its numbers on GitHub
   "CREATE TABLE IF NOT EXISTS done (idea INTEGER PRIMARY KEY, area TEXT NOT NULL, how TEXT NOT NULL, refs TEXT NOT NULL)",
+  // the days somebody opened the board, Mountain time. That's all we count of a visit
+  "CREATE TABLE IF NOT EXISTS visits (who TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (who, day))",
   // what Claude would do next, shown first on the page, and why
   "CREATE TABLE IF NOT EXISTS picks (idea INTEGER PRIMARY KEY, why TEXT NOT NULL, at INTEGER NOT NULL)",
   // one per person and idea: a star, or for a game keep, polish or retire (the page calls it "Under review")
@@ -47,7 +49,7 @@ export async function onRequest({ request, env, params }) {
     const what = (params.path || []).join("/"), now = Date.now();
     if (what === "game") return json(await game(request, env, db, now));
     if (what === "seed") return json(await seed(request, env, db, now));
-    if (request.method === "GET" && what === "board") return json(await board(db, await me(request, db, now), now));
+    if (request.method === "GET" && what === "board") { const you = await me(request, db, now); await visit(db, you, now); return json(await board(db, you, now)); }
     if (request.method === "GET" && what === "done") return json(await done(db, await me(request, db, now)));
     if (request.method !== "POST" || !Object.hasOwn(DO, what)) throw new No(404, "Nothing here.");
     // only our own page may send things: a browser always says where a POST comes from
@@ -82,6 +84,9 @@ async function me(request, db, now) {
   return you;
 }
 const admin = you => { if (you.role !== "admin") throw new No(403, "Only admins can do that."); };
+
+const day = t => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Denver" });
+const visit = (db, you, now) => db.prepare("INSERT INTO visits (who, day) VALUES (?, ?) ON CONFLICT DO NOTHING").bind(you.who, day(now)).run();
 
 /** Counts something per window; true while there's room. */
 async function room(db, name, most) {
@@ -118,6 +123,7 @@ const DO = {
     const key = [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, "0")).join(""), stay = STAY[t.role] || DAY;
     await db.prepare("INSERT INTO sessions (hash, who, until) VALUES (?, ?, ?)").bind(await sha(key), t.who, now + stay).run();
     await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING").bind(`came:${t.who}`, now).run();
+    await visit(db, t, now);
     return json(await board(db, t, now), 200, { "set-cookie": `__Host-bums=${key}; Path=/; Max-Age=${stay / 1000}; HttpOnly; Secure; SameSite=Lax` });
   },
 
@@ -243,10 +249,11 @@ async function seed(request, env, db, now) {
   if (![...SEEDS, env.SEED].includes(print)) throw new No(403, "Not that one.");
   if (await db.prepare("SELECT 1 FROM facts WHERE name = ?").bind(`seed:${print}`).first()) return { ok: true, old: true };
   const first = (await db.prepare("SELECT COALESCE(MAX(id), 0) AS id FROM ideas").first()).id;
-  // all or nothing, and the first line only works once: [{kind, title, words, size, bees, stage, stars: [who], area, how, refs}]
+  // all or nothing, and the first line only works once: [{kind, title, words, size, bees, stage, stars: [who], area, how, refs, at}], and {kind: "date", title, at} says when an older one was finished
   await db.batch([
     db.prepare("INSERT INTO facts (name, value) VALUES (?, ?)").bind(`seed:${print}`, now),
-    db.prepare(`INSERT INTO ideas (id, kind, title, words, size, bees, stage, by_name, at, changed) SELECT ?1 + key + 1, value ->> 'kind', value ->> 'title', value ->> 'words', value ->> 'size', COALESCE(value -> 'bees', '[]'), value ->> 'stage', 'Claude', ?2, ?2 FROM json_each(?3)`).bind(first, now, text),
+    db.prepare(`INSERT INTO ideas (id, kind, title, words, size, bees, stage, by_name, at, changed) SELECT ?1 + key + 1, value ->> 'kind', value ->> 'title', value ->> 'words', value ->> 'size', COALESCE(value -> 'bees', '[]'), value ->> 'stage', 'Claude', COALESCE(value ->> 'at', ?2), COALESCE(value ->> 'at', ?2) FROM json_each(?3) WHERE value ->> 'kind' <> 'date'`).bind(first, now, text),
+    db.prepare("UPDATE ideas SET at = d.at, changed = d.at FROM (SELECT value ->> 'title' AS title, value ->> 'at' AS at FROM json_each(?) WHERE value ->> 'kind' = 'date') d WHERE ideas.kind = 'done' AND ideas.by_name = 'Claude' AND ideas.title = d.title").bind(text),
     db.prepare(`INSERT INTO marks (idea, who, mark, at) SELECT ?1 + e.key + 1, s.value, 'star', ?2 FROM json_each(?3) e, json_each(COALESCE(e.value -> 'stars', '[]')) s`).bind(first, now, text),
     db.prepare(`INSERT INTO done (idea, area, how, refs) SELECT ?1 + key + 1, value ->> 'area', COALESCE(value ->> 'how', ''), COALESCE(value ->> 'refs', '') FROM json_each(?2) WHERE value ->> 'kind' = 'done'`).bind(first, text),
   ]);
@@ -306,6 +313,16 @@ const GAME = {
   async out(db, m) { await db.prepare("DELETE FROM sessions WHERE who = ?").bind(m.who).run(); return { ok: true }; },
   // when each of them first came in, so the game knows whom it still has to invite
   async came(db) { return { ok: true, came: Object.fromEntries((await db.prepare("SELECT p.who, f.value FROM people p JOIN facts f ON f.name = 'came:' || p.who").all()).results.map(r => [r.who, r.value])) }; },
+  // how much each person uses the board, the last 7 days and ever
+  async counts(db, m, now) {
+    const week = now - 7 * DAY, rows = (await db.prepare(`SELECT p.name,
+      (SELECT COUNT(*) FROM visits v WHERE v.who = p.who AND v.day > ?1) AS dw, (SELECT COUNT(*) FROM visits v WHERE v.who = p.who) AS de,
+      (SELECT COUNT(*) FROM marks k WHERE k.who = p.who AND k.at > ?2) AS sw, (SELECT COUNT(*) FROM marks k WHERE k.who = p.who) AS se,
+      (SELECT COUNT(*) FROM comments c WHERE c.who = p.who AND c.kind = 'note' AND c.at > ?2) AS cw, (SELECT COUNT(*) FROM comments c WHERE c.who = p.who AND c.kind = 'note') AS ce,
+      (SELECT COUNT(*) FROM ideas i WHERE i.by_name = p.name AND i.at > ?2) AS iw, (SELECT COUNT(*) FROM ideas i WHERE i.by_name = p.name) AS ie
+      FROM people p ORDER BY p.role, p.name`).bind(day(week), week).all()).results;
+    return { ok: true, people: rows.map(r => ({ name: r.name, week: { days: r.dw, stars: r.sw, comments: r.cw, ideas: r.iw }, ever: { days: r.de, stars: r.se, comments: r.ce, ideas: r.ie } })) };
+  },
   // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), says how big it is ("size: s"), recommends it ("pick: why", or "pick: no"), rewrites its words ("words: ..."), or reads the whole board
   async add(db, m, now) {
     const once = await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING value").bind(`add:${words(m.id, 60, "The id")}`, m.at).first();
