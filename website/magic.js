@@ -14,6 +14,7 @@ const HUB='https://github.com/Cab00ser69/',REPO={'':'GLITTERizer',S:'BMC6-Server
 const HUE=['#ffd84d,#6b5200','#ff9ec4,#7a1f4c','#8fe39c,#1a5c33','#86d5ff,#12507a','#ffb072,#7d3a0c','#c9b0ff,#4a329c','#ff9a8d,#86291f','#7fe5d6,#0c5a52'];
 const hue=i=>`--n:light-dark(${HUE[i%HUE.length]})`;
 let data=null,ticket='',hello='',oops='',f='all',g='all',adding='',editing=false,shown=0,sure='',order=[],since=0;
+let hi=true;try{hi=!localStorage.getItem('magic-hello')}catch{}
 let shelf=null,da='all',ds='new',dq='',dn=PAGE;
 const text={},val=id=>esc(text[id]||'');
 const when=t=>new Date(t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
@@ -29,7 +30,7 @@ const ask=async(what,body)=>{
 const boss=()=>data.you.role=='admin',stars=i=>i.marks.filter(m=>m.mark=='star'),talked=i=>i.notes.filter(n=>n.kind=='note');
 const fresh=i=>i.kind!='done'&&i.at>since&&i.by!=data.you.name||i.notes.some(n=>n.at>since&&!n.mine);
 const mine=i=>i.marks.some(m=>m.mine)||i.notes.some(n=>n.mine&&n.kind=='note');
-const ideas=()=>data.ideas.filter(i=>i.kind=='idea'),games=()=>data.ideas.filter(i=>i.kind=='game'),wishes=()=>data.ideas.filter(i=>i.kind=='wish'),at=s=>ideas().filter(i=>i.stage==s);
+const ideas=()=>data.ideas.filter(i=>i.kind=='idea'),games=()=>data.ideas.filter(i=>i.kind=='game'),wishes=()=>data.ideas.filter(i=>i.kind=='wish'),at=s=>ideas().filter(i=>i.stage==s),picks=()=>ideas().filter(i=>i.pick&&['idea','talk'].includes(i.stage)).sort((a,b)=>a.picked-b.picked||a.id-b.id);
 /** The board, with the finished things in it: their words were read once, their stars and comments come with every answer. */
 const fit=o=>{if(!shelf)return o;const by=new Map(o.ideas.map(i=>[i.id,i]));o.ideas=[...o.ideas.filter(i=>i.kind!='done'),...shelf.map(d=>({bees:[],...d,notes:by.get(d.id)?.notes||[],marks:by.get(d.id)?.marks||[]}))];return o};
 const fetchShelf=async()=>{const r=await ask('done');if(r.o){shelf=r.o.done;if(data){data=fit(data);draw()}}};
@@ -46,6 +47,8 @@ const state=i=>i.hold?`<span class="t wait">✋ ${esc(i.hold)} said wait</span>`
 const title=i=>`<h3><button class="t1" data-do="open" data-id="${i.id}">${esc(i.title)}</button></h3>`;
 const card=i=>`<article class="n" style="${hue(i.id)}"><header>${title(i)}${starB(i)}</header><p>${esc(i.words)}</p><div class="m">${tags(i)}<span class="t">${SIZE[i.size]}</span>${who(i)}${sayB(i)}</div></article>`;
 const wish=i=>`<article class="n" style="${hue(i.id)}"><header>${title(i)}${starB(i)}</header><p>${esc(i.words)}</p><div class="m">${tags(i)}<span class="t">${STAGES[i.stage]}</span>${who(i)}${sayB(i)}</div></article>`;
+const pick=i=>{const yes=i.marks.some(m=>m.mine);return`<article class="n" style="${hue(i.id)}"><header>${title(i)}</header><p>${esc(i.words)}</p><p class="why"><b>Why I'd pick it:</b> ${esc(i.pick)}</p><div class="m">${tags(i)}<span class="t">${SIZE[i.size]}</span>${state(i)}${stars(i).length?`<span>👍 ${esc(names(stars(i).map(m=>m.by)))}</span>`:''}</div><div class="row two"><button data-do="${yes?'star':'yes'}" data-id="${i.id}" aria-pressed="${yes}" aria-label="Yes, please: ${esc(i.title)}">${yes?'👍 You said yes':'👍 Yes, please'}</button><button data-do="open" data-id="${i.id}" data-k="change" aria-label="Change something about ${esc(i.title)}">✏️ Change it${talked(i).length?` (${talked(i).length} 💬)`:''}</button></div></article>`};
+const greet=()=>`<section class="band" id="hello" style="--c:light-dark(#ffe0ec,#4a1733)"><div class="w"><h2>👋 Hi ${esc(data.you.name)}! No homework here.</h2><p class="lead">This is where you can peek at what's done, what's cooking and what's still a dream. Say something whenever you feel like it. Just playing is perfect too.</p><div class="bar"><button data-do="jump" data-k="picks">🌟 Pick some magic</button><button data-do="jump" data-k="testing">🧪 See what's ready to try</button><button data-do="jump" data-k="games">🎮 Say which games you love</button><button data-do="jump" data-k="done">🏆 Look what we made</button><button class="go" data-do="hi">Got it!</button></div></div></section>`;
 const small=i=>`<article class="n"><header>${title(i)}${starB(i)}</header><div class="m">${tags(i)}${state(i)}${who(i)}${sayB(i).replace(' Say something','')}</div></article>`;
 const votes=i=>`<div class="votes">${Object.entries(VOTES).map(([k,[e,n]])=>{const l=i.marks.filter(m=>m.mark==k);return`<button data-do="vote" data-id="${i.id}" data-k="${k}" aria-pressed="${l.some(m=>m.mine)}" aria-label="${n} ${esc(i.title)}"><i>${e}</i>${n}<small>${esc(l.map(m=>m.by).join(', '))||'&nbsp;'}</small></button>`}).join('')}</div>`;
 const game=i=>`<article class="n" style="${hue(i.id)}"><header>${title(i)}${sayB(i).replace(' Say something','')}</header>${tags(i)?`<div class="m" style="margin:0">${tags(i)}</div>`:''}<p>${esc(i.words)}</p>${votes(i)}</article>`;
@@ -61,10 +64,10 @@ const bar=(d,now,l)=>`<div class="bar">${l.map(([k,n])=>`<button data-do="${d}" 
 const form=k=>adding!=k?'':`<form class="new" data-form="add" data-k="${k}">${fields(k)}<div class="row"><button class="go">Put it on the board</button><button type="button" data-do="add" data-k="">Never mind</button></div></form>`;
 
 const board=()=>{
- const turn=at('talk').filter(i=>!mine(i)),open=sorted(at('idea').filter(i=>f=='all'||f==i.size||f=='new'&&fresh(i)||f=='star'&&stars(i).length)),rest=at('later');
+ const turn=at('talk').filter(i=>!mine(i)&&!i.pick),top=picks(),open=sorted(at('idea').filter(i=>!i.pick||f!='all').filter(i=>f=='all'||f==i.size||f=='new'&&fresh(i)||f=='star'&&stars(i).length)),rest=at('later');
  const play=sorted(games().filter(i=>g=='all'||g=='mine'&&!i.marks.some(m=>m.mine)||g=='new'&&fresh(i)||g=='talk'&&(i.marks.some(m=>m.mark!='keep')||talked(i).length)));
- return`${turn.length?`<section class="band" id="turn" style="--c:light-dark(#ffe15a,#5c4a00)"><div class="w"><h2>⏳ Your word, please</h2><p class="lead">These start soon. Star it, or say what you'd change.</p><ul>${turn.map(i=>`<li><button data-do="open" data-id="${i.id}" data-k="turn">${esc(i.title)}</button></li>`).join('')}</ul></div></section>`:''}
- <section class="band" id="road" style="--c:light-dark(#e3f3ff,#10233f)"><div class="w"><h2>🗺️ The roadmap</h2><div class="road">${LANES.map(([k,c,no])=>{const l=at(k).sort((a,b)=>b.changed-a.changed||a.id-b.id),cut=k=='live'?5:l.length;return`<div class="lane" style="--l:${c}"><h3>${STAGES[k]}</h3>${l.slice(0,cut).map(small).join('')||`<p>${no}</p>`}${k=='live'?`<button data-do="jump" data-k="done">See everything we made</button>`:''}</div>`}).join('')}</div></div></section>
+ return`${hi?greet():''}${top.length?`<section class="band" id="picks" style="--c:light-dark(#fff3c4,#3d3310)"><div class="w"><h2>🌟 Claude's picks</h2><p class="lead">What I'd do next. ${boss()?'One yes gets it going, and the others still get time to talk.':'Star it if you like it.'} Want it different? Say so. Don't like it? Say that too.</p><div class="g">${top.map(pick).join('')}</div></div></section>`:''}${turn.length?`<section class="band" id="turn" style="--c:light-dark(#ffe15a,#5c4a00)"><div class="w"><h2>⏳ Your word, please</h2><p class="lead">These start soon. Star it, or say what you'd change.</p><ul>${turn.map(i=>`<li><button data-do="open" data-id="${i.id}" data-k="turn">${esc(i.title)}</button></li>`).join('')}</ul></div></section>`:''}
+ <section class="band" id="road" style="--c:light-dark(#e3f3ff,#10233f)"><div class="w"><h2>🗺️ The roadmap</h2><div class="road">${LANES.map(([k,c,no])=>{const l=at(k).sort((a,b)=>b.changed-a.changed||a.id-b.id),cut=k=='live'?5:l.length;return`<div class="lane" id="${k}" style="--l:${c}"><h3>${STAGES[k]}</h3>${l.slice(0,cut).map(small).join('')||`<p>${no}</p>`}${k=='live'?`<button data-do="jump" data-k="done">See everything we made</button>`:''}</div>`}).join('')}</div></div></section>
  <section class="band" id="ideas"><div class="w"><div class="top"><h2>💡 Big ideas</h2><button class="go" data-do="add" data-k="idea">Add an idea</button></div><p class="lead">For the whole server.</p>${form('idea')}
  ${bar('f',f,[['all','All'],['new','New for you'],['star','⭐ Starred'],['q','Quick wins'],['s','Swarms'],['b','Big ones']])}<div class="g">${open.map(card).join('')||'<p>Nothing here right now.</p>'}</div>
  ${rest.length?`<h2 style="font-size:28px;margin-top:40px">😴 Resting</h2><div class="g">${rest.map(card).join('')}</div>`:''}</div></section>
@@ -96,7 +99,7 @@ const sheet=i=>{const ed=boss()||i.by==data.you.name,n=i.id;
 const door=()=>`<section id="door">${hello?`<h2>Hi, ${esc(hello)}!</h2><button class="go" data-do="in">Come in</button>`
  :`<h2>Knock knock</h2><p>Type <code>/magic</code> in the game and click the button you get.</p><form data-form="code"><label for="code">Or type the code from the game<input type="text" id="code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" value="${val('code')}"></label><div><button class="go">Knock</button></div></form>`}
  ${oops?`<p class="oops" role="alert">${esc(oops)}</p>`:''}</section>`;
-const TILES=()=>[['road','🗺️ On the roadmap',ideas().filter(i=>['talk','making','testing'].includes(i.stage)).length,'#86d5ff'],['ideas','💡 Big ideas',at('idea').length,'#ffe15a'],['games','🎮 Games to talk about',games().length,'#c9b0ff'],['done','🏆 Things we made',shelf?finished().length:'...','#ffb072'],['new','✨ New for you',data.ideas.filter(fresh).length,'#7ee29b']];
+const TILES=()=>[['picks','🌟 Claude\'s picks',picks().length,'#ffe15a'],['making','🍳 Being made',at('making').length,'#ff9ec4'],['testing','🧪 Ready to try',at('testing').length,'#86d5ff'],['ideas','💡 Ideas, half planned',at('idea').length+at('talk').length,'#c9b0ff'],['done','🏆 Things we made',shelf?finished().length:'...','#ffb072'],['new','✨ New for you',data.ideas.filter(fresh).length,'#7ee29b']].filter(t=>t[0]!='picks'||t[2]);
 
 /** The same button again after everything was drawn anew. */
 const again=e=>e?.id?'#'+CSS.escape(e.id):e?.dataset?.do?`[data-do="${e.dataset.do}"]${['id','k','to'].map(k=>e.dataset[k]===undefined?'':`[data-${k}="${e.dataset[k]}"]`).join('')}`:'';
@@ -118,9 +121,10 @@ const twice=(k,then)=>{if(sure!=k){sure=k;draw();return}sure='';then()};
 const clear=k=>{for(const n of['title','words','size'])delete text[`${k}-${n}`]};
 const DO={
  in:()=>come({ticket}),
- jump:b=>{const k=b.dataset.k;if(k=='new'){f='new';g='new';draw()}$(k=='new'?'#ideas':'#'+k).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
+ jump:b=>{const k=b.dataset.k;if(k=='new'){f='new';g='new';draw()}$(k=='new'?'#ideas':$('#'+k)?'#'+k:'#ideas').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
+ hi:()=>{hi=false;try{localStorage.setItem('magic-hello',1)}catch{}draw();scrollTo({top:$('#view').offsetTop})},yes:b=>{const id=+b.dataset.id;send('yes',{id},()=>say('Yes! The others get their word, then it can start.'))},
  star:b=>mark(+b.dataset.id,'star'),vote:b=>mark(+b.dataset.id,b.dataset.k),
- open:b=>{shown=+b.dataset.id;editing=false;sure='';draw()},shut:()=>one.close(),
+ open:b=>{shown=+b.dataset.id;editing=false;sure='';draw();if(b.dataset.k=='change')$('#note-'+shown)?.focus()},shut:()=>one.close(),
  f:b=>{f=b.dataset.k;draw()},g:b=>{g=b.dataset.k;draw()},more:()=>{dn+=PAGE;$('#wall').innerHTML=wall()},da:b=>{da=b.dataset.k;dn=PAGE;draw()},ds:b=>{ds=b.dataset.k;dn=PAGE;draw()},
  about:b=>{const i=data.ideas.find(i=>i.id==b.dataset.id);clear('idea');text['idea-words']=`About ${i.title}: `;adding='idea';shown=0;draw();const e=$('#idea-title');$('#ideas').scrollIntoView();e.focus({preventScroll:true})},
  add:b=>{adding=adding==b.dataset.k?'':b.dataset.k;draw();if(adding)$(`#${adding}-title`).focus()},
