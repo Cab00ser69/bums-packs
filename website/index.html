@@ -43,6 +43,12 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .addr:hover b{color:#fff}.addr:active{transform:translateY(3px)}
 .snow{position:relative;width:100%;background:var(--snow);color:#48105c;text-align:center;padding:26px 16px 30px;font-size:clamp(20px,2.8vw,28px);line-height:1.25;margin-top:-22px;padding-top:46px}
 
+/* the party: what's on right now, all of it on the events page */
+#party{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 36px;padding:22px max(5vw,16px) 28px;background:linear-gradient(#23248f,#0d0b3b);color:#fff;text-align:center;text-decoration:none;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+#party b{font-weight:400;color:var(--gold);font-variant-numeric:tabular-nums}
+#party i{font-style:normal;background:var(--gold);color:var(--ink);font-size:clamp(21px,2.3vw,27px);padding:9px 22px 15px;box-shadow:inset 0 5px 0 var(--pale),inset 0 -8px 0 #d68c28}
+#party:hover i{background:#ffd566}
+
 /* the games */
 #games{background:linear-gradient(#ff8a3c,#ff5f8f 46%,#a63fd8);text-align:center}
 #games>*{max-width:1240px;margin-inline:auto}
@@ -232,6 +238,7 @@ footer small{font-size:15px}
 <nav class="nav" aria-label="mcbums.net">
   <a class="home" href="/"><img src="logo.webp" width="711" height="564" alt="Home"></a>
   <a href="#games" style="--c:#ff9a50">Games</a>
+  <a href="events" style="--c:#ffc842">Events</a>
   <a href="#world" style="--c:#ffe04a">World</a>
   <a href="lore" style="--c:#7dc0ff">Lore</a>
   <a href="pets" style="--c:#ff9ecb">Pets</a>
@@ -249,6 +256,8 @@ footer small{font-size:15px}
   </div>
   <p class="snow">Minecraft Java 26.4.1. No mods needed.</p>
 </section>
+
+<a id="party" href="events"><span>New Year’s Eve, all day on <b>December 31</b></span><i>See the party</i></a>
 
 <section id="games">
   <h2>Bums is its own kind of magic</h2>
@@ -346,6 +355,7 @@ footer small{font-size:15px}
 </footer>
 
 <script src="games-data.js"></script>
+<script src="events-data.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -463,6 +473,13 @@ go.addEventListener('click',()=>{
 });
 
 for(const a of document.querySelectorAll('.get'))a.addEventListener('click',e=>{const r=a.getBoundingClientRect();pop(e.clientX||r.left+r.width/2,e.clientY||r.top,party,50)});
+
+/* ---- the party band: whose midnight is next, and the album once it's over ---- */
+const band=$('#party'), partyNow=()=>{
+  const {on,next,over}=newYear(), key=on?on.name:next?.name; if(band.k!==(over?'over':key)){band.k=over?'over':key;
+    band.firstChild.innerHTML=over?'What a night. Happy '+YEAR+'!':on?`<b>Happy New Year, ${on.name}!</b>`:`${next===MIDNIGHTS[0]?'New Year’s Eve starts in':'Midnight in '+next.name+' in'} <b></b>`; if(over)band.lastChild.textContent='Look back'}
+  if(!on&&!over)band.querySelector('b').textContent=until(next.at-Date.now());
+}; partyNow(); setInterval(partyNow,1000);
 
 /* ---- the bar at the top lights up where you are ---- */
 const links=[...document.querySelectorAll('.nav a')], parts=['games','world','lore','join','packs'].map(id=>document.getElementById(id));

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MC BUMS events</title>
+<meta name="claude:search" content="Events page of mcbums.net, a friends-only Minecraft server. New Year's Eve party overview with a countdown to the next of 26 midnights, one for every time zone and shown in your own time, a pixel night sky over a palace where every tap launches a firework, a short film of the ball drop, and a Christmas recap photo album with a snowy town, Santa's sleigh and presents. A holiday event page, party page or event recap.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="New Year’s Eve, 26 midnights long. And how Christmas was.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b3b">
+<meta property="og:title" content="Every hour is somebody’s midnight">
+<meta property="og:description" content="New Year’s Eve at MC BUMS, all day long. And how Christmas was.">
+<meta property="og:image" content="https://mcbums.net/share-events.jpg">
+<meta property="og:url" content="https://mcbums.net/events">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="nav.css">
+<style>
+@font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#2c083a;--night:#1e0a48;--deep:#0d0b3b;--blue:#23248f;--gold:#ffc842;--pale:#ffeab0;--red:#ce2638;--cream:#fffaf0;--snow:#ecf4ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:#fff;font:400 20px/1.35 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,figure{margin:0;font-weight:400}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #6ad2ff;outline-offset:4px}
+.w{max-width:1240px;margin-inline:auto}
+section{position:relative;padding:clamp(52px,7vw,92px) max(5vw,16px)}
+h1,h2{font-family:Lucky,Lilita,sans-serif;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,68px);line-height:1}
+code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;white-space:nowrap}
+
+/* the sky: every tap is a rocket */
+#newyear{padding:0;height:min(calc(100svh - var(--bar)),860px);min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;background:var(--deep)}
+#sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair;touch-action:manipulation}
+#newyear h1{position:relative;pointer-events:none;padding:clamp(24px,4vw,44px) 16px 0;text-align:center;font-size:clamp(40px,7vw,86px);line-height:1;color:var(--cream);max-width:12em;-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink))}
+.next{position:relative;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 40px;background:var(--ink);padding:18px max(5vw,16px) 24px;box-shadow:0 -6px 0 var(--gold);text-align:center}
+.next p{font-size:clamp(20px,2.3vw,27px);line-height:1.2}
+.next b{display:block;font-weight:400;color:var(--gold);font-size:clamp(30px,4vw,48px);line-height:1.05}
+.next output{font-size:clamp(48px,7vw,84px);line-height:1;color:var(--pale);font-variant-numeric:tabular-nums}
+.next output.words{font-size:clamp(32px,4.6vw,54px)}
+.next button{background:var(--gold);color:var(--ink);font-size:clamp(20px,2.3vw,27px);line-height:1.1;padding:11px 24px 18px;box-shadow:inset 0 5px 0 var(--pale),inset 0 -8px 0 #d68c28}
+.next button:hover{background:#ffd566}.next button:active{transform:translateY(3px)}
+
+/* how it goes, beside the film */
+#show{background:linear-gradient(var(--blue),#3a1d9a)}
+#show .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px clamp(28px,4vw,60px);align-items:center}
+#show h2{color:var(--pale);grid-column:1/-1}
+.film{border:6px solid var(--gold);background:#000;align-self:start}
+.film video{display:block;width:100%;height:auto}
+.film figcaption{background:var(--gold);color:var(--ink);padding:9px 16px 12px;font-size:clamp(18px,1.9vw,22px);line-height:1.2}
+.steps{list-style:none;padding:0;display:grid;gap:22px}
+.steps b{display:block;font-weight:400;color:var(--gold);font-size:clamp(25px,2.7vw,32px);line-height:1.1}
+.steps li{font-size:20px;line-height:1.3;max-width:26em}
+.type{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--ink);padding:18px 22px 20px;box-shadow:0 0 0 6px var(--ink)}
+.type p{flex:1 1 18em;font-size:clamp(20px,2.2vw,25px);line-height:1.25}
+.copy{display:flex}
+.copy span{background:#1b1b26;color:#ffe04a;box-shadow:inset 0 0 0 3px #8b8b9c;padding:9px 16px 11px;font-size:24px;line-height:1.2;user-select:all}
+.copy button{background:#3c8527;color:#fff;box-shadow:inset 0 -5px 0 #1d4d13;min-width:92px;padding:6px 14px 10px}
+.copy button:hover{background:#469a2e}
+
+/* the 26 */
+#hours{background:var(--deep)}
+#hours h2{color:var(--cream)}
+.lead{font-size:clamp(21px,2.4vw,27px);line-height:1.3;margin-top:12px;max-width:32em;text-wrap:pretty}
+#list{list-style:none;padding:0;margin-top:34px;columns:3;column-gap:34px}
+#list li{break-inside:avoid;display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:baseline;padding:9px 12px 11px;border-bottom:2px solid #2a2a86;line-height:1.15}
+#list time{color:var(--gold);font-size:21px;white-space:nowrap;text-align:right}
+#list b{font-weight:400;font-size:23px}
+#list small{grid-column:2;font-size:16.5px;color:#c3c5ff}
+#list .day{grid-column:1/-1;color:#c3c5ff;font-size:17px;padding-bottom:5px}
+#list .gone time,#list .gone b{color:#8f91d8}#list .gone small{color:#8f91d8}
+#list .now{background:var(--gold);color:var(--ink)}#list .now time,#list .now small,#list .now .day{color:var(--ink)}
+.too{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px}
+.card{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink)}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.card>div{padding:20px 22px 24px}
+.card h3{font-size:clamp(26px,2.8vw,33px);line-height:1.1;margin-bottom:8px}
+.card p{color:#5a3c68}
+.card code{display:inline-block;margin-top:12px;font-size:21px}
+.card.plain{grid-template-columns:minmax(0,1fr)}
+
+/* Christmas: the album */
+#christmas{background:var(--snow);color:#48105c;padding:0 0 clamp(52px,7vw,92px)}
+.wide{position:relative}
+.wide img{display:block;width:100%;height:clamp(300px,46vw,680px);object-fit:cover;object-position:50% 60%}
+.drift{display:block;position:absolute;left:0;bottom:-1px;width:100%;height:clamp(22px,4vw,48px);image-rendering:pixelated}
+#christmas .in{max-width:1240px;margin:auto;padding:22px max(5vw,16px) 0;box-sizing:content-box;max-width:min(1240px,90vw);padding-inline:0}
+#christmas h2{color:var(--red)}
+#christmas .lead{font-size:clamp(22px,2.7vw,31px)}
+.album{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:38px 30px;margin-top:44px}
+.album figure{display:flex;flex-direction:column;grid-column:span 5;background:#fff;box-shadow:0 0 0 6px #fff,0 8px 0 6px #c5d6ee}
+.album figure.big{grid-column:span 7}
+.album img{display:block;width:100%;height:auto;flex:1 0 auto;aspect-ratio:16/10;object-fit:cover}
+.album .big img{aspect-ratio:16/9.9}
+.album figcaption{padding:14px 14px 18px;font-size:clamp(19px,1.8vw,22px);line-height:1.3}
+.album figcaption b{display:block;font-weight:400;font-size:clamp(26px,2.8vw,34px);line-height:1.1;color:var(--red);margin-bottom:4px}
+.sum{grid-column:span 7;align-self:center;background:var(--red);color:#fff;padding:26px clamp(20px,3vw,38px) 32px;box-shadow:0 0 0 6px #fff,0 0 0 12px var(--red);margin-inline:12px;font-size:clamp(22px,2.6vw,30px);line-height:1.3;text-wrap:pretty}
+.sum b{font-weight:400;color:#ffe04a}
+
+footer{padding:44px max(5vw,16px) 56px;text-align:center;color:#c3c5ff}
+footer p{font-size:clamp(23px,3vw,32px);line-height:1.25;color:var(--pale);text-wrap:balance;margin-bottom:12px}
+footer small{font-size:16px}
+[hidden]{display:none!important}
+@media(max-width:1000px){#show .w{grid-template-columns:minmax(0,1fr)}#list{columns:2}.too{grid-template-columns:1fr}}
+@media(max-width:700px){
+#newyear{min-height:540px;height:calc(88svh - var(--bar))}
+.next{gap:8px 22px;padding-block:14px 20px}
+#list{columns:1;margin-top:24px}#list li{grid-template-columns:92px minmax(0,1fr);padding-inline:8px}
+.card{grid-template-columns:minmax(0,118px) minmax(0,1fr)}.card>div{padding:16px 16px 20px}
+.album{grid-template-columns:minmax(0,1fr);gap:30px;margin-inline:6px}.album>:nth-child(n){grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="mcbums.net">
+  <a class="home" href="/"><img src="logo.webp" width="711" height="564" alt="Home"></a>
+  <a href="/#games" style="--c:#ff9a50">Games</a>
+  <a href="events" style="--c:#ffc842" aria-current="page">Events</a>
+  <a href="/#world" style="--c:#ffe04a">World</a>
+  <a href="lore" style="--c:#7dc0ff">Lore</a>
+  <a href="pets" style="--c:#ff9ecb">Pets</a>
+  <a href="/#join" style="--c:#ff8a8a">Join</a>
+  <a href="/#packs" style="--c:#d9a3ff">Packs</a>
+  <a href="commands" style="--c:#9bff6b">Commands</a>
+</nav>
+
+<section id="newyear">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <h1 id="big">Every hour is somebody’s midnight</h1>
+  <div class="next">
+    <p id="who">New Year’s Eve, all day<b>December 31</b></p>
+    <output id="clock" class="words" role="timer">26 shows</output>
+    <button id="light">Light a rocket</button>
+  </div>
+</section>
+
+<section id="show"><div class="w">
+  <h2>One party, 26 times</h2>
+  <figure class="film"><video src="events/peek.mp4" poster="events/peek.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="A glittering ball sinks onto the palace dome, the numbers 2027 light up in rainbow colors, and fireworks burst around them"></video><figcaption>Just a peek, from a rehearsal. The rest is better from the hill.</figcaption></figure>
+  <ol class="steps">
+    <li><b>The ball drops</b>A ball as big as a house slides down a golden beam onto the Palace dome.</li>
+    <li><b>We count</b>Ten, nine, eight. You know this part.</li>
+    <li><b>The sky says 2027</b>In rainbow, with a minute and a half of fireworks. Everybody on the hill gets a snack from that place.</li>
+    <li><b>Bob pours</b>One glass of bubbly for each of us, at any midnight you like. You keep the glass.</li>
+  </ol>
+  <div class="type"><p>In the game, this takes you to the best spot on the hill. Come for your own midnight, or for all of them.</p><div class="copy"><span>/newyear</span><button data-copy="/newyear">Copy</button></div></div>
+</div></section>
+
+<section id="hours"><div class="w">
+  <h2>All 26 midnights</h2>
+  <p class="lead" id="yours">Every one gets the whole show. Mountain time, from 3 AM on December 31 to 4 AM on January 1.</p>
+  <ol id="list"></ol>
+  <noscript><p class="lead">The list needs JavaScript. In the game, type <code>/newyear party</code>.</p></noscript>
+  <div class="too">
+    <div class="card" id="tree"><img src="events/newtree.jpg" width="420" height="505" loading="lazy" alt="The tall tree in the town park, now midnight blue and gold, with 2027 glowing above its star"><div><h3>The tree got dressed up</h3><p>Midnight blue and gold, until the end of January 1. If you haven’t opened your present yet, it’s still under there.</p><code>/tree</code></div></div>
+    <div class="card plain" id="capsule"><div><h3>A note to next year’s you</h3><p>The time capsule in the Palace garden takes one thing and one note from each of us. It closes at the end of January 5 and opens next New Year’s Eve.</p><code>/capsule</code></div></div>
+  </div>
+</div></section>
+
+<section id="christmas">
+  <div class="wide"><img src="events/town.jpg" width="1600" height="820" loading="lazy" alt="The town square under snow at night, with a lit Christmas tree in the middle, the palace on the hill behind it, and rainbow beams rising into northern lights"><canvas class="drift" aria-hidden="true"></canvas></div>
+  <div class="in">
+    <h2>How Christmas was</h2>
+    <p class="lead">We opened the doors of mcbums.net on Christmas Eve. There was a tree, there was a sleigh, and there was a present for everybody.</p>
+    <div class="album">
+      <figure class="big"><img src="events/palace.jpg" width="720" height="450" loading="lazy" alt="Santa’s sleigh flying past the palace towers at night, with a donut dangling behind it and a trail of sparkles"><figcaption><b>155 flights over town</b>Santa’s sleigh went round the Palace night after night. Some of us rode along. There was even a donut on a rope.</figcaption></figure>
+      <figure><img src="events/tree.jpg" width="1200" height="843" loading="lazy" alt="The Christmas tree in the town park with presents under it, below green and purple northern lights"><figcaption><b>One tree, all of us</b>Open your present, and your own face goes up as an ornament.</figcaption></figure>
+      <figure><img src="events/presents.jpg" width="780" height="338" loading="lazy" alt="A big red present with a golden ribbon in front of a pile of colorful smaller ones"><figcaption><b>Shake it first</b>Every present under the tree had a name on it. Some of them giggled.</figcaption></figure>
+      <figure class="big"><img src="events/sleigh.jpg" width="720" height="390" loading="lazy" alt="Santa in a red and gold sleigh behind a long team of reindeer on the town’s main street"><figcaption><b>Parking was a problem</b>Santa always left the sleigh on the main street. Nobody dared to write him a ticket.</figcaption></figure>
+      <figure><img src="events/hop.jpg" width="420" height="315" loading="lazy" alt="A blue present with snowflakes on it, hopping over the cobblestones"><figcaption><b>Presents that hop away</b>Secret Santa’s boxes giggled, hopped off, and had to sneeze before they opened.</figcaption></figure>
+      <div class="sum">And in the days after, all seven candles in the park got lit. <b>Twice!</b> It takes seven lights, one a day from each of us, and then something pretty fills the sky over town. Thank you for coming home for the holidays.</div>
+    </div>
+  </div>
+</section>
+
+<footer><p>New Year’s Eve gets its own album here, once we’ve slept.</p><small>In the game: <code>/events</code> shows what’s on. The pictures are from rehearsals, so nobody’s name is in them.</small></footer>
+
+<script src="events-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RB=['#ff3c48','#ff8c1e','#ffde32','#46e25a','#32beff','#a07aff','#ff50d6'], pick=l=>l[Math.random()*l.length|0];
+
+/* ---- the clock, and the 26 ---- */
+const time=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}), day=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric'});
+const list=$('#list'); let was='';
+list.innerHTML=MIDNIGHTS.map((m,i)=>{const d=day.format(m.at), first=!i||d!==day.format(MIDNIGHTS[i-1].at);
+  return `<li>${first?`<span class="day">${d}</span>`:''}<time datetime="${new Date(m.at).toISOString()}">${time.format(m.at)}</time><b>${m.name}</b>${m.also?`<small>and ${m.also}</small>`:''}</li>`}).join('');
+$('#yours').textContent='Every one gets the whole show. These times are already yours, by your own clock.';
+function tick(){
+  const now=Date.now(), {on,next,over}=newYear(now), out=$('#clock');
+  const key=on?'on'+on.name:over?'over':next.name;
+  if(key!==was){
+    was=key;
+    [...list.children].forEach((li,i)=>{const m=MIDNIGHTS[i];li.className=m===(on||next)?'now':m.at<now?'gone':'';m===(on||next)?li.setAttribute('aria-current','true'):li.removeAttribute('aria-current')});
+    const p=$('#who'), b=document.createElement('b');
+    if(over){p.textContent='All 26 midnights are done.';b.textContent='What a night';out.textContent='Happy '+YEAR+'!';out.className='words';$('#big').textContent='We made it to '+YEAR}
+    else if(on){p.textContent='Right now';b.textContent='Happy New Year!';out.textContent=on.name;out.className='words'}
+    else{p.textContent=next===MIDNIGHTS[0]?'The first midnight is':'The next midnight is';b.textContent=next.name}
+    p.append(b);
+    if(over){const f=$('footer p');f.textContent='The New Year’s album is on its way. First we sleep.'}
+  }
+  if(!on&&!over){const t=until(next.at-now);out.textContent=t;out.className=/day/.test(t)?'words':''}
+  const mt=Date.UTC(2027,0,1,7);                                           // midnight in the town's own time
+  $('#tree').hidden=now>=mt+24*HOUR; $('#capsule').hidden=now>=mt+5*24*HOUR;
+  out.setAttribute('aria-label',on||over?out.textContent:out.textContent+' to go');
+}
+tick(); setInterval(tick,500);
+
+/* ---- the night sky, in big pixels ---- */
+const cv=$('#sky'), g=cv.getContext('2d'); let W,H,u,stars=[],bits=[],rockets=[],seen=true,year=0,taps=0,last=0,auto=600;
+const DIGIT={2:['111','001','111','100','111'],0:['111','101','101','101','111'],7:['111','001','001','010','010']};
+function size(){
+  const r=cv.getBoundingClientRect(); u=innerWidth<700?4:6; W=cv.width=Math.ceil(r.width/u); H=cv.height=Math.ceil(r.height/u);
+  stars=Array.from({length:W*H/210|0},()=>[Math.random()*W|0,Math.random()*H*.8|0,Math.random()*6.3]); if(still)frame(0);
+}
+const base=()=>H-Math.ceil($('.next').offsetHeight/u)+1, R=(c,x,y,w=1,h=1)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+/* the palace on its hill: towers left and middle, the dome with the golden beam on the right */
+function palace(b,t){
+  const c=W/2|0;
+  for(let x=0;x<W;x++){const h=10+9*Math.cos((x-c)/W*3.1)+2*Math.sin(x*.21)+(x*7%5)*.5|0;R('#17124f',x,b-h,1,h)}
+  const y=b-17, wall='#3b3a8c', roof='#23605f';
+  R(wall,c-31,y-13,56,15); R('#2a2970',c-31,y-13,56,2); R(roof,c-29,y-16,38,3);
+  for(let i=0;i<8;i++)R('#ffd97a',c-27+i*5,y-8,2,3);
+  for(const [x,w,h] of [[c-29,8,18],[c-9,10,25]]){R(wall,x,y-18,w,20);R('#ffd97a',x+w/2-1,y-14,2,3);for(let i=0;i<h;i++){const k=Math.max(1,Math.round(w*(1-i/h)));R(i%7<2?'#7a5bd8':roof,x+(w-k)/2,y-19-i,k)}}
+  R('#ff5c5c',c-25,0,1,y-37); R('#b08cff',c-4,0,1,y-44);
+  const d=c+19; R(wall,d-8,y-15,16,17); for(let i=0;i<8;i++){const k=Math.round(Math.sqrt(64-i*i))*2;R(RB[(i+(t/400|0))%7],d-k/2,y-16-i,k)}
+  R('#ffd97a',d-1,0,2,y-24);
+  return [d,y-24];
+}
+function ball(x,y,t){for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++)if(i*i+j*j<40)R((i+j&1)?RB[(i+j*2+20+(t/160|0))%7]:'#fff',x+i,y+j)}
+function burst(x,y,kind=pick(['ball','ball','ring','star','heart','two'])){
+  const c=pick(RB), d=pick(RB), n=kind==='ball'?70:54;
+  for(let i=0;i<n;i++){
+    let a=i/n*6.283, s=.62; const q=W<120?.8:1.1;
+    if(kind==='ball'){a=Math.random()*6.283;s=Math.sqrt(Math.random())*.8}
+    if(kind==='two')s=i%2?.7:.36;
+    if(kind==='star')s=.42+.34*Math.abs(((i/n*5)%1)*2-1);
+    let vx=Math.cos(a)*s*q, vy=Math.sin(a)*s*q;
+    if(kind==='heart'){vx=.05*q*16*Math.sin(a)**3*.8;vy=-.05*q*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.8}
+    bits.push({x,y,vx,vy,l:1,f:.011+Math.random()*.009,c:kind==='two'&&i%2?d:i%6?c:'#fff'});
+  }
+}
+function rocket(x,y){if(still){burst(x,y);frame(0);return}if(rockets.length<14)rockets.push({x:x+(Math.random()*16-8),y:base()-14,tx:x,ty:y,l:0,sx:0});}
+function finale(){year=still?1e9:9000;for(let i=0;i<9;i++)setTimeout(()=>rocket(W*(.12+.76*Math.random()),H*(.16+.3*Math.random())),i*260)}
+function frame(t){
+  const b=base();
+  const s=g.createLinearGradient(0,0,0,b); s.addColorStop(0,'#0d0b3b'); s.addColorStop(1,'#2b1d86'); g.fillStyle=s; g.fillRect(0,0,W,H);
+  for(const [x,y,p] of stars)if(Math.sin(t/700+p)>-.5)R((x+y)%5?'#7276cf':'#e4e6ff',x,y);
+  const [dx,dy]=palace(b,t), {on,next}=newYear(), left=next&&!on?(next.at-Date.now())/1000:-1;
+  const down=year>0||left<0?1:left<60?1-left/60:0, top=Math.min(dy-8,Math.max(dy-34,Math.ceil($('#big').offsetHeight/u)+9));
+  if(year>0||left<0){                                                      // the year itself, where the ball was
+    const px=Math.max(1,Math.min(3,W/90|0)), w=(4*4-1)*px, yy=Math.max(dy-12-5*px,Math.ceil($('#big').offsetHeight/u)+3); [...String(YEAR)].forEach((ch,i)=>DIGIT[ch].forEach((row,j)=>[...row].forEach((o,k)=>{if(o==='1')R(RB[(i+(t/250|0))%7],dx-w/2+(i*4+k)*px,yy+j*px,px,px)})));
+  }else ball(dx,top+(dy-7-top)*down,t);
+  for(const p of bits)if(p.l>.25||Math.random()<.6)R(p.c,p.x,p.y);
+  for(const r of rockets)R('#ffeab0',r.x,r.y,1,3);
+}
+function run(t){
+  requestAnimationFrame(run); if(!seen||t-last<33)return; const dt=Math.min(3,(t-last)/33); last=t;
+  if(year>0)year-=33*dt;
+  if((auto-=33*dt)<0){auto=1500+Math.random()*1900;rocket(W*(.1+.8*Math.random()),H*(.14+.34*Math.random()))}
+  rockets=rockets.filter(r=>{r.y-=2.4*dt;r.x+=(r.tx-r.x)*.08*dt;if(r.y<=r.ty){burst(r.x,r.y);return false}return true});
+  bits=bits.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.975;p.vy=p.vy*.975+.008*dt;p.l-=p.f*dt;return p.l>0});
+  frame(t);
+}
+const say=$('#light');
+function tapped(x,y){
+  rocket(x,Math.min(y,base()-50)); taps++;
+  say.textContent=taps%10===0?'Happy '+YEAR+'!':taps%10>6?'Keep going!':'Another one!';
+  if(taps%10===0)finale();
+}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();tapped((e.clientX-r.left)/u,(e.clientY-r.top)/u)});
+say.addEventListener('click',()=>tapped(W*(.12+.76*Math.random()),H*(.16+.3*Math.random())));
+addEventListener('resize',size); size(); new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+if(!still)requestAnimationFrame(run); else{burst(W*.2,H*.36,'ring');bits.forEach(p=>{p.x+=p.vx*18;p.y+=p.vy*18});frame(0)}
+
+/* ---- the film plays while you look at it ---- */
+const v=$('video'); if(!still)new IntersectionObserver(e=>{e[0].isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.4}).observe(v);
+
+/* ---- snow on the edge of the album ---- */
+const dr=$('.drift'), q=dr.getContext('2d'); dr.width=240; dr.height=8; q.fillStyle='#ecf4ff';
+for(let x=0;x<240;x++){const h=3+2*Math.sin(x*.09)+1.6*Math.sin(x*.23+1)|0;q.fillRect(x,8-h,1,h)}
+
+/* ---- copy ---- */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(b.dataset.copy)}catch{ok=false}b.textContent=ok?'Copied!':'Type it';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Copy',1800)}));
+}
+</script>
+</body>
+</html>
