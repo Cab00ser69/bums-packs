@@ -18,7 +18,9 @@ The page at https://mcbums.net, the optional packs for players, and the address 
 
 `website/lore.html` is https://mcbums.net/lore. Its words are in `website/lore-data.js`, one line per villager, and the pictures are in `website/lore/` (313 by 640, see-through, drawn from the game's own villager skins and hats).
 
-`website/nav.css` is the look of the bar at the top. The bar itself is a few lines of HTML at the start of each page: a new link goes into all four.
+`website/events.html` is https://mcbums.net/events: what's coming and how it was. A big day first gets an overview (New Year's Eve: the clock, the 26 midnights in the visitor's own time, a peek at the fireworks) and afterwards an album, like Christmas. `website/events-data.js` holds the midnights and is used by the band on the front page too; page and band change by themselves before, during and after the party, and `node tests/events.mjs` checks every midnight against its real clock. Pictures are in `website/events/`, without anybody's name in them. The game leads there from `/events` and `/newyear party`.
+
+`website/nav.css` is the look of the bar at the top. The bar itself is a few lines of HTML at the start of each page: a new link goes into every page that has it.
 
 `website/android.html` is https://mcbums.net/android: four steps for Java on an Android phone, with `packs/MC-BUMS-Phone.mrpack` (a list of mods for MojoLauncher, no mod files inside). When Minecraft's version changes, change both.
 
