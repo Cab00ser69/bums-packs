@@ -117,6 +117,7 @@ const DO = {
     if (!took) throw new No(410, "This one is used up or too old. Type /magic in the game for a new one.");
     const key = [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, "0")).join(""), stay = STAY[t.role] || DAY;
     await db.prepare("INSERT INTO sessions (hash, who, until) VALUES (?, ?, ?)").bind(await sha(key), t.who, now + stay).run();
+    await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING").bind(`came:${t.who}`, now).run();
     return json(await board(db, t, now), 200, { "set-cookie": `__Host-bums=${key}; Path=/; Max-Age=${stay / 1000}; HttpOnly; Secure; SameSite=Lax` });
   },
 
@@ -303,6 +304,8 @@ const GAME = {
     return { ok: true };
   },
   async out(db, m) { await db.prepare("DELETE FROM sessions WHERE who = ?").bind(m.who).run(); return { ok: true }; },
+  // when each of them first came in, so the game knows whom it still has to invite
+  async came(db) { return { ok: true, came: Object.fromEntries((await db.prepare("SELECT p.who, f.value FROM people p JOIN facts f ON f.name = 'came:' || p.who").all()).results.map(r => [r.who, r.value])) }; },
   // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), says how big it is ("size: s"), recommends it ("pick: why", or "pick: no"), rewrites its words ("words: ..."), or reads the whole board
   async add(db, m, now) {
     const once = await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING value").bind(`add:${words(m.id, 60, "The id")}`, m.at).first();

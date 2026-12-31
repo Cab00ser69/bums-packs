@@ -39,6 +39,7 @@ try {
   ok("an older list changes nothing", (await game({ kind: "list", people: [], at: Date.now() - 60000 })).old === true);
   ok("no ticket for somebody who isn't on it", (await knock(S)).r.status === 409);
 
+  ok("nobody came in yet", JSON.stringify((await game({ kind: "came" })).came) === "{}" && (await game({ kind: "came" }, other)).status === 403);
   const k = await knock(A);
   ok("hello says who", (await web("hello", { ticket: k.t })).name === "Ann" && (await web("hello", { ticket: k.t })).name === "Ann");
   ok("not from another site", (await web("in", { ticket: k.t }, "", "https://evil.example")).status === 403 && (await web("in", { ticket: k.t }, "", null)).status === 403);
@@ -52,6 +53,7 @@ try {
   const late = randomBytes(32).toString("base64url"); await game({ kind: "ticket", hash: sha(late), code: sha("LATE"), who: H, at: Date.now() - 118000 });
   ok("a ticket sent late still works", (await web("hello", { ticket: late })).name === "Hal");
 
+  const came = (await game({ kind: "came" })).came; ok("the game hears who came in, and since when", Object.keys(came).sort().join() === [A, H].sort().join() && Math.abs(came[A] - Date.now()) < 60000, JSON.stringify(came));
   const bea = await enter(B), cat = await enter(C), idea = (b, t) => (b.ideas || []).find(i => i.title === t);
   await web("add", { title: "A slide", words: "Whee <b>", size: "s" }, hal);
   let b = await web("add", { title: "Secret cake", words: "Shh", size: "q" }, ann);
