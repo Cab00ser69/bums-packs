@@ -63,7 +63,7 @@ code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;w
 /* the 26 */
 #hours{background:var(--deep)}
 #hours h2{color:var(--cream)}
-.flag{display:inline-block;width:30px;height:18px;image-rendering:pixelated;margin-left:9px;vertical-align:.02em}
+.flag{display:inline-block;width:30px;height:18px;image-rendering:pixelated;margin-left:9px;vertical-align:.02em}.flag.little{width:20px;height:12px;image-rendering:auto;vertical-align:.12em}
 .lead{font-size:clamp(21px,2.4vw,27px);line-height:1.3;margin-top:12px;max-width:32em;text-wrap:pretty}
 #list{list-style:none;padding:0;margin-top:34px;columns:3;column-gap:34px}
 #list li{break-inside:avoid;display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:baseline;padding:9px 12px 11px;border-bottom:2px solid #2a2a86;line-height:1.15}
@@ -144,7 +144,7 @@ footer small{font-size:16px}
   <ol class="steps">
     <li><b>The ball drops</b>A ball as big as a house slides down a golden beam onto the Palace dome.</li>
     <li><b>We count</b>Ten, nine, eight. You know this part.</li>
-    <li><b>The sky says 2027</b>In rainbow, with a minute and a half of fireworks. Some midnights get their own flags, drawn in sparks: Australia, Georgia, Scotland, the UK and America. Everybody on the hill gets a snack from that place.</li>
+    <li><b>The sky says 2027</b>In rainbow, with a minute and a half of fireworks. Then come the flags, drawn in sparks, one for every country on the list. The biggest are Australia, Georgia, Scotland, the UK and America. Everybody on the hill gets a snack from that place.</li>
     <li><b>Bob pours</b>One glass of bubbly for each of us, at any midnight you like. You keep the glass.</li>
   </ol>
   <div class="type"><p>In the game, this takes you to the best spot on the hill. Come for your own midnight, or for all of them.</p><div class="copy"><span>/newyear</span><button data-copy="/newyear">Copy</button></div></div>
@@ -179,7 +179,7 @@ footer small{font-size:16px}
 
 <footer><p>New Year’s Eve gets its own album here, once we’ve slept.</p><small>In the game: <code>/events</code> shows what’s on. The pictures are from rehearsals, so nobody’s name is in them.</small></footer>
 
-<script src="events-data.js?9c6c0d17"></script>
+<script src="events-data.js?256e85d0"></script>
 <script>
 {
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -190,7 +190,7 @@ const time=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}), d
 const list=$('#list'); let was='';
 const small=f=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=30;c.height=18;FLAGS[f].art.forEach((r,j)=>[...r].forEach((o,i)=>{x.fillStyle=FLAGS[f][o];x.fillRect(i,j,1,1)}));return c.toDataURL()};
 list.innerHTML=MIDNIGHTS.map((m,i)=>{const d=day.format(m.at), first=!i||d!==day.format(MIDNIGHTS[i-1].at);
-  return `<li>${first?`<span class="day">${d}</span>`:''}<time datetime="${new Date(m.at).toISOString()}">${time.format(m.at)}</time><b>${m.name}${m.flags.map(f=>`<img class="flag" src="${small(f)}" width="30" height="18" alt="">`).join('')}</b>${m.also?`<small>and ${m.also}</small>`:''}</li>`}).join('');
+  return `<li>${first?`<span class="day">${d}</span>`:''}<time datetime="${new Date(m.at).toISOString()}">${time.format(m.at)}</time><b>${m.name}${m.flags.map(f=>`<img class="flag${BIG.includes(f)?'':' little'}" src="${small(f)}" width="30" height="18" alt="">`).join('')}</b>${m.also?`<small>and ${m.also}</small>`:''}</li>`}).join('');
 $('#yours').textContent='Every one gets the whole show. These times are already yours, by your own clock.';
 function tick(){
   const now=Date.now(), {on,next,over}=newYear(now), out=$('#clock');
@@ -247,10 +247,10 @@ function burst(x,y,kind=pick(['ball','ball','ring','star','heart','two'])){
   }
 }
 /* a flag bursts out of one point, every spark on its way to its own place in it */
-let flagN=0;
+let flagN=0; const rest=Object.keys(FLAGS).filter(f=>!BIG.includes(f)).sort(()=>Math.random()-.5);
 function flag(x,y,name){
-  const {on,next}=newYear(), own=(on||next)?.flags||[], all=Object.keys(FLAGS), f=FLAGS[name||(own.length?own[flagN++%own.length]:all[flagN++%all.length])];
-  const q=(W<120?1.35:1.7)/40, hw=W<120?20:26; x=Math.max(hw,Math.min(W-hw,x)); y=Math.min(base()-30,Math.max(y,Math.ceil($('#big').offsetHeight/u)+(W<120?12:16)));
+  const own=newYear().on?.flags; name||=own?own[flagN%own.length]:flagN%2?rest[(flagN>>1)%rest.length]:BIG[(flagN>>1)%BIG.length]; flagN++;
+  const f=FLAGS[name], big=BIG.includes(name), q=(W<120?1.35:1.7)/40*(big?1:.62), hw=W<120?20:26; x=Math.max(hw,Math.min(W-hw,x)); y=Math.min(base()-30,Math.max(y,Math.ceil($('#big').offsetHeight/u)+(W<120?12:16)));
   f.art.forEach((row,j)=>[...row].forEach((c,i)=>bits.push({x,y,vx:(i-14.5)*q,vy:(j-8.5)*q,l:1,f:.0065+Math.random()*.002,c:f[c],flag:1})));
 }
 function rocket(x,y,fl){if(still){fl?flag(x,y):burst(x,y);frame(0);return}if(rockets.length<14)rockets.push({x:x+(Math.random()*16-8),y:base()-14,tx:x,ty:y,fl});}
@@ -270,7 +270,7 @@ function frame(t){
 function run(t){
   requestAnimationFrame(run); if(!seen||t-last<33)return; const dt=Math.min(3,(t-last)/33); last=t;
   if(year>0)year-=33*dt;
-  if((auto-=33*dt)<0){auto=1500+Math.random()*1900;{const own=newYear().on?.flags.length;rocket(W*(.1+.8*Math.random()),H*(.14+.34*Math.random()),own||Math.random()<.3);if(own)auto=1700}}
+  if((auto-=33*dt)<0){auto=1500+Math.random()*1900;{const own=newYear().on;rocket(W*(.1+.8*Math.random()),H*(.14+.34*Math.random()),own||Math.random()<.3);if(own)auto=1700}}
   rockets=rockets.filter(r=>{r.y-=2.4*dt;r.x+=(r.tx-r.x)*.08*dt;if(r.y<=r.ty){r.fl?flag(r.x,r.y):burst(r.x,r.y);return false}return true});
   bits=bits.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.975;p.vy=p.vy*.975+(p.flag?.0012:.008)*dt;p.l-=p.f*dt;return p.l>0});
   frame(t);
