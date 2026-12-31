@@ -3,32 +3,32 @@
    [place, who else, time zone, whose flags go up]. Friends' countries (Cab, Dec 31): only the country, never who or how many. */
 const YEAR=2027, FIRST=Date.UTC(2026,11,31,10), HOUR=36e5, SHOW=100e3;
 const MIDNIGHTS=[
- ['Kiritimati','','Pacific/Kiritimati'],
- ['Auckland','Samoa and Tonga','Pacific/Auckland'],
- ['Fiji','the Marshall Islands','Pacific/Fiji'],
+ ['Kiritimati','','Pacific/Kiritimati','kiribati'],
+ ['Auckland','Samoa and Tonga','Pacific/Auckland','newzealand samoa tonga'],
+ ['Fiji','the Marshall Islands','Pacific/Fiji','fiji marshall'],
  ['Australia','Sydney and Melbourne','Australia/Sydney','australia'],
- ['Brisbane','Guam','Australia/Brisbane','australia'],
- ['Tokyo','Seoul','Asia/Tokyo'],
- ['Manila','Singapore and Perth','Asia/Manila'],
- ['Bangkok','Jakarta and Hanoi','Asia/Bangkok'],
- ['Dhaka','Bhutan','Asia/Dhaka'],
- ['Karachi','the Maldives','Asia/Karachi'],
- ['Georgia','Dubai and Mauritius','Asia/Tbilisi','georgia'],
- ['Istanbul','Nairobi','Europe/Istanbul'],
- ['Athens','Cairo and Cape Town','Europe/Athens'],
- ['Madrid','Paris, Berlin and Rome','Europe/Madrid'],
- ['Scotland','all of the UK and Portugal','Europe/London','scotland uk'],
- ['Cabo Verde','the Azores','Atlantic/Cape_Verde'],
- ['Nuuk','','America/Nuuk'],
- ['Rio','Buenos Aires','America/Sao_Paulo'],
- ['San Juan','Halifax','America/Puerto_Rico'],
- ['New York','America’s east and Toronto','America/New_York','america'],
- ['Chicago','Texas and Mexico City','America/Chicago','america'],
+ ['Brisbane','Guam','Australia/Brisbane','australia guam'],
+ ['Tokyo','Seoul','Asia/Tokyo','japan southkorea'],
+ ['Manila','Singapore and Perth','Asia/Manila','philippines singapore australia'],
+ ['Bangkok','Jakarta and Hanoi','Asia/Bangkok','thailand indonesia vietnam'],
+ ['Dhaka','Bhutan','Asia/Dhaka','bangladesh bhutan'],
+ ['Karachi','the Maldives','Asia/Karachi','pakistan maldives'],
+ ['Georgia','Dubai and Mauritius','Asia/Tbilisi','georgia emirates mauritius'],
+ ['Istanbul','Nairobi','Europe/Istanbul','turkey kenya'],
+ ['Athens','Cairo and Cape Town','Europe/Athens','greece egypt southafrica'],
+ ['Madrid','Paris, Berlin and Rome','Europe/Madrid','spain france germany italy'],
+ ['Scotland','all of the UK and Portugal','Europe/London','scotland uk portugal'],
+ ['Cabo Verde','the Azores','Atlantic/Cape_Verde','caboverde portugal'],
+ ['Nuuk','','America/Nuuk','greenland'],
+ ['Rio','Buenos Aires','America/Sao_Paulo','brazil argentina'],
+ ['San Juan','Halifax','America/Puerto_Rico','puertorico canada'],
+ ['New York','America’s east and Toronto','America/New_York','america canada'],
+ ['Chicago','Texas and Mexico City','America/Chicago','america mexico'],
  ['Denver','America’s mountains','America/Denver','america'],
  ['Los Angeles','America’s west coast','America/Los_Angeles','america'],
  ['Anchorage','','America/Anchorage','america'],
  ['Honolulu','','Pacific/Honolulu','america'],
- ['Pago Pago','','Pacific/Pago_Pago']
+ ['Pago Pago','','Pacific/Pago_Pago','americansamoa']
 ].map(([name,also,zone,flags],i)=>({name,also,zone,flags:flags?flags.split(' '):[],at:FIRST+i*HOUR}));
 
 /* what's happening at that moment: the show that's on, the next one, or nothing any more */
@@ -43,101 +43,50 @@ function until(ms){
   return h?`${h}:${p((s/60|0)%60)}:${p(s%60)}`:`${s/60|0}:${p(s%60)}`;
 }
 
-/* the flags as 30 by 18 sparks, the same as in the game's newyear.json: a letter is a color */
-const FLAGS={
- australia:{b:'#2450e0',r:'#ff2b3c',w:'#ffffff',art:`
-rrwbbbwrwbbbwrrbbbbbbbbbbbbbbb
-wwrwwbwrwbwwrwwbbbbbbbbbbbbbbb
-bbwrrwwrwwrrwbbbbbbbbbwbbbbbbb
-wwwwwwwrwwwwwwwbbbbbbwwwbbbbbb
-rrrrrrrrrrrrrrrbbbbbbbwbbbbbbb
-wwwwwwwrwwwwwwwbbbbbbbbbbbbbbb
-bbwrrwwrwwrrwbbbbbbbbbbbbbwbbb
-wwrwwbwrwbwwrwwbbbwbbbbbbwwwbb
-rrwbbbwrwbbbwrrbbwwwbbbbbbwbbb
-bbbbbbbbbbbbbbbbbbwbbbbbbbbbbb
-bbbbbbbbbbbbbbbbbbbbbbbbwbbbbb
-bbbbbbbwbbbbbbbbbbbbbbbbbbbbbb
-bbbbbbwwwbbbbbbbbbbbbbbbbbbbbb
-bbbbbwwwwwbbbbbbbbbbbbwbbbbbbb
-bbbbbbwwwbbbbbbbbbbbbwwwbbbbbb
-bbbbbbbwbbbbbbbbbbbbbbwbbbbbbb
-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`.trim().split('\n')},
- georgia:{r:'#ff2b2b',w:'#ffffff',art:`
-wwwwwwwwwwwwwrrrrwwwwwwwwwwwww
-wwwwwwrwwwwwwrrrrwwwwwwrwwwwww
-wwwwwwrwwwwwwrrrrwwwwwwrwwwwww
-wwwwrrrrrwwwwrrrrwwwwrrrrrwwww
-wwwwwwrwwwwwwrrrrwwwwwwrwwwwww
-wwwwwwrwwwwwwrrrrwwwwwwrwwwwww
-wwwwwwwwwwwwwrrrrwwwwwwwwwwwww
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-wwwwwwwwwwwwwrrrrwwwwwwwwwwwww
-wwwwwwrwwwwwwrrrrwwwwwwrwwwwww
-wwwwwwrwwwwwwrrrrwwwwwwrwwwwww
-wwwwrrrrrwwwwrrrrwwwwrrrrrwwww
-wwwwwwrwwwwwwrrrrwwwwwwrwwwwww
-wwwwwwrwwwwwwrrrrwwwwwwrwwwwww
-wwwwwwwwwwwwwrrrrwwwwwwwwwwwww`.trim().split('\n')},
- scotland:{b:'#1f7bff',w:'#ffffff',art:`
-wwwwbbbbbbbbbbbbbbbbbbbbbbwwww
-wwwwwwbbbbbbbbbbbbbbbbbbwwwwww
-bwwwwwwwbbbbbbbbbbbbbbwwwwwwwb
-bbwwwwwwwbbbbbbbbbbbbwwwwwwwbb
-bbbbwwwwwwwbbbbbbbbwwwwwwwbbbb
-bbbbbbwwwwwwwbbbbwwwwwwwbbbbbb
-bbbbbbbwwwwwwwbbwwwwwwwbbbbbbb
-bbbbbbbbbwwwwwwwwwwwwbbbbbbbbb
-bbbbbbbbbbbwwwwwwwwbbbbbbbbbbb
-bbbbbbbbbbbwwwwwwwwbbbbbbbbbbb
-bbbbbbbbbwwwwwwwwwwwwbbbbbbbbb
-bbbbbbbwwwwwwwbbwwwwwwwbbbbbbb
-bbbbbbwwwwwwwbbbbwwwwwwwbbbbbb
-bbbbwwwwwwwbbbbbbbbwwwwwwwbbbb
-bbwwwwwwwbbbbbbbbbbbbwwwwwwwbb
-bwwwwwwwbbbbbbbbbbbbbbwwwwwwwb
-wwwwwwbbbbbbbbbbbbbbbbbbwwwwww
-wwwwbbbbbbbbbbbbbbbbbbbbbbwwww`.trim().split('\n')},
- uk:{b:'#2450e0',r:'#ff2b3c',w:'#ffffff',art:`
-rrwwwbbbbbbbwrrrrwbbbbbbbwwwrr
-wrrrwwbbbbbbwrrrrwbbbbbbwwrrrw
-wwwrrrwwbbbbwrrrrwbbbbwwrrrwww
-bbwwrrrwwwbbwrrrrwbbwwwrrrwwbb
-bbbbwwrrrwwbwrrrrwbwwrrrwwbbbb
-bbbbbwwwrrrwwrrrrwwrrrwwwbbbbb
-wwwwwwwwwwwwwrrrrwwwwwwwwwwwww
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-wwwwwwwwwwwwwrrrrwwwwwwwwwwwww
-bbbbbwwwrrrwwrrrrwwrrrwwwbbbbb
-bbbbwwrrrwwbwrrrrwbwwrrrwwbbbb
-bbwwrrrwwwbbwrrrrwbbwwwrrrwwbb
-wwwrrrwwbbbbwrrrrwbbbbwwrrrwww
-wrrrwwbbbbbbwrrrrwbbbbbbwwrrrw
-rrwwwbbbbbbbwrrrrwbbbbbbbwwwrr`.trim().split('\n')},
- america:{b:'#2f55e6',r:'#ff2b3c',w:'#ffffff',art:`
-bbbbbbbbbbbbbrrrrrrrrrrrrrrrrr
-bwbwbwbwbwbwbrrrrrrrrrrrrrrrrr
-bbbbbbbbbbbbbwwwwwwwwwwwwwwwww
-bbwbwbwbwbwbbwwwwwwwwwwwwwwwww
-bbbbbbbbbbbbbrrrrrrrrrrrrrrrrr
-bwbwbwbwbwbwbrrrrrrrrrrrrrrrrr
-bbbbbbbbbbbbbwwwwwwwwwwwwwwwww
-bbwbwbwbwbwbbwwwwwwwwwwwwwwwww
-bbbbbbbbbbbbbrrrrrrrrrrrrrrrrr
-bwbwbwbwbwbwbrrrrrrrrrrrrrrrrr
-wwwwwwwwwwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwwwwwwwwwww
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-wwwwwwwwwwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwwwwwwwwwww
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr`.trim().split('\n')}
+/* the flags as 30 by 18 sparks, the same as in the game's newyear.json: a letter is a color. BIG: our friends' countries come first and bigger (Cab, Dec 31).
+   The other drawings started from country-flag-icons (MIT, github.com/catamphetamine/country-flag-icons). */
+const BIG=['australia', 'georgia', 'scotland', 'uk', 'america'], FLAGS={
+ australia:{b:'#2450e0',r:'#ff2b3c',w:'#ffffff',art:'rrwbbbwrwbbbwrrbbbbbbbbbbbbbbb wwrwwbwrwbwwrwwbbbbbbbbbbbbbbb bbwrrwwrwwrrwbbbbbbbbbwbbbbbbb wwwwwwwrwwwwwwwbbbbbbwwwbbbbbb rrrrrrrrrrrrrrrbbbbbbbwbbbbbbb wwwwwwwrwwwwwwwbbbbbbbbbbbbbbb bbwrrwwrwwrrwbbbbbbbbbbbbbwbbb wwrwwbwrwbwwrwwbbbwbbbbbbwwwbb rrwbbbwrwbbbwrrbbwwwbbbbbbwbbb bbbbbbbbbbbbbbbbbbwbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbwbbbbb bbbbbbbwbbbbbbbbbbbbbbbbbbbbbb bbbbbbwwwbbbbbbbbbbbbbbbbbbbbb bbbbbwwwwwbbbbbbbbbbbbwbbbbbbb bbbbbbwwwbbbbbbbbbbbbwwwbbbbbb bbbbbbbwbbbbbbbbbbbbbbwbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'.split(' ')},
+ georgia:{r:'#ff2b2b',w:'#ffffff',art:'wwwwwwwwwwwwwrrrrwwwwwwwwwwwww wwwwwwrwwwwwwrrrrwwwwwwrwwwwww wwwwwwrwwwwwwrrrrwwwwwwrwwwwww wwwwrrrrrwwwwrrrrwwwwrrrrrwwww wwwwwwrwwwwwwrrrrwwwwwwrwwwwww wwwwwwrwwwwwwrrrrwwwwwwrwwwwww wwwwwwwwwwwwwrrrrwwwwwwwwwwwww rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr wwwwwwwwwwwwwrrrrwwwwwwwwwwwww wwwwwwrwwwwwwrrrrwwwwwwrwwwwww wwwwwwrwwwwwwrrrrwwwwwwrwwwwww wwwwrrrrrwwwwrrrrwwwwrrrrrwwww wwwwwwrwwwwwwrrrrwwwwwwrwwwwww wwwwwwrwwwwwwrrrrwwwwwwrwwwwww wwwwwwwwwwwwwrrrrwwwwwwwwwwwww'.split(' ')},
+ scotland:{b:'#1f7bff',w:'#ffffff',art:'wwwwbbbbbbbbbbbbbbbbbbbbbbwwww wwwwwwbbbbbbbbbbbbbbbbbbwwwwww bwwwwwwwbbbbbbbbbbbbbbwwwwwwwb bbwwwwwwwbbbbbbbbbbbbwwwwwwwbb bbbbwwwwwwwbbbbbbbbwwwwwwwbbbb bbbbbbwwwwwwwbbbbwwwwwwwbbbbbb bbbbbbbwwwwwwwbbwwwwwwwbbbbbbb bbbbbbbbbwwwwwwwwwwwwbbbbbbbbb bbbbbbbbbbbwwwwwwwwbbbbbbbbbbb bbbbbbbbbbbwwwwwwwwbbbbbbbbbbb bbbbbbbbbwwwwwwwwwwwwbbbbbbbbb bbbbbbbwwwwwwwbbwwwwwwwbbbbbbb bbbbbbwwwwwwwbbbbwwwwwwwbbbbbb bbbbwwwwwwwbbbbbbbbwwwwwwwbbbb bbwwwwwwwbbbbbbbbbbbbwwwwwwwbb bwwwwwwwbbbbbbbbbbbbbbwwwwwwwb wwwwwwbbbbbbbbbbbbbbbbbbwwwwww wwwwbbbbbbbbbbbbbbbbbbbbbbwwww'.split(' ')},
+ uk:{b:'#2450e0',r:'#ff2b3c',w:'#ffffff',art:'rrwwwbbbbbbbwrrrrwbbbbbbbwwwrr wrrrwwbbbbbbwrrrrwbbbbbbwwrrrw wwwrrrwwbbbbwrrrrwbbbbwwrrrwww bbwwrrrwwwbbwrrrrwbbwwwrrrwwbb bbbbwwrrrwwbwrrrrwbwwrrrwwbbbb bbbbbwwwrrrwwrrrrwwrrrwwwbbbbb wwwwwwwwwwwwwrrrrwwwwwwwwwwwww rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr wwwwwwwwwwwwwrrrrwwwwwwwwwwwww bbbbbwwwrrrwwrrrrwwrrrwwwbbbbb bbbbwwrrrwwbwrrrrwbwwrrrwwbbbb bbwwrrrwwwbbwrrrrwbbwwwrrrwwbb wwwrrrwwbbbbwrrrrwbbbbwwrrrwww wrrrwwbbbbbbwrrrrwbbbbbbwwrrrw rrwwwbbbbbbbwrrrrwbbbbbbbwwwrr'.split(' ')},
+ america:{b:'#2f55e6',r:'#ff2b3c',w:'#ffffff',art:'bbbbbbbbbbbbbrrrrrrrrrrrrrrrrr bwbwbwbwbwbwbrrrrrrrrrrrrrrrrr bbbbbbbbbbbbbwwwwwwwwwwwwwwwww bbwbwbwbwbwbbwwwwwwwwwwwwwwwww bbbbbbbbbbbbbrrrrrrrrrrrrrrrrr bwbwbwbwbwbwbrrrrrrrrrrrrrrrrr bbbbbbbbbbbbbwwwwwwwwwwwwwwwww bbwbwbwbwbwbbwwwwwwwwwwwwwwwww bbbbbbbbbbbbbrrrrrrrrrrrrrrrrr bwbwbwbwbwbwbrrrrrrrrrrrrrrrrr wwwwwwwwwwwwwwwwwwwwwwwwwwwwww wwwwwwwwwwwwwwwwwwwwwwwwwwwwww rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr wwwwwwwwwwwwwwwwwwwwwwwwwwwwww wwwwwwwwwwwwwwwwwwwwwwwwwwwwww rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr'.split(' ')},
+ kiribati:{a:'#ce1126',b:'#004da5',c:'#ffffff',d:'#fcd116',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaddaaaddddaaaaaaaaaa aaaaaaaaaaaaaddddaaaaaaaaaaaaa aaaaaaaaaaaaaaddaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaddadaaaaaaaaaaaaa aaaaaaaaaaaddddddaddaaaaaaaaaa aaaaaaaaaaaddddddddaaaaaaaaaaa aaaaaaaaaadddddddddddaaaaaaaaa aaaaaaaaaaadddddddddaaaaaaaaaa cccccccccccccccccccccccccccccc bbccbbbbccbbbbccbbbbccbbbbccbb cbbbbccbbbbccbbbbccbbbbccbbbbc bccccbbccccbbccccbbccccbbccccb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccc bbccbbbbccbbbbccbbbbccbbbbccbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'.split(' ')},
+ newzealand:{a:'#0133a5',b:'#d80027',c:'#ffffff',art:'bccaaacbcaaaacbaaaaaaaaaaaaaaa abbccacbcaacbbcaaaaaaaaaaaaaaa aaabbccbccbbcaaaaaaaaacaaaaaaa ccccccbbbccccccaaaaaacbcaaaaaa bbbbbbbbbbbbbbbaaaaaaacaaaaaaa ccccccbbbccccccaaaaaaaaaaaaaaa aacbbccbccbbaaaaaaaaaaaaaacaaa cbbaaacbcaccbbaaaacaaaaaacbcaa baaaaacbcaaaccbaacbcaaaaaacaaa aaaaaaaaaaaaaaaaaacaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaacaaaaaaa aaaaaaaaaaaaaaaaaaaaacbcaaaaaa aaaaaaaaaaaaaaaaaaaaaacaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ samoa:{a:'#d80027',b:'#0052b4',c:'#ffffff',art:'bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa bbbbbbccbbbbbbbaaaaaaaaaaaaaaa bbbbbbbbbcbbbbbaaaaaaaaaaaaaaa bbbbbcbbbbbbbbbaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa bbbbbbbcbbbbbbbaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ tonga:{a:'#d80027',b:'#ffffff',art:'bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa bbbbbbbabbbbbbbaaaaaaaaaaaaaaa bbbbbbbabbbbbbbaaaaaaaaaaaaaaa bbbbbaaaaabbbbbaaaaaaaaaaaaaaa bbbbbbbabbbbbbbaaaaaaaaaaaaaaa bbbbbbbabbbbbbbaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ fiji:{a:'#62b5e5',b:'#d80027',c:'#f3f3f3',d:'#0133a5',art:'bccdddcbcddddcbaaaaaaaaaaaaaaa dbbccdcbcddcbbcaaaaaaaaaaaaaaa dddbbccbccbbcddaaaaaaaaaaaaaaa ccccccbbbccccccaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbaaaaaaaaaaaaaaa ccccccbbbccccccaaabbbbbbbbbaaa ddcbbccbccbbdddaaabbbbbbbbbaaa cbbdddcbcdccbbdaaaccccbccccaaa bdddddcbcdddccbaaaccccbccccaaa aaaaaaaaaaaaaaaaaaccccbccccaaa aaaaaaaaaaaaaaaaaaccccbbcccaaa aaaaaaaaaaaaaaaaaabbbbbbbbbaaa aaaaaaaaaaaaaaaaaaccccbccccaaa aaaaaaaaaaaaaaaaaaacccbccccaaa aaaaaaaaaaaaaaaaaaaaccbcccaaaa aaaaaaaaaaaaaaaaaaaaaabaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ marshall:{a:'#1f54a5',b:'#ffffff',c:'#f18d36',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaac aaaaaaaaaaaaaaaaaaaaaaaaaaaccc aaaaaaaaaaaaaaaaaaaaaaaaaacccc aaaaaaaaaaaaaaaaaaaaaaaacccccc aaaaaaaaaaaaaaaaaaaaaacccccccb aaaaabbbbaaaaaaaaaaaaccccccbbb aaaabbbbbbaaaaaaaaaccccccbbbbb aaaaabbbbaaaaaaaaccccccbbbbbbb aaaaaaaaaaaaaaaacccccbbbbbbbbb aaaaaaaaaaaaaacccccbbbbbbbbbba aaaaaaaaaaaaccccbbbbbbbbbbaaaa aaaaaaaaaaacccbbbbbbbbaaaaaaaa aaaaaaaaacccbbbbbbbaaaaaaaaaaa aaaaaaacccbbbbbaaaaaaaaaaaaaaa aaaaaaccbbbbaaaaaaaaaaaaaaaaaa aaaacbbbaaaaaaaaaaaaaaaaaaaaaa aaabbaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ guam:{a:'#0052b4',b:'#d80027',c:'#7dbef1',d:'#1c8ae6',e:'#fff042',f:'#27a582',g:'#a56518',art:'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb baaaaaaaaaaaaaaaaaaaaaaaaaaaab baaaaaaaaaaaaaaaaaaaaaaaaaaaab baaaaaaaaaaaaabbaaaaaaaaaaaaab baaaaaaaaaaabcccbaaaaaaaaaaaab baaaaaaaaaaacccccbaaaaaaaaaaab baaaaaaaaaabccccccbaaaaaaaaaab baaaaaaaaabcccffcccaaaaaaaaaab baaaaaaaaabcccgfcccbaaaaaaaaab baaaaaaaaabdccgddddbaaaaaaaaab baaaaaaaaabddcdgdddaaaaaaaaaab baaaaaaaaaabdddggebaaaaaaaaaab baaaaaaaaaaaeddeebaaaaaaaaaaab baaaaaaaaaaaabeebaaaaaaaaaaaab baaaaaaaaaaaaabbaaaaaaaaaaaaab baaaaaaaaaaaaaaaaaaaaaaaaaaaab baaaaaaaaaaaaaaaaaaaaaaaaaaaab bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'.split(' ')},
+ japan:{a:'#ffffff',b:'#d80027',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaabbbbbbaaaaaaaaaaaa aaaaaaaaaaabbbbbbbbaaaaaaaaaaa aaaaaaaaaabbbbbbbbbbaaaaaaaaaa aaaaaaaaaabbbbbbbbbbaaaaaaaaaa aaaaaaaaabbbbbbbbbbbbaaaaaaaaa aaaaaaaaabbbbbbbbbbbbaaaaaaaaa aaaaaaaaaabbbbbbbbbbaaaaaaaaaa aaaaaaaaaabbbbbbbbbbaaaaaaaaaa aaaaaaaaaaabbbbbbbbaaaaaaaaaaa aaaaaaaaaaaabbbbbaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ southkorea:{a:'#ffffff',b:'#4a4a56',c:'#ca163a',d:'#0f4fa5',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaabaaaaaaaaaaaaaabaaaaaaa aaaaaabbbbaaaaaaaaaabbbaaaaaaa aaaaababbaaaaacaaaaaaababaaaaa aaaaabbbbaaaccccccaaaaabbaaaaa aaaaaaabaaaccccccccaaabaaaaaaa aaaaaaaaaaccccccccccaaaaaaaaaa aaaaaaaaaadccccddddcaaaaaaaaaa aaaaaaaaaadcccdddddcaaaaaaaaaa aaaaaaaaaaddddddddddaaaaaaaaaa aaaaaaabaaaddddddddaaabaaaaaaa aaaaabbbbaaaddddddaaaabbbaaaaa aaaaabaabaaaaaaaaaaaaaaabaaaaa aaaaaabbbbaaaaaaaaaabbbaaaaaaa aaaaaaabaaaaaaaaaaaaaabaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ philippines:{a:'#ce1126',b:'#0038a8',c:'#ffffff',d:'#fcd116',art:'cbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccbbbbbbbbbbbbbbbbbbbbbbbbbbb cdccbbbbbbbbbbbbbbbbbbbbbbbbbb ccccccbbbbbbbbbbbbbbbbbbbbbbbb ccccccccbbbbbbbbbbbbbbbbbbbbbb cccccccccbbbbbbbbbbbbbbbbbbbbb cccccdcccccbbbbbbbbbbbbbbbbbbb cccdddddcccccbbbbbbbbbbbbbbbbb ccdcdddddcccccbbbbbbbbbbbbbbbb ccccdddcdcccccaaaaaaaaaaaaaaaa cccdddddccccaaaaaaaaaaaaaaaaaa cccccdcccccaaaaaaaaaaaaaaaaaaa cccccccccaaaaaaaaaaaaaaaaaaaaa cccccccaaaaaaaaaaaaaaaaaaaaaaa ccccccaaaaaaaaaaaaaaaaaaaaaaaa cdccaaaaaaaaaaaaaaaaaaaaaaaaaa ccaaaaaaaaaaaaaaaaaaaaaaaaaaaa caaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ singapore:{a:'#ffffff',b:'#ed2939',art:'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbabbbbbbbbbbbbbbbbbbbbbbbb bbbaabbbabbbbbbbbbbbbbbbbbbbbb bbbabbbbbbbbbbbbbbbbbbbbbbbbbb bbbabbbbbbbbbbbbbbbbbbbbbbbbbb bbbabbbbbbbbbbbbbbbbbbbbbbbbbb bbbaabbbbbbbbbbbbbbbbbbbbbbbbb bbbbbabbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ thailand:{a:'#0052b4',b:'#d80027',c:'#ffffff',art:'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'.split(' ')},
+ indonesia:{a:'#ee0000',b:'#ffffff',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'.split(' ')},
+ vietnam:{a:'#d80027',b:'#ffda44',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaabbaaaaaaaaaaaaaa aaaaaaaaaaaaaabbaaaaaaaaaaaaaa aaaaaaaaaabbbbbbbbbbaaaaaaaaaa aaaaaaaaaaabbbbbbbbaaaaaaaaaaa aaaaaaaaaaaabbbbbbaaaaaaaaaaaa aaaaaaaaaaaaabbbbaaaaaaaaaaaaa aaaaaaaaaaaabbaabbaaaaaaaaaaaa aaaaaaaaaaaabaaaabaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ bangladesh:{a:'#43a561',b:'#f40b32',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaabbbbbbaaaaaaaaaaaaaa aaaaaaaabbbbbbbbbaaaaaaaaaaaaa aaaaaaabbbbbbbbbbbaaaaaaaaaaaa aaaaaaabbbbbbbbbbbbaaaaaaaaaaa aaaaaabbbbbbbbbbbbbaaaaaaaaaaa aaaaaabbbbbbbbbbbbbaaaaaaaaaaa aaaaaabbbbbbbbbbbbbaaaaaaaaaaa aaaaaabbbbbbbbbbbbbaaaaaaaaaaa aaaaaaabbbbbbbbbbbbaaaaaaaaaaa aaaaaaabbbbbbbbbbbaaaaaaaaaaaa aaaaaaaabbbbbbbbbaaaaaaaaaaaaa aaaaaaaaaabbbbbbaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ bhutan:{a:'#ff7415',b:'#ffda44',c:'#ffffff',art:'bbbbbbbbbbbbbbbbbbbbbbbbbbbbba bbbbbbbbbbbbbbbbbbcccbbbbbbaaa bbbbbbbbbbbbbbbbbccccccbbbaaaa bbbbbbbbbbbbbbbbbcccccccaaaaaa bbbbbbbbbbbbbbbbbccbbcaaaaaaaa bbbbbbbbbbbbbbbbbcccbaaaaaaaaa bbbbbbbbbbcccccbbbcccaaaaaaaaa bbbbbbbbbcccccccbacccaaaaaaaaa bbbbbbbbbccbbccccaaccaaaaaaaaa bbbbbbbbbcccbbccccaccaaaaaaaaa bbbbbbbbbcccbaaccccccaaaaaaaaa bbbbbbbbbbcccaaaacccaaaaaaaaaa bbbbbbbbbaaccaaaaaaaaaaaaaaaaa bbbbbbbccaacccaaaaaaaaaaaaaaaa bbbbbbaccccccaaaaaaaaaaaaaaaaa bbbbaaaacccccaaaaaaaaaaaaaaaaa bbaaaaaaaaaaaaaaaaaaaaaaaaaaaa baaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ pakistan:{a:'#02a547',b:'#ffffff',art:'bbbbbbbaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbaaaaaaaabaaaaaaaaaaaaaa bbbbbbbaaaaaaabaaaaaaaaaaaaaaa bbbbbbbaaaaaabbaaaaabbbaaaaaaa bbbbbbbaaaaaabbaaaaaabaaaaaaaa bbbbbbbaaaaaabbaaaaaaaaaaaaaaa bbbbbbbaaaaaabbaaaaaaaaaaaaaaa bbbbbbbaaaaaabbbaaaaaaaaaaaaaa bbbbbbbaaaaaabbbbaaaaaaaaaaaaa bbbbbbbaaaaaaabbbbbaaabaaaaaaa bbbbbbbaaaaaaaabbbbbbbaaaaaaaa bbbbbbbaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ maldives:{a:'#d21034',b:'#00a54b',c:'#ffffff',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaabbbbbbbbbbbbbbbbbbbbaaaaa aaaaabbbbbbbbbbbbbbbbbbbbaaaaa aaaaabbbbbbbbbccbbbbbbbbbaaaaa aaaaabbbbbbbbccbbbbbbbbbbaaaaa aaaaabbbbbbbbcbbbbbbbbbbbaaaaa aaaaabbbbbbbbcbbbbbbbbbbbaaaaa aaaaabbbbbbbbccbbbbbbbbbbaaaaa aaaaabbbbbbbbbccbbbbbbbbbaaaaa aaaaabbbbbbbbbbbbbbbbbbbbaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ emirates:{a:'#c8102e',b:'#00a54c',c:'#ffffff',d:'#4a4a56',art:'aaaaaaaaaabbbbbbbbbbbbbbbbbbbb aaaaaaaaaabbbbbbbbbbbbbbbbbbbb aaaaaaaaaabbbbbbbbbbbbbbbbbbbb aaaaaaaaaabbbbbbbbbbbbbbbbbbbb aaaaaaaaaabbbbbbbbbbbbbbbbbbbb aaaaaaaaaabbbbbbbbbbbbbbbbbbbb aaaaaaaaaacccccccccccccccccccc aaaaaaaaaacccccccccccccccccccc aaaaaaaaaacccccccccccccccccccc aaaaaaaaaacccccccccccccccccccc aaaaaaaaaacccccccccccccccccccc aaaaaaaaaacccccccccccccccccccc aaaaaaaaaadddddddddddddddddddd aaaaaaaaaadddddddddddddddddddd aaaaaaaaaadddddddddddddddddddd aaaaaaaaaadddddddddddddddddddd aaaaaaaaaadddddddddddddddddddd aaaaaaaaaadddddddddddddddddddd'.split(' ')},
+ mauritius:{a:'#d01c1f',b:'#535ea5',c:'#f7b718',d:'#00a56c',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc dddddddddddddddddddddddddddddd dddddddddddddddddddddddddddddd dddddddddddddddddddddddddddddd dddddddddddddddddddddddddddddd dddddddddddddddddddddddddddddd'.split(' ')},
+ turkey:{a:'#e30a17',b:'#ffffff',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaabbaaaaaaaaaaaaaaaaaa aaaaaaaabbbbabaaaaaaaaaaaaaaaa aaaaaaabbaaaaaaaaaaaaaaaaaaaaa aaaaaabbbaaaaaaaaaaaaaaaaaaaaa aaaaaabbaaaaaaaabbbaaaaaaaaaaa aaaaaabbaaaaaaaabbbaaaaaaaaaaa aaaaaabbbaaaaaaaaaaaaaaaaaaaaa aaaaaaabbaaaaaaaaaaaaaaaaaaaaa aaaaaaaabbbaaaaaaaaaaaaaaaaaaa aaaaaaaaabbbbaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ kenya:{a:'#a5001d',b:'#4a4a56',c:'#6da543',d:'#ffffff',art:'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbdbbbbdbbbbbbbbbbbb bbbbbbbbbbbddbddbddbbbbbbbbbbb bbbbbbbbbbbbdaddadbbbbbbbbbbbb ddddddddddddaaddaadddddddddddd aaaaaaaaaaaaaaddaaaaaaaaaaaaaa aaaaaaaaaaabaaddaabaaaaaaaaaaa aaaaaaaaaaabaaddaabaaaaaaaaaaa aaaaaaaaaaabaaddaabaaaaaaaaaaa aaaaaaaaaaabaaddaabaaaaaaaaaaa aaaaaaaaaaaaaaddaaaaaaaaaaaaaa ddddddddddddaaddaadddddddddddd ccccccccccccdaddadcccccccccccc cccccccccccddcddcddccccccccccc cccccccccccccccccdcccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc'.split(' ')},
+ greece:{a:'#0d5eaf',b:'#ffffff',art:'aaaabbbaaaaaaaaaaaaaaaaaaaaaaa aaaabbbaaaaaaaaaaaaaaaaaaaaaaa aaaabbbaaaabbbbbbbbbbbbbbbbbbb aaaabbbaaaabbbbbbbbbbbbbbbbbbb bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa aaaabbbaaaabbbbbbbbbbbbbbbbbbb aaaabbbaaaabbbbbbbbbbbbbbbbbbb aaaabbbaaaaaaaaaaaaaaaaaaaaaaa aaaabbbaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ egypt:{a:'#d80027',b:'#4a4a56',c:'#ffffff',d:'#c09300',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa cccccccccccccccccccccccccccccc cccccccccccccddddccccccccccccc cccccccccccccddddccccccccccccc cccccccccccccddddccccccccccccc cccccccccccccddddccccccccccccc ccccccccccccccddcccccccccccccc bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'.split(' ')},
+ southafrica:{a:'#00a561',b:'#e1392d',c:'#000ea5',d:'#ffffff',e:'#4a4a56',f:'#ffb915',art:'aaaaaaddbbbbbbbbbbbbbbbbbbbbbb faaaaaaddbbbbbbbbbbbbbbbbbbbbb ffaaaaaadddbbbbbbbbbbbbbbbbbbb effaaaaaadddbbbbbbbbbbbbbbbbbb eeffaaaaaadddbbbbbbbbbbbbbbbbb eeefffaaaaaddddddddddddddddddd eeeefffaaaaadddddddddddddddddd eeeeefffaaaaaaaaaaaaaaaaaaaaaa eeeeeefffaaaaaaaaaaaaaaaaaaaaa eeeeeefffaaaaaaaaaaaaaaaaaaaaa eeeeefffaaaaaaaaaaaaaaaaaaaaaa eeeefffaaaaadddddddddddddddddd eeefffaaaaaddddddddddddddddddd eeffaaaaaadddccccccccccccccccc effaaaaaadddcccccccccccccccccc ffaaaaaaddcccccccccccccccccccc faaaaaaddccccccccccccccccccccc aaaaaaddcccccccccccccccccccccc'.split(' ')},
+ spain:{a:'#d03433',b:'#fbca46',c:'#a51517',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbcccbbbbbbbbbbbbbbbbbb bbbbbbbcbbbbccbbbbbbbbbbbbbbbb bbbbbbbcbcbcccbbbbbbbbbbbbbbbb bbbbbbbcbcccccbbbbbbbbbbbbbbbb bbbbbbbcbcccccbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ france:{a:'#d80027',b:'#003aa5',c:'#ffffff',art:'bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa'.split(' ')},
+ germany:{a:'#4a4a56',b:'#d80027',c:'#ffda44',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc'.split(' ')},
+ italy:{a:'#cd212a',b:'#00a551',c:'#f4f5f0',art:'bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa'.split(' ')},
+ portugal:{a:'#ff0000',b:'#00a500',c:'#ffff00',art:'bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbcccccaaaaaaaaaaaaaaaa bbbbbbbbcaaaaacaaaaaaaaaaaaaaa bbbbbbbbcaaaaacaaaaaaaaaaaaaaa bbbbbbbbcaacaacaaaaaaaaaaaaaaa bbbbbbbbccaaaccaaaaaaaaaaaaaaa bbbbbbbbbcccccaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ caboverde:{a:'#003ea5',b:'#ffffff',c:'#cf2027',d:'#f7d116',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaadaaaaaaaaaaaaaaaaaaaaa aaaaaaaaddaaaaaaaaaaaaaaaaaaaa aaaaddaaaaaddaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbabbbbbbbbbbbbbbb bbddbbbbbbbbbbdbbbbbbbbbbbbbbb bbddbbbbbbbbbbdbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccc cccccccccccccccccccccccccccccc bbddbbbbbbbbbdddbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaadaaaaaadaaaaaaaaaaaaaaaaa aaaaadaadaaadaaaaaaaaaaaaaaaaa aaaaaaaaddaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ greenland:{a:'#ffffff',b:'#d80027',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaabbbbbbaaaaaaaaaaaaaaaa aaaaaabbbbbbbbbbaaaaaaaaaaaaaa aaaaabbbbbbbbbbbbaaaaaaaaaaaaa aaaaabbbbbbbbbbbbaaaaaaaaaaaaa aaaabbbbbbbbbbbbbbaaaaaaaaaaaa aaaabbbbbbbbbbbbbbaaaaaaaaaaaa bbbbaaaaaaaaaaaaaabbbbbbbbbbbb bbbbaaaaaaaaaaaaaabbbbbbbbbbbb bbbbbaaaaaaaaaaaabbbbbbbbbbbbb bbbbbaaaaaaaaaaabbbbbbbbbbbbbb bbbbbbaaaaaaaaaabbbbbbbbbbbbbb bbbbbbbbaaaaaabbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'.split(' ')},
+ brazil:{a:'#00a53d',b:'#fedf00',c:'#0036a5',d:'#ffffff',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaabbaaaaaaaaaaaaaa aaaaaaaaaaaaabbbbaaaaaaaaaaaaa aaaaaaaaaaabbbbbbbbaaaaaaaaaaa aaaaaaaaaabbbbbbbbbbaaaaaaaaaa aaaaaaaabbbbccccccbbbbaaaaaaaa aaaaaaabbbbccccccccbbbbaaaaaaa aaaaabbbbbbddddccccbbbbbbaaaaa aaaabbbbbbddddddddccbbbbbbaaaa aaaabbbbbbccccccdddcbbbbbbaaaa aaaaabbbbbbcccccccdbbbbbbaaaaa aaaaaaabbbbccccccccbbbbaaaaaaa aaaaaaaabbbbccccccbbbbaaaaaaaa aaaaaaaaaabbbbbbbbbbaaaaaaaaaa aaaaaaaaaaabbbbbbbbaaaaaaaaaaa aaaaaaaaaaaaabbbbaaaaaaaaaaaaa aaaaaaaaaaaaaabbaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ argentina:{a:'#338af3',b:'#ffffff',c:'#ffda44',d:'#d6ab00',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb bbbbbbbbbbbbbccccbbbbbbbbbbbbb bbbbbbbbbbbbbccccbbbbbbbbbbbbb bbbbbbbbbbbbbccccbbbbbbbbbbbbb bbbbbbbbbbbbbcccdbbbbbbbbbbbbb bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ puertorico:{a:'#ee0000',b:'#ffffff',c:'#0044ff',art:'caaaaaaaaaaaaaaaaaaaaaaaaaaaaa cccaaaaaaaaaaaaaaaaaaaaaaaaaaa ccccaaaaaaaaaaaaaaaaaaaaaaaaaa ccccccaaaaaaaaaaaaaaaaaaaaaaaa ccccccccbbbbbbbbbbbbbbbbbbbbbb cccccccccbbbbbbbbbbbbbbbbbbbbb cccccccccccbbbbbbbbbbbbbbbbbbb ccccbbcccccccaaaaaaaaaaaaaaaaa ccbbbbbbccccccaaaaaaaaaaaaaaaa cccbbbbcccccccaaaaaaaaaaaaaaaa cccbbbbccccccaaaaaaaaaaaaaaaaa cccbccbccccbbbbbbbbbbbbbbbbbbb cccccccccbbbbbbbbbbbbbbbbbbbbb cccccccbbbbbbbbbbbbbbbbbbbbbbb ccccccaaaaaaaaaaaaaaaaaaaaaaaa ccccaaaaaaaaaaaaaaaaaaaaaaaaaa ccaaaaaaaaaaaaaaaaaaaaaaaaaaaa caaaaaaaaaaaaaaaaaaaaaaaaaaaaa'.split(' ')},
+ canada:{a:'#ff0000',b:'#ffffff',art:'aaaaaaaabbbbbbbbbbbbbbaaaaaaaa aaaaaaaabbbbbbbbbbbbbbaaaaaaaa aaaaaaaabbbbbbbbbbbbbbaaaaaaaa aaaaaaaabbbbbbaabbbbbbaaaaaaaa aaaaaaaabbbbbaaaabbbbbaaaaaaaa aaaaaaaabbabbaaaabbabbaaaaaaaa aaaaaaaabaaaaaaaaaaaabaaaaaaaa aaaaaaaabbaaaaaaaaaabbaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaabaaaaaaaaaaaabaaaaaaaa aaaaaaaabbbaaaaaaaabbbaaaaaaaa aaaaaaaabbaaaaaaaaaabbaaaaaaaa aaaaaaaabbbbbbaabbbbbbaaaaaaaa aaaaaaaabbbbbbaabbbbbbaaaaaaaa aaaaaaaabbbbbbbbbbbbbbaaaaaaaa aaaaaaaabbbbbbbbbbbbbbaaaaaaaa aaaaaaaabbbbbbbbbbbbbbaaaaaaaa aaaaaaaabbbbbbbbbbbbbbaaaaaaaa'.split(' ')},
+ mexico:{a:'#dc2339',b:'#14a572',c:'#ffffff',d:'#9fa563',e:'#c59262',art:'bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbcccceeccccaaaaaaaaaa bbbbbbbbbbcccceecdccaaaaaaaaaa bbbbbbbbbbcddceecdccaaaaaaaaaa bbbbbbbbbbccddccddccaaaaaaaaaa bbbbbbbbbbcccdccdcccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa bbbbbbbbbbccccccccccaaaaaaaaaa'.split(' ')},
+ americansamoa:{a:'#123ca5',b:'#ffffff',c:'#d80027',d:'#a5001d',e:'#efc100',art:'aaaaaaaaaaaaaaaaaaaaaaaaaaaacc aaaaaaaaaaaaaaaaaaaaaaaaaccccc aaaaaaaaaaaaaaaaaaaaaacccccbbb aaaaaaaaaaaaaaaaaacccccbbbbbbb aaaaaaaaaaaaaaacccccbbbbddddbb aaaaaaaaaaaacccccbbbbbddddddbb aaaaaaaacccccbbbbbbbbddddddbbb aaaaacccccbbbbbbbbbbbddddddbbb aaccccbbbbbbbbbbbbbbddddddddbb aacccccbbbbbbbbbbbbddddddddbbb aaaaacccccbbbbbbbbbdbbbbddbbbb aaaaaaaacccccbbbbbeeeeeeeeebbb aaaaaaaaaaaacccccbbeeeeeeeebbb aaaaaaaaaaaaaaacccccbbbbbbbbbb aaaaaaaaaaaaaaaaaaccccccbbbbbb aaaaaaaaaaaaaaaaaaaaaacccccbbb aaaaaaaaaaaaaaaaaaaaaaaaaccccc aaaaaaaaaaaaaaaaaaaaaaaaaaaacc'.split(' ')}
 };
