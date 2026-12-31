@@ -108,6 +108,7 @@ try {
   const w = { kind: "add", id: "x1", title: "From the console", asker: "Claude", why: "Because", by: "Claude" }, first = await game(w);
   ok("the console writes one down, once", first.id > 0 && (await game(w)).old === true && (await game({ kind: "note", request: first.id, by: "Claude", words: "On it" })).ok);
   ok("the console can't start early either", (await game({ kind: "note", request: first.id, by: "Claude", words: "to: making" })).status === 409 && (await game({ kind: "note", request: first.id, by: "Claude", words: "to: moon" })).status === 400);
+  ok("nobody on the page says it's ready or live", (await Promise.all(["testing", "live"].map(to => web("move", { id: slide, to }, ann)))).every(r => r.status === 403) && (await get("A slide")).stage === "making");
   ok("but it moves things along", (await game({ kind: "note", request: slide, by: "Claude", words: "to: testing" })).ok && (await get("A slide")).stage === "testing");
   ok("and says how big it is", (await game({ kind: "note", request: first.id, by: "Claude", words: "size: b" })).ok && (await get("From the console")).size === "b" && (await game({ kind: "note", request: first.id, by: "Claude", words: "size: huge" })).status === 400);
   const all = (await game({ kind: "board" })).requests, r = all.find(r => r.id === slide);

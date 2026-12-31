@@ -177,6 +177,8 @@ const DO = {
     admin(you); const r = await one(db, b.id, you);
     if (["game", "done"].includes(r.kind) || !STAGES.includes(b.to) || r.kind === "wish" && b.to === "talk") throw new No(400, "Where to?");
     if (b.to === r.stage) return;
+    // only the console knows what is really in the game
+    if (["testing", "live"].includes(b.to)) throw new No(403, "Claude moves it there, once it's really in the game.");
     const early = r.kind === "idea" && b.to === "making" && ["idea", "talk"].includes(r.stage) && !free(r, await everybody(db), await starred(db, r.id), now);
     if (early && b.anyway !== true) throw new No(409, "The others still have time to talk about this one.");
     await db.batch(move(db, r, b.to, you, now, early));
