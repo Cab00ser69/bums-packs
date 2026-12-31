@@ -33,6 +33,8 @@ class No extends Error { constructor(status, why) { super(why); this.status = st
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", ...headers } });
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+// the shelves of the finished wall, as in SHELF in magic.js
+const SHELVES = ["game", "toy", "pet", "kind", "town", "palace", "isle", "look", "coin", "gear", "train", "time", "guide", "smooth", "web", "r5"];
 const words = (v, most, what) => {
   const s = typeof v === "string" ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, "").trim() : "";
   if (!s) throw new No(400, `${what} is empty.`);
@@ -207,6 +209,14 @@ const move = (db, r, to, you, now, early) => [
   db.prepare("UPDATE ideas SET stage = ?, until = ?, hold = '', changed = ? WHERE id = ?").bind(to, to === "talk" ? now + TALK[r.size] : 0, now, r.id),
   comment(db, r.id, "move", you, early ? `${to} early` : to, now)];
 
+/** "shelf: game | /doodle | 960 964": where a finished thing stands, how to try it, its pull requests. The last two may be left out. */
+const shelf = line => {
+  const [area, how = "", refs = "", more] = line.slice(7).split("|").map(x => x.trim());
+  if (!SHELVES.includes(area) || how.length > 200 || !/^([SW]?\d{1,5}( [SW]?\d{1,5})*)?$/.test(refs) || more !== undefined) throw new No(400, "Which shelf?");
+  return { area, how: how && words(how, 200, "How"), refs };
+};
+const put = (db, id, d) => db.prepare("INSERT INTO done (idea, area, how, refs) VALUES (?, ?, ?, ?) ON CONFLICT (idea) DO UPDATE SET area = excluded.area, how = excluded.how, refs = excluded.refs").bind(id, d.area, d.how, d.refs);
+
 /** Everybody had their say: the time is up, or every admin starred it. Nobody said wait. */
 const free = (r, admins, stars, now) => r.stage === "talk" && !r.hold && (r.until <= now || admins.length > 0 && admins.every(a => stars.includes(a.who)));
 const everybody = async db => (await db.prepare("SELECT who, name FROM people WHERE role = 'admin' ORDER BY name").all()).results;
@@ -323,10 +333,17 @@ const GAME = {
       FROM people p ORDER BY p.role, p.name`).bind(day(week), week).all()).results;
     return { ok: true, people: rows.map(r => ({ name: r.name, week: { days: r.dw, stars: r.sw, comments: r.cw, ideas: r.iw }, ever: { days: r.de, stars: r.se, comments: r.ce, ideas: r.ie } })) };
   },
-  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), says how big it is ("size: s"), recommends it ("pick: why", or "pick: no"), rewrites its words ("words: ..."), or reads the whole board
+  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), says how big it is ("size: s"), recommends it ("pick: why", or "pick: no"), rewrites its words ("words: ..."), puts it on its shelf once it's live ("shelf: game | /doodle | 960"), or reads the whole board
   async add(db, m, now) {
     const once = await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING value").bind(`add:${words(m.id, 60, "The id")}`, m.at).first();
     if (!once) return { ok: true, old: true };
+    // finished already: "words | shelf: game | /doodle | 960 964" goes straight onto the wall
+    const f = /^([^]+?)\s*\|\s*(shelf: [^]+)$/.exec(m.why);
+    if (f) {
+      const d = shelf(f[2]), id = (await add(db, { kind: "done", title: words(m.title, 80, "The name"), words: words(f[1], LONG, "The words"), size: "s", by: "Claude" }, now)).id;
+      await db.batch([db.prepare("UPDATE ideas SET stage = 'live' WHERE id = ?").bind(id), put(db, id, d)]);
+      return { ok: true, id };
+    }
     return { ok: true, id: (await add(db, { kind: "idea", title: words(m.title, 80, "The name"), words: words(m.why, LONG, "The idea"), size: "q", by: words(m.asker, 40, "Who asked") }, now)).id };
   },
   async note(db, m, now) {
@@ -345,6 +362,13 @@ const GAME = {
     if (fresh) {
       if (r.by_name !== "Claude") throw new No(403, "Those are somebody's own words.");
       await db.prepare("UPDATE ideas SET words = ?, changed = ? WHERE id = ?").bind(words(fresh, LONG, "The idea"), now, r.id).run();
+      return { ok: true };
+    }
+    // a card that went live: its shelf, how to try it and its pull requests, in one line
+    if (/^shelf: /.test(said)) {
+      if (!["idea", "done"].includes(r.kind)) throw new No(400, "Only something finished has a shelf.");
+      const d = shelf(said);
+      await db.batch([put(db, r.id, d), ...(r.stage === "live" ? [] : move(db, r, "live", you, now))]);
       return { ok: true };
     }
     const to = /^to: (\w+)$/.exec(said)?.[1];
