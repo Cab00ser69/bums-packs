@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pets looking for a home</title>
-<meta name="claude:search" content="Pet adoption page of mcbums.net, a friends-only Minecraft server. Made-up wild creatures (Unicat, toast cat, baby dragon, cactus pup, phoenix hen and more), one of each in the whole world, and eight fluffy cats for everybody. Each card has a picture, a silly line and a button that copies the command to adopt it in the game.">
+<meta name="claude:search" content="Pet adoption page of mcbums.net, a friends-only Minecraft server. Made-up wild creatures (Unicat, toast cat, baby dragon, cactus pup, phoenix hen and more), one of each in the whole world, then eight slim cats and kittens from Barb, and eight fluffy cats for everybody. Each card has a picture, a silly line and a button that copies the command to adopt it in the game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="One Unicat. One toast cat. Zero refunds.">
 <meta name="robots" content="noindex">
@@ -45,7 +45,7 @@ main{padding-block:clamp(34px,5vw,60px) 64px}
 h2{font:400 clamp(34px,5.4vw,60px)/1 Lucky,Lilita,sans-serif;text-align:center;text-wrap:balance}
 .lead{font-size:clamp(20px,2.2vw,25px);line-height:1.25;text-align:center;max-width:31em;margin:12px auto 0;text-wrap:balance}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:22px;margin:32px 0 74px}
-#wild .cards{grid-template-columns:repeat(5,1fr)}#fluff .cards{grid-template-columns:repeat(4,1fr);margin-bottom:0}
+#wild .cards{grid-template-columns:repeat(5,1fr)}#barb .cards,#fluff .cards{grid-template-columns:repeat(4,1fr);margin-bottom:0}#barb .cards{margin-bottom:74px}
 .cards li{display:flex;flex-direction:column;text-align:center;background:var(--cream);box-shadow:0 0 0 5px var(--ink);scroll-margin-top:calc(var(--bar) + 16px)}
 .pic{height:210px;display:grid;place-items:end center;padding:16px 14px 14px;background:linear-gradient(color-mix(in srgb,var(--c) 38%,#fff) 78%,color-mix(in srgb,var(--c) 72%,#5a3a68) 78%);border-bottom:5px solid var(--ink);overflow:hidden}
 .pic img{width:auto;height:auto;max-width:100%;max-height:176px;transition:transform .15s}
@@ -60,10 +60,10 @@ button.got{background:#8ee07a}
 footer{background:var(--ink);color:#ffeab0;padding:44px 16px 54px;text-align:center;font-size:clamp(22px,3vw,30px);line-height:1.2;text-wrap:balance}
 #say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);background:var(--ink);color:#fff;box-shadow:0 0 0 4px #ffc842;padding:13px 20px 16px;text-align:center;z-index:9}
 #say:empty{display:none}
-@media(max-width:1080px){#wild .cards,#fluff .cards{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}}
+@media(max-width:1080px){#wild .cards,#barb .cards,#fluff .cards{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}}
 @media(max-width:700px){.how ol{grid-template-columns:1fr}}
 @media(max-width:520px){
-#wild .cards,#fluff .cards{grid-template-columns:1fr 1fr;gap:16px 14px}
+#wild .cards,#barb .cards,#fluff .cards{grid-template-columns:1fr 1fr;gap:16px 14px}
 .pic{height:150px;padding:12px 8px 10px}.pic img{max-height:124px}
 h3{font-size:23px;margin-inline:6px}.cards p{font-size:17px;margin-inline:8px}button b{font-size:20px}button span{font-size:11.5px;overflow-wrap:anywhere}
 }
@@ -106,6 +106,20 @@ h3{font-size:23px;margin-inline:6px}.cards p{font-size:17px;margin-inline:8px}bu
    <li id="disco" style="--c:#FF8AD0"><div class="pic px"><img src="pets/disco.webp" width="310" height="350" loading="lazy" alt=""></div><h3>Disco dog</h3><p>It’s always Saturday night somewhere.</p><button data-c="/pets adopt wild disco"><b>Claim it</b><span>/pets adopt wild disco</span></button></li>
    <li id="pineapple" style="--c:#FFCE42"><div class="pic px"><img src="pets/pineapple.webp" width="226" height="417" loading="lazy" alt=""></div><h3>Pineapple hen</h3><p>Does she belong on pizza? She’d rather not say.</p><button data-c="/pets adopt wild pineapple"><b>Claim it</b><span>/pets adopt wild pineapple</span></button></li>
    <li id="phoenix" style="--c:#FF8A3C"><div class="pic px"><img src="pets/phoenix.webp" width="226" height="419" loading="lazy" alt=""></div><h3>Phoenix hen</h3><p>Goes up in flames when breakfast is late.</p><button data-c="/pets adopt wild phoenix"><b>Claim it</b><span>/pets adopt wild phoenix</span></button></li>
+  </ul>
+ </section>
+ <section id="barb">
+  <h2>From Barb’s back door</h2>
+  <p class="lead">Word got round that there’s cake at the cat cafe. Now little ones keep turning up, and Barb finds each of them a person. Plenty for everybody.</p>
+  <ul class="cards">
+   <li id="latte" style="--c:#D9A877"><div class="pic px"><img src="pets/latte.webp" width="292" height="254" loading="lazy" alt=""></div><h3>Latte</h3><p>There’s a heart on each side. I told Bob they’re cats.</p><button data-c="/pets adopt barb latte"><b>Take me home</b><span>/pets adopt barb latte</span></button></li>
+   <li id="biscotti" style="--c:#E3AE62"><div class="pic px"><img src="pets/biscotti.webp" width="292" height="254" loading="lazy" alt=""></div><h3>Biscotti</h3><p>Thinks the coffee machine is a waterfall. Golden, spotted, very brave until somebody sneezes.</p><button data-c="/pets adopt barb biscotti"><b>Take me home</b><span>/pets adopt barb biscotti</span></button></li>
+   <li id="churro" style="--c:#EBC28C"><div class="pic px"><img src="pets/churro.webp" width="292" height="254" loading="lazy" alt=""></div><h3>Churro</h3><p>Rolled in sugar and cinnamon. I’ve counted the stripes, lovely. Twice. I fell asleep both times.</p><button data-c="/pets adopt barb churro"><b>Take me home</b><span>/pets adopt barb churro</span></button></li>
+   <li id="mocha" style="--c:#C9A58F"><div class="pic px"><img src="pets/mocha.webp" width="292" height="254" loading="lazy" alt=""></div><h3>Mister Mocha</h3><p>The mustache is real. He checks my milk foam every morning and says nothing.</p><button data-c="/pets adopt barb mocha"><b>Take me home</b><span>/pets adopt barb mocha</span></button></li>
+   <li id="matcha" style="--c:#BFD98C"><div class="pic px"><img src="pets/matcha.webp" width="292" height="254" loading="lazy" alt=""></div><h3>Matcha</h3><p>Green. Nobody knows why, and nobody here is asking. So calm that the tea gets jealous.</p><button data-c="/pets adopt barb matcha"><b>Take me home</b><span>/pets adopt barb matcha</span></button></li>
+   <li id="blueberry" style="--c:#A9B6DC"><div class="pic px"><img src="pets/blueberry.webp" width="216" height="188" style="max-height:118px" loading="lazy" alt=""></div><h3>Blueberry</h3><p>I put a muffin on the step, and a minute later it had paws. Still so tiny!</p><button data-c="/pets adopt barb blueberry"><b>Take me home</b><span>/pets adopt barb blueberry</span></button></li>
+   <li id="marshmallow" style="--c:#FFE3BC"><div class="pic px"><img src="pets/marshmallow.webp" width="216" height="188" style="max-height:118px" loading="lazy" alt=""></div><h3>Marshmallow</h3><p>Sat too close to my oven, toasted on top. Soft all over, and smaller than my cookie jar.</p><button data-c="/pets adopt barb marshmallow"><b>Take me home</b><span>/pets adopt barb marshmallow</span></button></li>
+   <li id="sprinkles" style="--c:#FFB8D0"><div class="pic px"><img src="pets/sprinkles.webp" width="216" height="188" style="max-height:118px" loading="lazy" alt=""></div><h3>Sprinkles</h3><p>Fell in the sprinkles once. We washed. We brushed. They stayed, lovely, and so did the kitten.</p><button data-c="/pets adopt barb sprinkles"><b>Take me home</b><span>/pets adopt barb sprinkles</span></button></li>
   </ul>
  </section>
  <section id="fluff">

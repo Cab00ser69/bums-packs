@@ -71,10 +71,11 @@ h1{font-size:clamp(46px,7vw,84px)}
 #drinks img{width:72px;height:72px;image-rendering:pixelated}
 #drinks b{display:block;font-weight:400;font-size:25px;line-height:1.15;color:var(--gold)}
 #drinks em{font-style:normal;color:#ffc4dd;display:block;margin-top:3px}
-#pig{background:#ffb5cf;color:var(--ink);margin-top:48px;padding:clamp(22px,3.4vw,42px);display:grid;grid-template-columns:clamp(110px,17vw,190px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;font-size:clamp(20px,2vw,23px)}
-#pig img{width:100%;height:auto;image-rendering:pixelated}
+#pig{background:#ffb5cf;color:var(--ink);margin-top:48px;padding:clamp(22px,3.4vw,42px);display:grid;grid-template-columns:clamp(200px,30vw,350px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;font-size:clamp(20px,2vw,23px)}
+#pig img{display:block;width:100%;height:auto;box-shadow:0 0 0 5px var(--ink)}
 #pig h3{font:400 clamp(28px,3.6vw,42px)/1 Lucky,Lilita,sans-serif;margin-bottom:14px}
 #pig p+p{margin-top:10px}
+#pig .now{margin-top:18px;padding-top:16px;border-top:4px solid #e0709a}
 #door{display:flex;align-items:center;gap:24px;padding-top:44px}
 #door .card{flex:0 0 170px}
 /* Old McBums */
@@ -156,7 +157,7 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
 @media(max-width:700px){
 .intro,.flip .intro{grid-template-columns:minmax(0,1fr);gap:0}.intro>div{padding-bottom:20px}.intro>img,.flip .intro>img{order:1;width:min(58%,230px);margin:auto}
 #go a{padding:7px 13px 11px;font-size:19px}
-#pig{grid-template-columns:1fr}#pig img{width:110px}
+#pig{grid-template-columns:1fr}
 #police .cards{gap:12px 10px}#police .card b{font-size:17px;padding-top:8px}#police .card em{font-size:13.5px;padding-inline:3px}#desk{grid-template-columns:minmax(0,1fr)}#book{padding:20px 14px 16px}#cases{gap:22px 14px}.case{font-size:20px;padding:14px 12px 16px}
 #door{align-items:start;gap:18px}#door .card{flex-basis:132px}
 .cards,#rest .cards{grid-template-columns:repeat(3,1fr);gap:12px}#rest .card b,.card b{font-size:18px;padding-inline:4px}#rest .card em,.card em{font-size:14.5px;padding-inline:4px}.card small{font-size:14.5px}
@@ -197,7 +198,7 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
   </div>
   </div><div class="ledge"></div><div class="w">
   <div id="cats"></div>
-  <p class="game">These ten work here, lovely. For a cat to take home, <a href="/pets">go meet the ones who are looking</a>. In the game, <code>/menu</code> brings you to the cafe.</p>
+  <p class="game">These ten work here, lovely. For a cat to take home, <a href="/pets#barb">go meet the ones who are looking</a>. In the game, <code>/menu</code> brings you to the cafe.</p>
 </div></section>
 <section id="bob" class="star flip"><div class="w">
   <div class="intro">
@@ -210,12 +211,13 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
   </div>
   </div><div class="ledge"></div><div class="w">
   <ul id="drinks"></ul>
-  <article id="pig"><img src="lore/drink-piggy.png" width="16" height="16" alt="A bottle of something very pink"><div>
+  <article id="pig"><img src="lore/piggy-pinker.webp" width="540" height="680" loading="lazy" alt="Bob behind his bar with a pink drink on the counter and hearts in the air"><div>
     <h3>The perfect Piggy Pinker</h3>
     <p>One quiet night a piglin walked out of the Nether portal under the bar. Bob had his back turned, polishing a glass. He heard an oink, and took it for an order.</p>
     <p>So he poured one. The piglin drank it, blinked, and said his very first word. "Delicious."</p>
     <p>He is still a piglin, only wiser. The bar was being rebuilt, so he picked up a beam, and Bob taught him while they worked. First to talk. Then to sell. Then to help people.</p>
     <p>Bob says he only poured a drink. <a href="#barb">Barb</a> knows better.</p>
+    <p class="now">It's on the menu now. For eight minutes you don't burn, you hit a little harder, and piglins think you're family. Brutes don't.</p>
   </div></article>
   <div id="door"></div>
   <p class="game">Thirsty? In the game, <code>/menu</code> brings you to the bar. Every drink is one coin.</p>
@@ -235,7 +237,7 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
 </div></div></section>
 <section id="police" class="star"><div class="w">
   <h2>Bums PD</h2>
-  <p class="lead">Eight officers. One stapler. It's Sally's stapler. Crime in town is very small, and they take it very seriously.</p>
+  <p class="lead">Eight officers. One stapler. It's Sally's stapler. Crime in town is very small, and they take it very seriously. In the game, go upstairs at the station and click the judge's bench.</p>
   <div class="cards"></div>
   <div id="desk"><div><h3>Cases, mostly solved</h3><div id="cases"></div></div><div id="book" class="log"></div></div>
 </div></section>
