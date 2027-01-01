@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS lore</title>
-<meta name="claude:search" content="Lore page of mcbums.net, a friends-only Minecraft server, titled Meet the town. Three big sections come first: Barb the barista with her ten blocky cats on wooden shelves and a diary that opens, Bob the bartender with six potion bottles and the Piggy Pinker story, and Old McBums the farmer with a song you pick the animal for. Then everybody else in town grouped by where they work, as faces that open a little card. Characters, cast page or villager backstories.">
+<meta name="claude:search" content="Lore page of mcbums.net, a friends-only Minecraft server, titled Meet the town. Three big sections come first: Barb the barista with her ten blocky cats on wooden shelves and a diary that opens, Bob the bartender with four potion bottles and the Piggy Pinker story, and Old McBums the farmer with a song you pick the animal for. Then the police, with a station log and six folders of silly small cases that open with a red stamp. Then everybody else in town grouped by where they work, as faces that open a little card. Characters, cast page or villager backstories.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Barb and her ten cats, Bob and his bar, Old McBums and his farm, and everybody else in town.">
 <meta name="robots" content="noindex">
@@ -45,6 +45,7 @@ h1{font-size:clamp(46px,7vw,84px)}
 .flip .intro{grid-template-columns:minmax(200px,290px) minmax(0,1fr)}
 .flip .intro>img{order:-1}
 .ledge{height:18px;background:var(--l);box-shadow:inset 0 5px 0 #ffffff3d,inset 0 -5px 0 #0003}
+.star a{color:inherit}
 .star h3{font-size:clamp(25px,2.8vw,32px);line-height:1.15}
 .big{display:inline-flex;align-items:center;gap:14px;margin-top:22px;background:var(--gold);color:var(--ink);font-size:clamp(23px,2.6vw,29px);line-height:1.1;padding:12px 24px 18px;box-shadow:inset 0 4px 0 var(--pale),inset 0 -7px 0 #d68c28,0 0 0 5px var(--ink);transition:transform .12s}
 .big:hover{transform:translateY(-3px);background:#ffd566}
@@ -65,7 +66,7 @@ h1{font-size:clamp(46px,7vw,84px)}
 /* Bob */
 #bob{background:#55123a}
 #bob .ledge{--l:#14756f}
-#drinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:28px 34px;padding-top:40px}
+#drinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 34px;padding-top:40px}
 #drinks li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}
 #drinks img{width:72px;height:72px;image-rendering:pixelated}
 #drinks b{display:block;font-weight:400;font-size:25px;line-height:1.15;color:var(--gold)}
@@ -84,19 +85,40 @@ h1{font-size:clamp(46px,7vw,84px)}
 #pick{display:flex;flex-wrap:wrap;gap:10px;margin-block:14px 18px}
 #pick button{background:#ffe27a;color:#26400f;padding:8px 18px 13px}
 #pick button:hover,#pick [aria-pressed=true]{background:#fff}
-#verse{font-size:clamp(23px,2.7vw,31px);line-height:1.3;min-height:5.3em;max-width:31em;text-wrap:pretty}
+#verse{font-size:clamp(23px,2.7vw,31px);line-height:1.3;min-height:4em;max-width:31em;text-wrap:pretty}
+/* Bums PD */
+#police{--c:#ffc842;background:repeating-linear-gradient(#ffffff24 0 4px,transparent 4px 74px),linear-gradient(#2a86bd,#174f75);padding-block:clamp(40px,5vw,64px)}
+#police h2{margin-bottom:10px}
+#police .lead{font-size:clamp(21px,2.2vw,25px)}
+#police .cards{grid-template-columns:repeat(8,1fr);gap:14px}
+@media(max-width:1040px){#police .cards{grid-template-columns:repeat(4,1fr)}}
+#police .card b{font-size:21px}
+#desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);margin-top:46px;align-items:start}
+#desk h3{margin-bottom:16px}
+#book{background:var(--cream);color:var(--ink);padding:24px 24px 20px;box-shadow:0 0 0 5px var(--ink)}
+#cases{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+.case{position:relative;background:#f0c566;color:var(--ink);text-align:left;padding:16px 16px 20px;min-height:104px;font-size:23px;line-height:1.12;margin-top:14px;transition:transform .12s;display:flex;align-items:end}
+.case::before{content:"";position:absolute;left:0;bottom:100%;width:46%;height:14px;background:#d9a840}
+.case:hover{transform:translateY(-5px) rotate(-1deg);background:#ffd980}
+.case::after{content:"";position:absolute;right:12px;top:-5px;width:16px;height:30px;background:#8b8b9c;box-shadow:inset 0 0 0 4px #d5d5e2}
+.cat{position:absolute;left:0;right:0;bottom:0;margin:auto;height:88%;width:auto}
+.stamp{display:block;width:max-content;max-width:100%;margin:26px auto 0;border:6px solid #ce2638;color:#ce2638;font:400 32px/1 Lucky,Lilita,sans-serif;padding:12px 14px 4px;text-align:center;transform:rotate(-7deg)}
+dialog.in .stamp{animation:thump .3s .28s cubic-bezier(.3,0,.6,1) both}
+@keyframes thump{from{opacity:0;transform:rotate(-20deg) scale(2.6)}}
 /* everybody else */
 #rest{padding-block:clamp(46px,6vw,76px) 20px}
 #rest>h2{font:400 clamp(34px,4.6vw,54px)/1.05 Lucky,Lilita,sans-serif;color:var(--cream)}
-.place{margin-top:clamp(40px,5vw,60px)}
+.place{margin-top:clamp(34px,4vw,46px)}
 .place h3{font:400 clamp(28px,3.6vw,40px)/1 Lucky,Lilita,sans-serif;color:var(--c)}
 .place>p{margin-top:4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;padding-top:16px}
+#rest .cards{grid-template-columns:repeat(6,1fr);gap:14px}#rest .card b{font-size:20px;padding-top:9px}#rest .card em{font-size:16px;padding-bottom:12px}
+@media(min-width:1000px){#rest .place{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 36px;align-items:start}#rest .place h3{padding-top:18px}#rest .place .cards{grid-column:2;grid-row:1/3}#rest .place{grid-template-rows:auto 1fr}}
 .card{display:flex;flex-direction:column;background:var(--ink);text-align:center;box-shadow:0 0 0 4px var(--ink);transition:transform .12s}
 .card:hover{transform:translateY(-5px);box-shadow:0 0 0 4px var(--c)}
 .face{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:color-mix(in srgb,var(--c) 42%,#33205f)}
-.face img{position:absolute;left:50%;width:100%;transform:translateX(-50%);height:auto}
-.face img.photo{inset:0;width:100%;height:100%;object-fit:cover;transform:none}
+.face img:not(.cat){position:absolute;left:50%;width:100%;transform:translateX(-50%);height:auto}
+.face img.photo:not(.cat){inset:0;width:100%;height:100%;object-fit:cover;transform:none}
 .face i{position:absolute;inset:0;display:grid;place-items:center;font:400 90px/1 Lucky,Lilita;color:#ffffff80;padding-top:14px}
 .card b{font-weight:400;font-size:22px;line-height:1.1;color:var(--c);padding:12px 8px 0}
 .card em{font-style:normal;font-size:17px;line-height:1.15;padding:2px 8px 15px}
@@ -135,8 +157,9 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
 .intro,.flip .intro{grid-template-columns:minmax(0,1fr);gap:0}.intro>div{padding-bottom:20px}.intro>img,.flip .intro>img{order:1;width:min(58%,230px);margin:auto}
 #go a{padding:7px 13px 11px;font-size:19px}
 #pig{grid-template-columns:1fr}#pig img{width:110px}
+#police .cards{gap:12px 10px}#police .card b{font-size:17px;padding-top:8px}#police .card em{font-size:13.5px;padding-inline:3px}#desk{grid-template-columns:minmax(0,1fr)}#book{padding:20px 14px 16px}#cases{gap:22px 14px}.case{font-size:20px;padding:14px 12px 16px}
 #door{align-items:start;gap:18px}#door .card{flex-basis:132px}
-.cards{grid-template-columns:1fr 1fr;gap:14px}.card b{font-size:20px}.card em{font-size:16px}
+.cards,#rest .cards{grid-template-columns:repeat(3,1fr);gap:12px}#rest .card b,.card b{font-size:18px;padding-inline:4px}#rest .card em,.card em{font-size:14.5px;padding-inline:4px}.card small{font-size:14.5px}
 .who{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}.who .face{width:min(60%,220px);margin:auto}.who h3{text-align:center}.hi::before{display:none}
 .log{padding:0 18px 18px}.log dl{column-gap:12px;font-size:19px}.turn{padding:0 18px 18px}
 .page{padding:34px 18px 150px 40px}
@@ -158,7 +181,7 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
 </nav>
 <header id="top" class="w">
   <h1>Meet the town</h1>
-  <p>Who are you looking for?</p>
+  <p>These folks live in our town. In the game you can walk right up and say hi.</p>
   <div id="go"></div>
 </header>
 <main>
@@ -167,7 +190,7 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
     <div>
       <h2>Barb and her cats</h2>
       <p>Barb runs the Cat Cafe. She makes the coffee. Ten cats make the rules.</p>
-      <p>She is sweet to everybody, and a tiny bit sweeter to the bartender across town.</p>
+      <p>She is sweet to everybody, and a tiny bit sweeter to <a href="#bob">the bartender across town</a>.</p>
       <button class="big" id="read" aria-haspopup="dialog">Read Barb's diary</button>
     </div>
     <img src="lore/barb.webp?2" width="313" height="640" alt="Barb the Barista, with red hair in a bun, gold glasses, an orange apron and a coffee cup with a cat on it">
@@ -192,7 +215,7 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
     <p>One quiet night a piglin walked out of the Nether portal under the bar. Bob had his back turned, polishing a glass. He heard an oink, and took it for an order.</p>
     <p>So he poured one. The piglin drank it, blinked, and said his very first word. "Delicious."</p>
     <p>He is still a piglin, only wiser. The bar was being rebuilt, so he picked up a beam, and Bob taught him while they worked. First to talk. Then to sell. Then to help people.</p>
-    <p>Bob says he only poured a drink. Barb knows better.</p>
+    <p>Bob says he only poured a drink. <a href="#barb">Barb</a> knows better.</p>
   </div></article>
   <div id="door"></div>
   <p class="game">Thirsty? In the game, <code>/menu</code> brings you to the bar. Every drink is one coin.</p>
@@ -207,35 +230,45 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
     <img src="lore/mcbums.webp" width="313" height="640" alt="Old McBums, with a white beard, a straw hat, blue overalls and a big carrot">
   </div>
   </div><div class="ledge"></div><div class="field"><div class="w">
-  <div id="song"><h3>And on that farm he had a...</h3><div id="pick"></div><p id="verse" role="status">He's been waiting all day for somebody to ask.</p></div>
+  <div id="song"><h3>Pick an animal, and he sings</h3><div id="pick"></div><p id="verse" role="status"></p></div>
   <p class="game">The farm is below the Palace. <code>/menu</code> has his farm stand, and <code>/farm</code> is the field for everybody.</p>
 </div></div></section>
+<section id="police" class="star"><div class="w">
+  <h2>Bums PD</h2>
+  <p class="lead">Eight officers. One stapler. It's Sally's stapler. Crime in town is very small, and they take it very seriously.</p>
+  <div class="cards"></div>
+  <div id="desk"><div><h3>Cases, mostly solved</h3><div id="cases"></div></div><div id="book" class="log"></div></div>
+</div></section>
 <section id="rest" class="w"><h2>And everybody else</h2><p>Tap a face. Sally the Secretary wrote a little something about each of them.</p></section>
 <section id="tales" class="w place"><h3>Know a better story?</h3><p>Type <b style="font-weight:400;color:var(--gold)">/tales</b> in the game and tell us one about anybody in town. True, or nearly.</p><dl></dl></section>
 <noscript><p class="w">The rest of the town needs JavaScript to come out.</p></noscript>
 </main>
 <footer>That's everybody. Oh, and you. You live here too.</footer>
 <dialog id="card" aria-labelledby="who"></dialog>
+<dialog id="file" aria-labelledby="title"></dialog>
 <dialog id="diary" aria-label="Barb's diary"></dialog>
-<script src="lore-data.js?fbf3f4a9"></script>
+<script src="lore-data.js?0c235167"></script>
 <script>
 {
 const $=s=>document.querySelector(s), add=(s,h)=>$(s).insertAdjacentHTML('beforeend',h);
 /* how far down each head starts in its 640 px picture, so every face lands in the frame */
-const HEAD={evan:93,mason:41,wade:109,paul:106,peter:102,pierce:106,poppy:128,chester:47,biologist:62,edward:2,sally:82,mario:99,juniper:65,fiona:127,charles:106,egbert:110,magnus:94,ben:62,marigold:79,marley:38,bart:106,maurice:62,sue:96,darryl:95,barry:150,kaydence:81,betty:92,hattie:128,drbum:33,morgan:62,pat:106};
+const HEAD={evan:93,mason:41,wade:109,paul:106,peter:102,pierce:106,poppy:128,chester:47,biologist:62,edward:2,sally:82,mcbums:106,mario:99,juniper:65,fiona:127,charles:106,egbert:110,magnus:94,ben:62,marigold:79,marley:38,bart:106,maurice:62,sue:96,darryl:95,barry:150,kaydence:81,betty:92,hattie:128,drbum:33,morgan:62,pat:106};
 const PHOTO=['gubbins','pip','wizbum','finley','pedro','evil-pedro','barnaby','jojo','polly','mo','bonkers','pickles'];
 const person=(p,where,color)=>({id:p[0],name:p[1],known:p[2],says:p[3],note:p[4],log:p[5],where,color});
-const all=[...BOBS.map(p=>person(p,"Bob's Bar",'#ffc4dd')),...PLACES.flatMap(([,t,c,,l])=>l.map(p=>person(p,t,c)))];
+const all=[...BOBS.map(p=>person(p,"Bob's Bar",'#ffc4dd')),...POLICE.map(p=>person(p,'Bums PD','#7dc0ff')),...PLACES.flatMap(([,t,c,,l])=>l.map(p=>person(p,t,c)))];
 const face=(id,lazy)=>`<span class="face">${id==='randy'?'<i>?</i>':`<img ${PHOTO.includes(id)?'class="photo" width="480" height="480"':`width="313" height="640" style="top:${8-HEAD[id]/313*100}%"`} src="lore/${id}.webp${id==='marigold'?'?2':''}"${lazy?' loading="lazy"':''} alt="">`}</span>`;
 const split=n=>{const m=n.match(/^(.+?),? (the .+|Keeper .+|Life .+)$/);return m?[m[1],m[2]]:[n,n==='Popcorn Polly'?'the gossip':'no name given']};
 const cards=l=>l.map(p=>{const[a,b]=split(p[1]);return `<button class="card" data-id="${p[0]}" aria-haspopup="dialog">${face(p[0],1)}<b>${a}</b><em>${b}</em>${p[5]?'<small>has a notebook</small>':''}</button>`}).join('');
 
 /* ---- the page ---- */
-add('#go',[['barb',"Barb and her cats",'#ffb57a'],['bob','Bob and his bar','#ff9fd0'],['mcbums','Old McBums','#a9dd7c'],...PLACES].map(([id,t,c])=>`<a href="#${id}" style="--c:${c}">${t}</a>`).join(''));
+add('#go',[['barb',"Barb and her cats",'#ffb57a'],['bob','Bob and his bar','#ff9fd0'],['mcbums','Old McBums','#a9dd7c'],['police','Bums PD','#7dc0ff'],['rest','Everybody else','#d9a3ff']].map(([id,t,c])=>`<a href="#${id}" style="--c:${c}">${t}</a>`).join(''));
 add('#cats',CATS.map(([t,l])=>`<div><ul class="sit">${l.map(n=>`<li><img src="lore/cat-${n.toLowerCase()}.webp" height="300" loading="lazy" alt=""></li>`).join('')}</ul><div class="plank">${l.map(n=>`<span>${n}</span>`).join('')}</div><p>${t}</p></div>`).join(''));
 add('#drinks',DRINKS.map(([n,i,how,does])=>`<li><img src="lore/drink-${i}.png" width="16" height="16" alt=""><div><b>${n}</b>${how}<em>${does}</em></div></li>`).join(''));
 $('#door').style.setProperty('--c','#ffc4dd');
-add('#door',cards(BOBS)+"<p>Bob's used to be a place to put your boots out after the Nether. Then he had dinner somewhere very fancy, and came home with a plan and a napkin full of notes. Tap Magnus to read them.</p>");
+add('#door',cards(BOBS)+"<p>Magnus brings the drinks. Bob hired him after one dinner at a very fancy restaurant. Tap Magnus to read what Bob wrote down that night.</p>");
+const book=([t,l])=>`<h4>${t}</h4><dl>${l.map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl>`;
+add('#police .cards',cards(POLICE)); add('#book',book(POLICE_LOG));
+add('#cases',CASES.map(([id,t])=>`<button class="case" data-case="${id}" aria-haspopup="dialog">${t}</button>`).join(''));
 add('#rest',PLACES.map(([id,t,c,line,l])=>`<section class="place" id="${id}" style="--c:${c}"><h3>${t}</h3><p>${line}</p><div class="cards">${cards(l)}</div></section>`).join(''));
 if(TALES.length)for(const t of TALES)t.forEach((x,i)=>{const e=document.createElement(i?'dd':'dt');e.textContent=x;$('#tales dl').append(e)});
 
@@ -243,13 +276,14 @@ if(TALES.length)for(const t of TALES)t.forEach((x,i)=>{const e=document.createEl
 add('#pick',SONG.map(([a])=>`<button aria-pressed="false">${a[0].toUpperCase()+a.slice(1)}</button>`).join(''));
 document.querySelectorAll('#pick button').forEach((b,i,l)=>b.onclick=()=>{const[a,n]=SONG[i];l.forEach(x=>x.ariaPressed=x===b);
   $('#verse').textContent=`And on that farm he had a ${a}, E-I-E-I-OH! With a ${n} ${n} here, and a ${n} ${n} there, here a ${n}, there a ${n}... Everybody! No? Just me? Alright.`});
+document.querySelector('#pick button').click();
 
 /* ---- a window that opens over the page ---- */
 function open(d){if(!d.open){d.from=document.activeElement;d.showModal();document.documentElement.style.overflow='hidden'} d.scrollTop=0}
 for(const d of document.querySelectorAll('dialog')){
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.tab button'))d.close()});
   d.addEventListener('close',()=>{document.documentElement.style.overflow='';history.replaceState(null,'',location.pathname);
-    const c=d.id==='card'?$(`[data-id="${all[at].id}"]`):$('#read');c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'})});
+    const c=d.id==='card'?$(`[data-id="${all[at].id}"]`):d.id==='file'?$(`[data-case="${CASES[num][0]}"]`):$('#read');c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'})});
   d.addEventListener('keydown',e=>{const b=d.querySelectorAll('.turn button')[e.key==='ArrowRight'?1:e.key==='ArrowLeft'?0:9];if(b){b.click()}});
 }
 const turn=(d,f)=>d.querySelectorAll('.turn button').forEach((b,i)=>b.onclick=()=>{f(i?1:-1);const n=d.querySelectorAll('.turn button');(n[i].disabled?n[1-i]:n[i]).focus()});
@@ -262,11 +296,25 @@ function show(i){
   d.innerHTML=`<div class="tab"><span>${p.where}</span><button aria-label="Close">X</button></div>
   <div class="who">${face(p.id)}<div><h3 id="who">${p.name}</h3><p class="hi">"${p.says}"</p><dl>
   <dt>${egg?'egg':'Known for'}</dt><dd>${p.known}</dd><dt>${egg?'egg':'Sally says'}</dt><dd>${p.note}</dd></dl></div></div>
-  ${p.log?`<div class="log"><h4>${p.log[0]}</h4><dl>${p.log[1].map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl></div>`:''}
+  ${p.log?`<div class="log">${book(p.log)}</div>`:''}
   <div class="turn"><button>Back</button><button>Who's next?</button></div>`;
   turn(d,n=>show(at+n)); open(d); history.replaceState(null,'','#'+p.id);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(all.findIndex(p=>p.id===b.dataset.id))});
+
+/* ---- one case ---- */
+let num=0;
+function look(i){
+  num=(i+CASES.length)%CASES.length; const d=$('#file'), [id,t,pic,by,what,clues,end,stamp]=CASES[num];
+  d.style.setProperty('--c','#ffc842');
+  d.innerHTML=`<div class="tab"><span>Bums PD, case ${num+1} of ${CASES.length}</span><button aria-label="Close the case">X</button></div>
+  <div class="who"><div>${pic.startsWith('cat-')?`<span class="face"><img class="cat" src="lore/${pic}.webp" height="300" alt=""></span>`:face(pic)}<span class="stamp">${stamp}</span></div><div><h3 id="title">${t}</h3><dl>
+  <dt>Who told us</dt><dd>${by}</dd><dt>What happened</dt><dd>${what}</dd><dt>Clues</dt><dd>${clues}</dd><dt>How it ended</dt><dd>${end}</dd></dl></div></div>
+  <div class="turn"><button>Back</button><button>Next case</button></div>`;
+  d.classList.remove('in'); void d.offsetWidth; d.classList.add('in');
+  turn(d,n=>look(num+n)); open(d); history.replaceState(null,'','#case-'+id);
+}
+document.querySelectorAll('.case').forEach((b,i)=>b.onclick=()=>look(i));
 
 /* ---- the diary ---- */
 let day=0;
@@ -280,7 +328,7 @@ function read(i){
 $('#read').onclick=()=>read(0);
 
 /* ---- mcbums.net/lore#somebody ---- */
-const go=()=>{const h=location.hash.slice(1).toLowerCase(), i=all.findIndex(p=>p.id===h);if(i>=0)show(i);else if(h==='diary')read(0);else if(h)document.getElementById(h)?.scrollIntoView({behavior:'instant'})};
+const go=()=>{const h=location.hash.slice(1).toLowerCase(), i=all.findIndex(p=>p.id===h);if(i>=0)show(i);else if(h==='diary')read(0);else if(CASES.some(c=>'case-'+c[0]===h))look(CASES.findIndex(c=>'case-'+c[0]===h));else if(h)document.getElementById(h)?.scrollIntoView({behavior:'instant'})};
 addEventListener('hashchange',go); go(); document.fonts.ready.then(()=>{if(scrollY&&!document.querySelector('dialog[open]'))go()});
 }
 </script>

@@ -22,12 +22,10 @@ const DIARY = [
   ['Monday again', ['Magnus says Bob drinks his coffee black. He always has.', 'He has ordered a latte here every single day.', "Made a heart in today's. Didn't say it was a cat."], 'toffee'],
 ];
 
-/* Six of Bob's drinks: [name, picture, how it happened, what it does in the game] */
+/* A few of Bob's drinks: [name, picture, how it happened, what it does in the game] */
 const DRINKS = [
   ['Aurora Fizz', 'aurora', 'Left a glass out under the northern lights. Forgot about it.', 'You see in the dark, and glow a little.'],
   ['Cloud Nine Cooler', 'cloud', "Sneezed while pouring. It still hasn't come down.", 'You jump high and land softly.'],
-  ['Panda Punch', 'panda', 'Meant to make a sleepy panda some tea.', 'You run like that panda did.'],
-  ["Mermaid's Kiss", 'mermaid', 'Dropped the recipe in the fountain. Followed it anyway.', 'You breathe underwater.'],
   ['Wobbly Wizard', 'wizard', 'Shook it on the wobbly table. Fixed the table. Guests asked for it back.', 'You wobble, then you get lucky.'],
   ['Netherlight Negroni', 'nether', 'Somebody came up the stairs on fire. This was the nearest glass.', "You don't burn."],
 ];
@@ -49,6 +47,35 @@ const BOBS = [
       ["9:01", "Keep the old stools. Those are my people."],
       ["9:05", "They want the swan back."],
     ]]],
+];
+
+/* Bums PD, with a section of their own. The police station in the game tells the same cases, so change both. */
+const POLICE = [
+    ["sally", "Sally the Secretary", "Knowing where the spare keys are.", "I'm not saying where.", "I wrote this one myself. It is very good."],
+    ["charles", "Charles the Chief", "Blowing the whistle to see if it still works.", "It still works.", "I run the station. Charles runs out of coffee."],
+    ["pierce", "Pierce the Patrol Officer", "One donut. Then a second donut, as backup.", "It was resisting.", "Never leaves a donut behind, or an officer. In that order."],
+    ["paul", "Paul the Patrol Officer", "Keeping a receipt for the cabinet the receipts are in.", "I have a receipt for that.", "Our sign says we are hiring. There is no job. The sign was in the stationery budget."],
+    ["pat", "Pat the Patrol Officer", "Carrying a clipboard with nothing on it.", "I brought a clipboard. There's nothing on it.", "I've checked. It's a very clean clipboard."],
+    ["darryl", "Darryl the Detective", "Losing a magnifying glass for three weeks.", "I looked everywhere. With the magnifying glass.", "Case solved. He wants it on his badge."],
+    ["evan", "Evan the Evidence Specialist", "Letting somebody eat the evidence.", "In my defense, it was a cake.", "We have no leads and one very full detective."],
+    ["barry", "Barry the Bailiff", "Haunting the courthouse.", "ORDER!", "It isn't haunted. It's Barry, practicing. Also, people keep asking him for fries."],
+];
+const POLICE_LOG = ["The station log", [
+  ["8:00", "Station open. Charles blew the whistle. It still works."],
+  ["10:40", "Darryl lost his magnifying glass. He is looking into it. Without one, so it's slow."],
+  ["11:30", "A chicken turned herself in. Would not say what for."],
+  ["1:00", "Paul parked badly. Gave himself a ticket. Paid it. Kept the receipt."],
+  ["4:00", "Barry practiced shouting ORDER. Somebody brought him fries."],
+  ["6:00", "Closed. Left the back door open and a sandwich out, for Randy."],
+]];
+/* [address, title, whose face is on it, who told us, what happened, clues, how it ended, the stamp] */
+const CASES = [
+  ["donut", "The missing donut", "pierce", "Pierce.", "One donut left the box and never came back.", "Crumbs on the report. Sugar on the pen.", "Pierce looked into it for two days, then arrested himself. He let himself off with a warning.", "CRUMBS"],
+  ["sunny-spot", "The sunny spot robbery", "cat-ginger", "Waffles, by staring.", "Somebody took the sunny spot at the Cat Cafe. It was still warm.", "Ginger. In the sunny spot.", "We questioned Ginger for an hour. Ginger was asleep for all of it. So was Paul.", "NAPPED"],
+  ["cake", "The evidence cake", "evan", "Evan, with his mouth full.", "We had a cake in the evidence locker. Now we have a plate.", "Eight forks. There are eight of us.", "Nobody saw anything. Everybody would like the recipe.", "DELICIOUS"],
+  ["rooster", "The rooster against Old McBums", "mcbums", "The rooster.", "Loud singing before sunrise. The rooster says that's his job.", "E-I-E-I-OH. We heard it from the station.", "They do a duet now. We get more complaints than before.", "LOUD"],
+  ["hat", "The hat that bit the law book", "edward", "The law book. It's missing a corner.", "Edward's hat got hungry during a court case.", "Teeth marks. Very pointy ones.", "It ate the page about hats, so now there is no law about it.", "BITES"],
+  ["sandwich", "Sally's sandwich", "randy", "Sally. Twice.", "A sandwich was on the desk. Then a raccoon was on the desk.", "Tiny wet hands on everything.", "Randy said sorry by bringing a sandwich. It was Charles's sandwich.", "AT LARGE"],
 ];
 
 /* Everybody else, by where you find them: [address, title, color, one line, people]
@@ -92,16 +119,6 @@ const PLACES = [
     ["wizbum", "Wizbum the Genie", "Granting wishes much louder than requested.", "Sorry, I was napping in the spout.", "I wished for a lighter filing cabinet. It is on the ceiling now."],
     ["gubbins", "Gubbins the Goblin", "Coming in to report a theft, then remembering it was him.", "Nothing's rubbish. It's just waiting for the right weirdo.", "He sells left shoes. I have forty left mittens. We start a business on Monday."],
     ["drbum", "Dr Bum, the Soda Doctor", "Prescribing root beer for a broken arm, a broken fence and a Tuesday.", "All three are feeling better.", "I went in with a cough. I came out with a cherry on my head. The cough is gone."],
-  ]],
-  ["police", "Bums PD", "#7dc0ff", "Eight officers. One stapler. It is Sally's stapler.", [
-    ["sally", "Sally the Secretary", "Knowing where the spare keys are.", "I'm not saying where.", "I wrote this one myself. It is very good."],
-    ["charles", "Charles the Chief", "Blowing the whistle to see if it still works.", "It still works.", "I run the station. Charles runs out of coffee."],
-    ["pierce", "Pierce the Patrol Officer", "One donut. Then a second donut, as backup.", "It was resisting.", "Never leaves a donut behind, or an officer. In that order."],
-    ["paul", "Paul the Patrol Officer", "Keeping a receipt for the cabinet the receipts are in.", "I have a receipt for that.", "Our sign says we are hiring. There is no job. The sign was in the stationery budget."],
-    ["pat", "Pat the Patrol Officer", "Carrying a clipboard with nothing on it.", "I brought a clipboard. There's nothing on it.", "I've checked. It's a very clean clipboard."],
-    ["darryl", "Darryl the Detective", "Losing a magnifying glass for three weeks.", "I looked everywhere. With the magnifying glass.", "Case solved. He wants it on his badge."],
-    ["evan", "Evan the Evidence Specialist", "Letting somebody eat the evidence.", "In my defense, it was a cake.", "We have no leads and one very full detective."],
-    ["barry", "Barry the Bailiff", "Haunting the courthouse.", "ORDER!", "It isn't haunted. It's Barry, practicing. Also, people keep asking him for fries."],
   ]],
   ["aquarium", "The Aquarium", "#54e5d0", "Six marine biologists. Two of their hats look back at you.", [
     ["morgan", "Morgan the Marine Biologist", "Staring at a very normal block for two weeks.", "It could be an octopus. They do that.", "It was a block. She says that is exactly what an octopus would want."],
