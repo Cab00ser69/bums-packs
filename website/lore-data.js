@@ -1,6 +1,6 @@
 /* The words on https://mcbums.net/lore. One line per villager; change any of them here.
    [picture and link, name, what they're in for, what they say about it, Sally's note, the stamp]
-   A drawer may end with a logbook: [title, [[time, what happened], ...]]. Pedro has one.
+   A drawer may end with a logbook: [title, [[time, what happened], ...]]. Pedro has one, and so does Bob.
    TALES are the ones friends told in the game (/tales) and staff said yes to: [who it's about, the words]. Only from the game's own list
    (/bums admin tales), never with a player's name, and out again when its writer takes it back.
    This repository is public: no players' names, no private stories, no surprises nobody has opened yet. */
@@ -10,8 +10,19 @@ const DRAWERS = [
     ['barb', 'Barb the Barista', 'Training cats to save Bob a seat.', 'Absolutely no idea who taught them that.', 'The cats signed a statement. It is one paw print and most of a cookie.', 'IN LOVE'],
     ['bart', 'Bart the Bartender', 'Being thrown out of a complaint, then walking back like it was his idea.', 'The floor and I had an understanding.', "He named a drink Barb's Last Word. She has had several more since.", 'DRAMATIC'],
     ['ben', 'Ben the Barback', 'Pickles. All of them.', 'I just wanted to see how long this would go on.', 'He confesses most mornings. Bart tells him to stop covering for Bob.', 'GUILTY'],
-    ['magnus', "Magnus the Maitre d'", 'Making a whole room sit up straighter.', 'Ben carries the ice. I carry the room.', 'Ben asked him for advice. Magnus said: be taller. Ben is still working on it.', 'TALL'],
-  ]],
+    ['magnus', "Magnus the Maitre d'", 'Making a whole room sit up straighter.', 'Ben carries the ice. I carry the room.', "The ad asked for one may true dee. Ben applied too. He thought it was a sandwich. Sit down at Bob's in town and ask Magnus for the whole story.", 'TALL'],
+  ], ["Bob's notes from the fancy French restaurant", [
+    ['7:00', 'Nobody in here is on fire. Strange place.'],
+    ['7:02', 'Somebody in gloves said good evening. To ME. Find out what that is.'],
+    ['7:03', "It is a maitre d'. I need one."],
+    ['7:15', 'Three forks. Used all three, to be polite.'],
+    ['7:20', 'The napkin is a swan. Not wiping my hands on a swan. Writing on it.'],
+    ['7:40', 'Ate a snail. Told it merci.'],
+    ['8:30', 'Dessert was on fire. ON PURPOSE. The Nether crowd would love this.'],
+    ['9:00', 'To do: candles. Swans. Somebody with an accent on his job.'],
+    ['9:01', 'Keep the old stools. Those are my people.'],
+    ['9:05', 'They want the swan back.'],
+  ]]],
   ['Bums PD', '#7dc0ff', 'Eight officers. One stapler. It is my stapler.', [
     ['sally', 'Sally the Secretary', 'Knowing where the spare keys are.', "I'm not saying where.", 'I wrote this file myself. It is very good.', 'PERFECT'],
     ['charles', 'Charles the Chief', 'Blowing the whistle to see if it still works.', 'It still works.', 'I run the station. Charles runs out of coffee.', 'LOUD'],
