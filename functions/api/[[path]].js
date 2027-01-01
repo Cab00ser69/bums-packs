@@ -335,7 +335,7 @@ const GAME = {
       FROM people p ORDER BY p.role, p.name`).bind(day(week), week).all()).results;
     return { ok: true, people: rows.map(r => ({ name: r.name, week: { days: r.dw, stars: r.sw, comments: r.cw, ideas: r.iw }, ever: { days: r.de, stars: r.se, comments: r.ce, ideas: r.ie } })) };
   },
-  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), says how big it is ("size: s"), recommends it ("pick: why", or "pick: no"), rewrites its words ("words: ..."), puts it on its shelf once it's live ("shelf: game | /doodle | 960"), or reads the whole board
+  // from the server's console, where a Claude writes an idea down, comments, moves one along ("to: testing"), says how big it is ("size: s"), recommends it ("pick: why", or "pick: no"), rewrites its words or its name ("words: ...", "name: ..."), puts it on its shelf once it's live ("shelf: game | /doodle | 960"), or reads the whole board
   async add(db, m, now) {
     const once = await db.prepare("INSERT INTO facts (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING value").bind(`add:${words(m.id, 60, "The id")}`, m.at).first();
     if (!once) return { ok: true, old: true };
@@ -360,10 +360,10 @@ const GAME = {
       return { ok: true };
     }
     // only what no person wrote: nobody's own words change behind their back
-    const fresh = /^words: ([^]+)$/.exec(said)?.[1];
+    const [, what, fresh] = /^(words|name): ([^]+)$/.exec(said) || [];
     if (fresh) {
       if (r.by_name !== "Claude") throw new No(403, "Those are somebody's own words.");
-      await db.prepare("UPDATE ideas SET words = ?, changed = ? WHERE id = ?").bind(words(fresh, LONG, "The idea"), now, r.id).run();
+      await db.prepare(`UPDATE ideas SET ${what === "name" ? "title" : "words"} = ?, changed = ? WHERE id = ?`).bind(what === "name" ? words(fresh, 80, "The name") : words(fresh, LONG, "The idea"), now, r.id).run();
       return { ok: true };
     }
     // a card that went live: its shelf, how to try it and its pull requests, in one line
