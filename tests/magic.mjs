@@ -131,6 +131,8 @@ try {
   const gone = await game({ kind: "add", id: "fin-2", asker: "Claude", title: "Went live", why: "Soon" });
   ok("a card that went live gets its shelf", (await tell2(gone.id, "shelf: town")).ok && (await get("Went live")).stage === "live" && (await wall("Went live")).area === "town" && (await tell2(gone.id, "shelf: pet | Pet it | 9")).ok && (await wall("Went live")).refs === "9" && (await get("Went live")).notes.length === 1);
   ok("no such shelf, no odd numbers, no game", (await Promise.all([tell2(gone.id, "shelf: moon"), tell2(gone.id, "shelf: pet | x | <b>"), tell2(gone.id, "shelf: pet | x | 1 | 2"), tell2(climb, "shelf: game")])).every(r => r.status === 400) && (await game({ ...fin, id: "fin-3", title: "Nope", why: "x | shelf: moon" })).status === 400 && !await wall("Nope"));
+  const pig = (await game({ kind: "add", id: "bob-1", asker: "Claude", title: "A clever pig", why: "Gold vest. 👉 /pig 1 📸 idea-carnival-light 📸 idea-carnival-gates 📍 bobs" })).id;
+  ok("a yes works in Bob's corner too", (await web("yes", { id: pig }, hal)).status === 403 && idea(await web("yes", { id: pig }, bea), "A clever pig").stage === "talk");
   ok("an admin can take one off", !idea(await web("gone", { id: first.id }, ann), "From the console"));
 
   const use = (await game({ kind: "counts" })).people, annUse = use.find(p => p.name === "Ann");
@@ -156,6 +158,8 @@ try {
       ok(`${size}: a hello the first time`, await p.locator("#hello h2", { hasText: "Hi Ann" }).count() === 1);
       const pk = p.locator("#picks .n", { hasText: `Pick ${size}` }); ok(`${size}: picks come first`, await p.evaluate(() => document.querySelector("#picks").compareDocumentPosition(document.querySelector("#road")) & 4) > 0);
       await pk.locator("[data-do=yes]").click(); await pk.locator("[aria-pressed=true]", { hasText: "You said yes" }).waitFor(); await pk.locator("[data-k=change]").click(); await d.waitFor(); ok(`${size}: change it leads to the box`, await p.evaluate(() => document.activeElement.tagName === "TEXTAREA")); await p.keyboard.press("Escape");
+      const bc = p.locator("#bobs .n"); ok(`${size}: Bob's corner has the pictures and the command`, await bc.count() === 1 && await bc.locator(".mock img").count() === 2 && await bc.locator("code").textContent() === "/pig 1" && !/📍|📸/.test(await p.textContent("main")) && await p.locator("#ideas .n, #turn li", { hasText: "clever pig" }).count() === 0);
+      await bc.locator("[data-do=mine]").click(); await bc.locator("[data-do=mine][aria-pressed=true]", { hasText: "yours" }).waitFor(); await bc.getByText("🙋 Ann").waitFor(); await wide("Bob's corner"); if (process.env.SHOTS) await p.locator("#bobs").screenshot({ path: `${process.env.SHOTS}/${size}-bobs.png` }); await bc.locator("[data-do=mine]").click(); await bc.locator("[data-do=mine][aria-pressed=false]").waitFor();
       await p.click("[data-do=hi]"); await p.reload(); await p.waitForSelector("#road"); ok(`${size}: the hello stays away after that`, await p.locator("#hello").count() === 0);
       await p.click("[data-do=add][data-k=idea]"); await p.fill("#idea-title", pond); await p.fill("#idea-words", "Ducks <img src=x onerror=alert(1)>"); await p.selectOption("#idea-size", "s"); await p.click("[data-form=add] .go");
       await d.locator("h2", { hasText: pond }).waitFor(); await star.click(); await d.locator("[data-do=star][aria-pressed=true]").waitFor();
@@ -164,7 +168,7 @@ try {
       await d.locator("[data-to=talk]").click(); await d.locator("[data-to=making]", { hasText: "Start early" }).click(); await d.locator("[data-to=making]", { hasText: "Really" }).waitFor(); await d.locator("[data-do=hold]").click(); await d.getByText("Ann said wait").waitFor();
       await wide("dialog"); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${size}-one.png` });
       await d.locator("[data-do=edit]").click(); await d.locator("#edit-title").fill(`Big pond ${size}`); await d.locator("[data-form=edit] .go").click(); await d.locator("h2", { hasText: `Big pond ${size}` }).waitFor();
-      ok(`${size}: words stay words`, await p.locator("main img:not(.shots img), dialog img").count() === 0);
+      ok(`${size}: words stay words`, await p.locator("main img:not(.shots img, .mock img), dialog img").count() === 0);
       await p.keyboard.press("Escape"); await p.waitForFunction(() => !document.querySelector("dialog[open]"));
       const play = p.locator("#games .n", { hasText: "Climbing" }); await play.locator("[data-k=keep]").click(); await play.locator("[data-k=polish]").click(); await play.locator("[data-k=polish][aria-pressed=true]").waitFor(); ok(`${size}: one vote`, await play.locator("[aria-pressed=true]").count() === 1);
       const found = p.locator("#wall .n"); await p.fill("#dq", "quack nothing"); await p.waitForFunction(() => !document.querySelector("#wall .n")); await p.fill("#dq", "DUCK #12"); await found.waitFor(); ok(`${size}: search finds the duck and keeps its place`, await found.count() === 1 && await p.evaluate(() => document.activeElement.id === "dq"));
