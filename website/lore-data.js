@@ -22,12 +22,10 @@ const DIARY = [
   ['Monday again', ['Magnus says Bob drinks his coffee black. He always has.', 'He has ordered a latte here every single day.', "Made a heart in today's. Didn't say it was a cat."], 'toffee'],
 ];
 
-/* Six of Bob's drinks: [name, picture, how it happened, what it does in the game] */
+/* A few of Bob's drinks: [name, picture, how it happened, what it does in the game] */
 const DRINKS = [
   ['Aurora Fizz', 'aurora', 'Left a glass out under the northern lights. Forgot about it.', 'You see in the dark, and glow a little.'],
   ['Cloud Nine Cooler', 'cloud', "Sneezed while pouring. It still hasn't come down.", 'You jump high and land softly.'],
-  ['Panda Punch', 'panda', 'Meant to make a sleepy panda some tea.', 'You run like that panda did.'],
-  ["Mermaid's Kiss", 'mermaid', 'Dropped the recipe in the fountain. Followed it anyway.', 'You breathe underwater.'],
   ['Wobbly Wizard', 'wizard', 'Shook it on the wobbly table. Fixed the table. Guests asked for it back.', 'You wobble, then you get lucky.'],
   ['Netherlight Negroni', 'nether', 'Somebody came up the stairs on fire. This was the nearest glass.', "You don't burn."],
 ];
@@ -64,13 +62,10 @@ const POLICE = [
 ];
 const POLICE_LOG = ["The station log", [
   ["8:00", "Station open. Charles blew the whistle. It still works."],
-  ["9:15", "Pat checked on the fountain. Still there."],
   ["10:40", "Darryl lost his magnifying glass. He is looking into it. Without one, so it's slow."],
   ["11:30", "A chicken turned herself in. Would not say what for."],
   ["1:00", "Paul parked badly. Gave himself a ticket. Paid it. Kept the receipt."],
-  ["2:20", "Somebody waved at Pierce. He waved back. Best part of the shift."],
   ["4:00", "Barry practiced shouting ORDER. Somebody brought him fries."],
-  ["5:10", "Quiet. Too quiet. It was Evan's turn to hide, and nobody was looking."],
   ["6:00", "Closed. Left the back door open and a sandwich out, for Randy."],
 ]];
 /* [address, title, whose face is on it, who told us, what happened, clues, how it ended, the stamp] */

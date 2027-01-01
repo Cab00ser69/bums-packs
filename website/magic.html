@@ -53,7 +53,7 @@ button[aria-pressed=true]{background:var(--fire);color:#1c1b3a}
 .t{padding:2px 9px;border-radius:4px;font-weight:800;background:light-dark(#ffffffb8,#0000004d)}
 .t.new{background:#1c1b3a;color:#ffe15a}.t.shh{background:#ff8fd8;color:#1c1b3a}.t.ok{background:#7ee29b;color:#10231a}.t.wait{background:#ffd76a;color:#1c1b3a}
 .n .why{padding:8px 12px;border-radius:6px;background:light-dark(#ffffff8c,#0000003d);font-size:15px}
-.two{margin-top:2px}.two button{flex:1 1 130px;color:inherit;background:light-dark(#ffffffd9,#00000059)}.two button[aria-pressed=true]{background:#1c1b3a;color:#ffe15a}
+.two{margin-top:2px}.two .wide{flex-basis:100%}.two button{flex:1 1 130px;color:inherit;background:light-dark(#ffffffd9,#00000059)}.two button[aria-pressed=true]{background:#1c1b3a;color:#ffe15a}
 #hello .bar button:not(.go){background:light-dark(#fff,#6b2a4d)}
 .dt{font-size:14px;font-weight:700;white-space:nowrap;opacity:.8}
 /* the roadmap */
@@ -100,7 +100,7 @@ label{display:grid;gap:4px;font-weight:800}
 textarea,input[type=text],input[type=search],select{width:100%;font:inherit;font-weight:400;color:var(--ink);background:light-dark(#fff,#0c0e22);border:2px solid light-dark(#8583a8,#6a6da8);border-radius:6px;padding:9px 12px;min-height:46px}
 textarea{min-height:84px;resize:vertical}
 ::placeholder{color:var(--soft);opacity:1}
-.new{background:light-dark(#fff,#1f2348);border-radius:8px;padding:18px;margin-top:18px;max-width:760px}
+form.new{background:light-dark(#fff,#1f2348);border-radius:8px;padding:18px;margin-top:18px;max-width:760px}
 .find{max-width:480px;margin-top:18px}
 .onphone{display:none}
 .how1{font-size:15px;font-weight:600}
@@ -112,7 +112,7 @@ textarea{min-height:84px;resize:vertical}
 #door{background:var(--bg);color:var(--ink);border-radius:10px;padding:22px 24px 26px;margin:18px 0 40px;max-width:460px;display:grid;gap:14px;justify-items:start}
 #door form{width:100%}
 #door input{font-size:24px;font-weight:800;text-transform:uppercase}
-code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ffe15a;padding:2px 8px;border-radius:4px}
+code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ffe15a;padding:2px 8px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .oops{background:#a3204a;color:#fff;padding:8px 14px;border-radius:6px;font-weight:700}
 #say{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);background:#1c1b3a;color:#ffe15a;font-weight:800;padding:10px 20px;border-radius:6px;transition:transform .18s;z-index:9;width:max-content;max-width:92vw;visibility:hidden;border:0;margin:0;inset-block-start:auto}
 #say.on{transform:translate(-50%,0);visibility:visible}
@@ -140,6 +140,6 @@ code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ff
 <main id="view"><noscript><p class="w">This page needs JavaScript.</p></noscript></main>
 <dialog id="one" aria-labelledby="one-h"></dialog>
 <p id="say" role="status" popover="manual"></p>
-<script src="/magic.js?11"></script>
+<script src="/magic.js?12"></script>
 </body>
 </html>
