@@ -149,3 +149,10 @@ const PLACES = [
    (/bums admin tales), never with a player's name, and out again when its writer takes it back. */
 const TALES = [
 ];
+
+/* Bob, Barb and Old McBums for "Who's who in town" on /magic; on /lore they have sections of their own. What they say is from the game */
+const STARS = [
+    ["bob", "Bob the Bartender", "A rainbow drink, a bow tie, and a soft spot for Barb.", "Try my menu later. I mixed it myself."],
+    ["barb", "Barb the Barista", "Ten cats, good coffee, and teasing Bob.", "Coffee first. Then this. Then coffee."],
+    ["mcbums", "Old McBums", "Singing to his cows and his carrots.", "Howdy! The cows said I could go."],
+];
