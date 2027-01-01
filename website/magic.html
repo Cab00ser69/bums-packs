@@ -100,7 +100,7 @@ label{display:grid;gap:4px;font-weight:800}
 textarea,input[type=text],input[type=search],select{width:100%;font:inherit;font-weight:400;color:var(--ink);background:light-dark(#fff,#0c0e22);border:2px solid light-dark(#8583a8,#6a6da8);border-radius:6px;padding:9px 12px;min-height:46px}
 textarea{min-height:84px;resize:vertical}
 ::placeholder{color:var(--soft);opacity:1}
-.new{background:light-dark(#fff,#1f2348);border-radius:8px;padding:18px;margin-top:18px;max-width:760px}
+form.new{background:light-dark(#fff,#1f2348);border-radius:8px;padding:18px;margin-top:18px;max-width:760px}
 .find{max-width:480px;margin-top:18px}
 .onphone{display:none}
 .how1{font-size:15px;font-weight:600}
@@ -112,7 +112,7 @@ textarea{min-height:84px;resize:vertical}
 #door{background:var(--bg);color:var(--ink);border-radius:10px;padding:22px 24px 26px;margin:18px 0 40px;max-width:460px;display:grid;gap:14px;justify-items:start}
 #door form{width:100%}
 #door input{font-size:24px;font-weight:800;text-transform:uppercase}
-code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ffe15a;padding:2px 8px;border-radius:4px}
+code{font:700 15px/1.4 ui-monospace,Menlo,monospace;background:#1c1b3a;color:#ffe15a;padding:2px 8px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .oops{background:#a3204a;color:#fff;padding:8px 14px;border-radius:6px;font-weight:700}
 #say{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);background:#1c1b3a;color:#ffe15a;font-weight:800;padding:10px 20px;border-radius:6px;transition:transform .18s;z-index:9;width:max-content;max-width:92vw;visibility:hidden;border:0;margin:0;inset-block-start:auto}
 #say.on{transform:translate(-50%,0);visibility:visible}
