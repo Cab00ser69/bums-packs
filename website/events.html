@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS events</title>
-<meta name="claude:search" content="Events page of mcbums.net, a friends-only Minecraft server. New Year's Eve party overview with a countdown to the next of 26 midnights, one for every time zone and shown in your own time, a pixel night sky over a palace where every tap launches a firework, a short film of the ball drop, and a Christmas recap photo album with a snowy town, Santa's sleigh and presents. A holiday event page, party page or event recap.">
+<meta name="claude:search" content="Events page of mcbums.net, a friends-only Minecraft server. New Year's Eve recap album with flags drawn in fireworks, a list of all 26 midnights, one for every time zone and shown in your own time, a pixel night sky over a palace where every tap launches a firework, a short film of the ball drop, and a Christmas recap photo album with a snowy town, Santa's sleigh and presents. A holiday event page, party page or event recap.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="New Year’s Eve, 26 midnights long. And how Christmas was.">
+<meta name="description" content="How New Year’s Eve was, 26 midnights long. And how Christmas was.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d0b3b">
-<meta property="og:title" content="Every hour is somebody’s midnight">
-<meta property="og:description" content="New Year’s Eve at MC BUMS, all day long. And how Christmas was.">
+<meta property="og:title" content="Every hour was somebody’s midnight">
+<meta property="og:description" content="How New Year’s Eve was at MC BUMS, all 26 midnights of it. And how Christmas was.">
 <meta property="og:image" content="https://mcbums.net/share-events.jpg">
 <meta property="og:url" content="https://mcbums.net/events">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,27 +38,26 @@ code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;w
 .next{position:relative;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 40px;background:var(--ink);padding:18px max(5vw,16px) 24px;box-shadow:0 -6px 0 var(--gold);text-align:center}
 .next p{font-size:clamp(20px,2.3vw,27px);line-height:1.2}
 .next b{display:block;font-weight:400;color:var(--gold);font-size:clamp(30px,4vw,48px);line-height:1.05}
-.next output{font-size:clamp(48px,7vw,84px);line-height:1;color:var(--pale);font-variant-numeric:tabular-nums}
-.next output.words{font-size:clamp(32px,4.6vw,54px)}
+.next .words{font-size:clamp(32px,4.6vw,54px);line-height:1;color:var(--pale)}
 .next button{background:var(--gold);color:var(--ink);font-size:clamp(20px,2.3vw,27px);line-height:1.1;padding:11px 24px 18px;box-shadow:inset 0 5px 0 var(--pale),inset 0 -8px 0 #d68c28}
 .next button:hover{background:#ffd566}.next button:active{transform:translateY(3px)}
 
 /* how it goes, beside the film */
 #show{background:linear-gradient(var(--blue),#3a1d9a)}
 #show .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px clamp(28px,4vw,60px);align-items:center}
-#show h2{color:var(--pale);grid-column:1/-1}
+#show h2{color:var(--pale)}
 .film{border:6px solid var(--gold);background:#000;align-self:start}
 .film video{display:block;width:100%;height:auto}
 .film figcaption{background:var(--gold);color:var(--ink);padding:9px 16px 12px;font-size:clamp(18px,1.9vw,22px);line-height:1.2}
 .steps{list-style:none;padding:0;display:grid;gap:22px}
 .steps b{display:block;font-weight:400;color:var(--gold);font-size:clamp(25px,2.7vw,32px);line-height:1.1}
 .steps li{font-size:20px;line-height:1.3;max-width:26em}
-.type{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--ink);padding:18px 22px 20px;box-shadow:0 0 0 6px var(--ink)}
-.type p{flex:1 1 18em;font-size:clamp(20px,2.2vw,25px);line-height:1.25}
-.copy{display:flex}
-.copy span{background:#1b1b26;color:#ffe04a;box-shadow:inset 0 0 0 3px #8b8b9c;padding:9px 16px 11px;font-size:24px;line-height:1.2;user-select:all}
-.copy button{background:#3c8527;color:#fff;box-shadow:inset 0 -5px 0 #1d4d13;min-width:92px;padding:6px 14px 10px}
-.copy button:hover{background:#469a2e}
+.top,.flags{grid-column:1/-1}
+.flags h3{font-size:clamp(26px,3.4vw,40px);line-height:1.1;color:var(--gold)}.flags p{margin-top:6px;line-height:1.3}
+.flags>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}
+.flags figure{border:5px solid var(--gold);background:var(--gold);color:var(--ink)}
+.flags img{display:block;width:100%;height:auto}
+.flags figcaption{text-align:center;padding:4px 4px 7px;font-size:21px;line-height:1.1}
 
 /* the 26 */
 #hours{background:var(--deep)}
@@ -71,8 +70,6 @@ code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;w
 #list b{font-weight:400;font-size:23px}
 #list small{grid-column:2;font-size:16.5px;color:#c3c5ff}
 #list .day{grid-column:1/-1;color:#c3c5ff;font-size:17px;padding-bottom:5px}
-#list .gone time,#list .gone b{color:#8f91d8}#list .gone small{color:#8f91d8}
-#list .now{background:var(--gold);color:var(--ink)}#list .now time,#list .now small,#list .now .day{color:var(--ink)}
 .too{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px}
 .card{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink)}
 .card img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
@@ -111,6 +108,7 @@ footer small{font-size:16px}
 #list{columns:1;margin-top:24px}#list li{grid-template-columns:92px minmax(0,1fr);padding-inline:8px}
 .card{grid-template-columns:minmax(0,118px) minmax(0,1fr)}.card>div{padding:16px 16px 20px}
 .album{grid-template-columns:minmax(0,1fr);gap:30px;margin-inline:6px}.album>:nth-child(n){grid-column:auto}
+.flags>div{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.flags figure{grid-column:span 2}.flags figure:nth-child(-n+2){grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -130,31 +128,42 @@ footer small{font-size:16px}
 
 <section id="newyear">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <h1 id="big">Every hour is somebody’s midnight</h1>
+  <h1 id="big">We made it to 2027</h1>
   <div class="next">
-    <p id="who">New Year’s Eve, all day<b>December 31</b></p>
-    <output id="clock" class="words" role="timer">26 shows</output>
+    <p>All 26 midnights are done.<b>What a night</b></p>
+    <p class="words">Happy 2027!</p>
     <button id="light">Light a rocket</button>
   </div>
 </section>
 
 <section id="show"><div class="w">
-  <h2>One party, 26 times</h2>
-  <figure class="film"><video src="events/peek.mp4" poster="events/peek.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="A glittering ball sinks onto the palace dome, the numbers 2027 light up in rainbow colors, and fireworks burst around them"></video><figcaption>Just a peek, from a rehearsal. The rest is better from the hill.</figcaption></figure>
+  <div class="top"><h2>How New Year’s Eve was</h2>
+  <p class="lead">It was midnight 26 times, once for every time zone. We rang in every single one.</p></div>
+  <figure class="film"><video src="events/peek.mp4" poster="events/peek.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="A glittering ball sinks onto the palace dome, the numbers 2027 light up in rainbow colors, and fireworks burst around them"></video><figcaption>Filmed at a rehearsal. Yes, we rehearsed.</figcaption></figure>
   <ol class="steps">
-    <li><b>The ball drops</b>A ball as big as a house slides down a golden beam onto the Palace dome.</li>
-    <li><b>We count</b>Ten, nine, eight. You know this part.</li>
-    <li><b>The sky says 2027</b>In rainbow, with a minute and a half of fireworks. Then come the flags, drawn in sparks, one for every country on the list. The biggest are Australia, Georgia, Scotland, the UK and America. Everybody on the hill gets a snack from that place.</li>
-    <li><b>Bob pours</b>A fresh glass of bubbly for each of us, at every midnight. The first glass is yours to keep.</li>
+    <li><b>The ball dropped</b>As big as a house, down a golden beam onto the Palace dome. Then up again for the next one.</li>
+    <li><b>We counted</b>Ten, nine, eight. Every hour, from 3 AM to 4 AM the next day, Mountain time.</li>
+    <li><b>The sky said 2027</b>In rainbow, with a minute and a half of fireworks each time.</li>
+    <li><b>Bob poured</b>A fresh glass of bubbly was waiting at every midnight. His arm is fine.</li>
   </ol>
-  <div class="type"><p>In the game, this takes you to the best spot on the hill. Come for your own midnight, or for all of them.</p><div class="copy"><span>/newyear</span><button data-copy="/newyear">Copy</button></div></div>
+  <div class="flags">
+    <h3>43 flags, drawn in sparks</h3>
+    <p>One for every country on the list. These five were the biggest.</p>
+    <div>
+      <figure><img src="events/flag-australia.jpg" width="480" height="300" loading="lazy" alt="The flag of Australia drawn in glowing sparks in the night sky over the palace dome"><figcaption>Australia</figcaption></figure>
+      <figure><img src="events/flag-georgia.jpg" width="480" height="300" loading="lazy" alt="The flag of Georgia drawn in glowing sparks in the night sky over the palace dome"><figcaption>Georgia</figcaption></figure>
+      <figure><img src="events/flag-scotland.jpg" width="480" height="300" loading="lazy" alt="The flag of Scotland drawn in glowing sparks in the night sky over the palace dome"><figcaption>Scotland</figcaption></figure>
+      <figure><img src="events/flag-uk.jpg" width="480" height="300" loading="lazy" alt="The flag of the United Kingdom drawn in glowing sparks in the night sky over the palace dome"><figcaption>The UK</figcaption></figure>
+      <figure><img src="events/flag-america.jpg" width="480" height="300" loading="lazy" alt="The flag of the United States drawn in glowing sparks in the night sky over the palace dome"><figcaption>America</figcaption></figure>
+    </div>
+  </div>
 </div></section>
 
 <section id="hours"><div class="w">
-  <h2>All 26 midnights</h2>
-  <p class="lead" id="yours">Every one gets the whole show. Mountain time, from 3 AM on December 31 to 4 AM on January 1.</p>
+  <h2>26 midnights, 26 shows</h2>
+  <p class="lead" id="yours">Every one got the whole show, from 3 AM on December 31 to 4 AM on January 1, Mountain time.</p>
   <ol id="list"></ol>
-  <noscript><p class="lead">The list needs JavaScript. In the game, type <code>/newyear party</code>.</p></noscript>
+  <noscript><p class="lead">The list needs JavaScript.</p></noscript>
   <div class="too">
     <div class="card" id="tree"><img src="events/newtree.jpg" width="420" height="505" loading="lazy" alt="The tall tree in the town park, now midnight blue and gold, with 2027 glowing above its star"><div><h3>The tree got dressed up</h3><p>Midnight blue and gold, until the end of January 1. If you haven’t opened your present yet, it’s still under there.</p><code>/tree</code></div></div>
     <div class="card plain" id="capsule"><div><h3>A note to next year’s you</h3><p>The time capsule in the Palace garden takes one thing and one note from each of us. It closes at the end of January 5 and opens next New Year’s Eve.</p><code>/capsule</code></div></div>
@@ -177,7 +186,7 @@ footer small{font-size:16px}
   </div>
 </section>
 
-<footer><p>New Year’s Eve gets its own album here, once we’ve slept.</p><small>In the game: <code>/events</code> shows what’s on. The pictures are from rehearsals, so nobody’s name is in them.</small></footer>
+<footer><p>Thank you for staying up with us. See you in 2027, which is now.</p><small>In the game: <code>/events</code> shows what’s on. The pictures are from rehearsals, so nobody’s name is in them.</small></footer>
 
 <script src="events-data.js?256e85d0"></script>
 <script>
@@ -185,32 +194,18 @@ footer small{font-size:16px}
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const RB=['#ff3c48','#ff8c1e','#ffde32','#46e25a','#32beff','#a07aff','#ff50d6'], pick=l=>l[Math.random()*l.length|0];
 
-/* ---- the clock, and the 26 ---- */
+/* ---- the 26 ---- */
 const time=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}), day=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric'});
-const list=$('#list'); let was='';
+const list=$('#list');
 const small=f=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=30;c.height=18;FLAGS[f].art.forEach((r,j)=>[...r].forEach((o,i)=>{x.fillStyle=FLAGS[f][o];x.fillRect(i,j,1,1)}));return c.toDataURL()};
 list.innerHTML=MIDNIGHTS.map((m,i)=>{const d=day.format(m.at), first=!i||d!==day.format(MIDNIGHTS[i-1].at);
   return `<li>${first?`<span class="day">${d}</span>`:''}<time datetime="${new Date(m.at).toISOString()}">${time.format(m.at)}</time><b>${m.name}${m.flags.map(f=>`<img class="flag${BIG.includes(f)?'':' little'}" src="${small(f)}" width="30" height="18" alt="">`).join('')}</b>${m.also?`<small>and ${m.also}</small>`:''}</li>`}).join('');
-$('#yours').textContent='Every one gets the whole show. These times are already yours, by your own clock.';
-function tick(){
-  const now=Date.now(), {on,next,over}=newYear(now), out=$('#clock');
-  const key=on?'on'+on.name:over?'over':next.name;
-  if(key!==was){
-    was=key;
-    [...list.children].forEach((li,i)=>{const m=MIDNIGHTS[i];li.className=m===(on||next)?'now':m.at<now?'gone':'';m===(on||next)?li.setAttribute('aria-current','true'):li.removeAttribute('aria-current')});
-    const p=$('#who'), b=document.createElement('b');
-    if(over){p.textContent='All 26 midnights are done.';b.textContent='What a night';out.textContent='Happy '+YEAR+'!';out.className='words';$('#big').textContent='We made it to '+YEAR}
-    else if(on){p.textContent='Right now';b.textContent='Happy New Year!';out.textContent=on.name;out.className='words'}
-    else{p.textContent=next===MIDNIGHTS[0]?'The first midnight is':'The next midnight is';b.textContent=next.name}
-    p.append(b);
-    if(over){const f=$('footer p');f.textContent='The New Year’s album is on its way. First we sleep.'}
-  }
-  if(!on&&!over){const t=until(next.at-now);out.textContent=t;out.className=/day/.test(t)?'words':''}
-  const mt=Date.UTC(2027,0,1,7);                                           // midnight in the town's own time
-  $('#tree').hidden=now>=mt+24*HOUR; $('#capsule').hidden=now>=mt+5*24*HOUR;
-  out.setAttribute('aria-label',on||over?out.textContent:out.textContent+' to go');
+$('#yours').textContent='Every one got the whole show. This is when each one rang in, by your own clock.';
+function cards(){                                                          // the tree and the capsule leave on their last day, Mountain time
+  const now=Date.now(), mt=Date.UTC(2027,0,1,7);
+  $('#tree').hidden=now>=mt+24*HOUR; $('#capsule').hidden=now>=mt+5*24*HOUR; $('.too').hidden=$('#capsule').hidden;
 }
-tick(); setInterval(tick,500);
+cards(); setInterval(cards,60000);
 
 /* ---- the night sky, in big pixels ---- */
 const cv=$('#sky'), g=cv.getContext('2d'); let W,H,u,stars=[],bits=[],rockets=[],seen=true,year=0,taps=0,last=0,auto=600;
@@ -292,9 +287,6 @@ const v=$('video'); if(!still)new IntersectionObserver(e=>{e[0].isIntersecting?v
 /* ---- snow on the edge of the album ---- */
 const dr=$('.drift'), q=dr.getContext('2d'); dr.width=240; dr.height=8; q.fillStyle='#ecf4ff';
 for(let x=0;x<240;x++){const h=3+2*Math.sin(x*.09)+1.6*Math.sin(x*.23+1)|0;q.fillRect(x,8-h,1,h)}
-
-/* ---- copy ---- */
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(b.dataset.copy)}catch{ok=false}b.textContent=ok?'Copied!':'Type it';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Copy',1800)}));
 }
 </script>
 </body>
