@@ -167,7 +167,7 @@ const DO = {
   /** "Yes, please" to one of Claude's picks, or to an idea in Bob's corner: a star, and its time to talk begins, so the others still get their word. */
   async yes(db, b, now, you) {
     admin(you); const r = await one(db, b.id, you);
-    if (r.kind !== "idea" || !await db.prepare("SELECT 1 FROM ideas i WHERE id = ? AND (EXISTS (SELECT 1 FROM picks WHERE idea = i.id) OR words LIKE '%📍 bobs%')").bind(r.id).first()) throw new No(400, "That's not one of the picks.");
+    if (r.kind !== "idea" || !await db.prepare("SELECT 1 FROM ideas i WHERE id = ? AND (EXISTS (SELECT 1 FROM picks WHERE idea = i.id) OR words LIKE '%📍 bobs%' OR words LIKE '%📍 big%')").bind(r.id).first()) throw new No(400, "That's not one of the picks.");
     await DO.mark(db, { id: r.id, mark: "star" }, now, you);
     if (r.stage === "idea") await db.batch(move(db, r, "talk", you, now));
   },
