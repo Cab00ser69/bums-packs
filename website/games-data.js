@@ -190,7 +190,7 @@ manhunt:{name:'Manhunt',color:'#ff8080',icon:11,kind:'hide',played:38,joke:'Run 
   how:['Dragon fight: all together on one side, straight to the dragon. Fall, and you’re right back. Long chase: one runs and has to beat the dragon, the others hunt. Quick chase: stay free for 15 minutes.',
     'Hunters follow their compass. Knocked out? You come back not far from the chase.',
     'Nobody wants to run? The dice pick. More choices in the settings: armor, wings, beds, flying hunters.'],
-  solo:'Bots hunt along, and in a quick chase one can be the runner. Or try a solo speedrun, or practice the dragon alone.'},
+  solo:'Short of friends? Bots hunt along, or one runs for the dragon and you stop it in time. Or try a solo speedrun: the bar at the top points back to your portal, and after a while you hear which way the fortress is. Beat the dragon alone and a giant you dances right there.'},
 spleef:{name:'Spleef Chaos',color:'#cff4ff',icon:3,kind:'last',played:37,joke:'Who needs a floor?',
   pic:['g-spleef.jpg','Two players running across a big floor of snow with shovels, past the holes they dug'],
   join:'/spleef join',who:'2 or more',time:'4 minutes',

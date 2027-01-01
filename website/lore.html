@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS lore</title>
-<meta name="claude:search" content="Lore page of mcbums.net, a friends-only Minecraft server. A silly police line-up of blocky townsfolk against a blue height chart, where you guess who put pickles in a shaker, then drawers of mugshots that open into joke case files with a crime, an excuse, a secretary's note and a red stamp. Character profiles, cast page or villager backstories.">
+<meta name="claude:search" content="Lore page of mcbums.net, a friends-only Minecraft server, titled Meet the town. Three big sections come first: Barb the barista with her ten blocky cats on wooden shelves and a diary that opens, Bob the bartender with six potion bottles and the Piggy Pinker story, and Old McBums the farmer with a song you pick the animal for. Then everybody else in town grouped by where they work, as faces that open a little card. Characters, cast page or villager backstories.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Everybody here has a record. The question is whether it's a good read.">
+<meta name="description" content="Barb and her ten cats, Bob and his bar, Old McBums and his farm, and everybody else in town.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2c083a">
-<meta property="og:title" content="Everybody here has a record">
-<meta property="og:description" content="Who put the pickles in the shaker? Open the town files.">
-<meta property="og:image" content="https://mcbums.net/share-lore.jpg">
+<meta property="og:title" content="Meet the town">
+<meta property="og:description" content="Barb left her diary open. The cats saw everything.">
+<meta property="og:image" content="https://mcbums.net/share-town.jpg">
 <meta property="og:url" content="https://mcbums.net/lore">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
@@ -18,80 +18,128 @@
 <style>
 @font-face{font-family:Lilita;src:url(l.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Lucky;src:url(g.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--ink:#2c083a;--night:#1e0a48;--gold:#ffc842;--pale:#ffeab0;--cream:#fffaf0;--red:#ce2638;--wall:#1e6fa1}
+:root{color-scheme:dark;--ink:#2c083a;--night:#1e0a48;--gold:#ffc842;--pale:#ffeab0;--cream:#fffaf0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:#fff;font:400 20px/1.35 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,dl,dd{margin:0;font-weight:400}
+body{margin:0;background:var(--night);color:#fff;font:400 21px/1.38 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0;font-weight:400}
+ul{list-style:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
 :focus-visible{outline:4px solid #6ad2ff;outline-offset:3px}
-.w{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
-/* the wall */
-#wall{background:repeating-linear-gradient(#ffffff2e 0 4px,transparent 4px 74px),linear-gradient(#2a86bd,#1e6fa1 60%,#174f75);text-align:center;padding-top:clamp(26px,3vw,40px);overflow:hidden}
-h1{font:400 clamp(40px,6vw,74px)/1 Lucky,Lilita,sans-serif;color:var(--cream);-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink));text-wrap:balance}
-#wall .ask{font-size:clamp(23px,3vw,34px);line-height:1.2;margin-block:14px 4px;text-wrap:balance}
-#wall .ask b{font-weight:400;color:var(--gold)}
-#row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1040px;margin:auto}
-#row button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}
-#row img{display:block;width:min(100%,196px);height:auto;margin-bottom:-22%;transition:transform .14s}
-#row button:hover img,#row .on img{transform:translateY(-14px)}
-#row .no img{filter:brightness(.55) saturate(.6)}
-#row .won img{transform:translateY(-18px) scale(1.07)}
-#row span{position:relative;width:92%;background:#1b1424;box-shadow:inset 0 0 0 3px #8b8b9c;font-size:clamp(17px,2.4vw,27px);padding:9px 4px 12px;margin-bottom:22px;line-height:1.05}
-#row .won span{background:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
-#tell{background:var(--ink);min-height:150px;display:grid;place-content:center;gap:6px;padding:20px 16px 26px}
-#tell q{quotes:none;font-size:clamp(23px,3vw,34px);line-height:1.2;color:var(--pale);text-wrap:balance}
-#tell p{font-size:clamp(19px,2.2vw,24px);text-wrap:balance}
-/* the drawers */
-#files{padding-block:clamp(44px,6vw,76px) 30px}
-.lead{font-size:clamp(22px,2.6vw,30px);line-height:1.25;max-width:26em}
-.lead small{display:block;font-size:19px;color:#d9ccff;margin-top:8px}
-.drawer{margin-top:clamp(44px,6vw,72px)}
-.drawer h2{display:inline-block;background:var(--c);color:var(--ink);font:400 clamp(30px,4.6vw,48px)/1 Lucky,Lilita,sans-serif;padding:16px 24px 8px}
-.drawer>p{background:var(--c);color:var(--ink);font-size:clamp(19px,2vw,23px);padding:10px 24px 14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;padding-top:20px}
-.card{display:flex;flex-direction:column;background:var(--ink);text-align:center;box-shadow:0 0 0 5px var(--ink);transition:transform .12s}
-.card:hover{transform:translateY(-6px);box-shadow:0 0 0 5px var(--c)}
-.mug{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:repeating-linear-gradient(#ffffff2e 0 3px,transparent 3px 25%),linear-gradient(#2a86bd,#174f75)}
-.mug img{position:absolute;left:50%;width:100%;transform:translateX(-50%);height:auto}
-.mug img.photo{inset:0;width:100%;height:100%;object-fit:cover;transform:none}
-.mug i{position:absolute;inset:0;display:grid;place-items:center;font:400 90px/1 Lucky,Lilita;color:#ffffff66;padding-top:14px}
+.w{max-width:1160px;margin-inline:auto;padding-inline:max(5vw,16px)}
+h1,.star h2{font-family:Lucky,Lilita,sans-serif;line-height:1;color:var(--cream);-webkit-text-stroke:.18em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .08em 0 var(--ink));text-wrap:balance}
+h1{font-size:clamp(46px,7vw,84px)}
+.star h2{font-size:clamp(38px,5.4vw,64px);margin-bottom:18px}
+/* the way in */
+#top{text-align:center;padding-block:clamp(30px,4vw,52px) clamp(28px,3.4vw,44px)}
+#top p{font-size:clamp(21px,2.4vw,27px);margin-block:12px 22px;color:var(--pale)}
+#go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#go a{color:var(--ink);background:var(--c);text-decoration:none;padding:9px 18px 13px;line-height:1.1}
+#go a:hover{background:#fff}
+/* the three stars */
+.star{padding-top:clamp(26px,3vw,40px)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,290px);gap:clamp(20px,5vw,72px);align-items:center}
+.intro>div{padding-block:20px;font-size:clamp(21px,2.2vw,25px);max-width:30em}
+.intro p+p{margin-top:12px}
+.intro img{display:block;width:100%;height:auto}
+.flip .intro{grid-template-columns:minmax(200px,290px) minmax(0,1fr)}
+.flip .intro>img{order:-1}
+.ledge{height:18px;background:var(--l);box-shadow:inset 0 5px 0 #ffffff3d,inset 0 -5px 0 #0003}
+.star h3{font-size:clamp(25px,2.8vw,32px);line-height:1.15}
+.big{display:inline-flex;align-items:center;gap:14px;margin-top:22px;background:var(--gold);color:var(--ink);font-size:clamp(23px,2.6vw,29px);line-height:1.1;padding:12px 24px 18px;box-shadow:inset 0 4px 0 var(--pale),inset 0 -7px 0 #d68c28,0 0 0 5px var(--ink);transition:transform .12s}
+.big:hover{transform:translateY(-3px);background:#ffd566}
+.game{font-size:20px;padding-block:26px clamp(44px,5vw,68px)}
+.game a{color:inherit}
+.game code{font:inherit;color:var(--gold)}
+/* Barb */
+#barb{background:#12554c}
+#barb .ledge,.plank{--l:#6b3a1c}
+#cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px clamp(24px,4vw,56px);padding-top:44px}
+.sit{display:flex;justify-content:space-evenly;align-items:end;gap:6px}
+.sit li{flex:0 1 128px;text-align:center}
+.sit img{display:block;height:clamp(92px,11.5vw,132px);width:auto;max-width:100%;object-fit:contain;object-position:bottom;margin:auto;transition:transform .14s}
+.sit li:hover img{transform:translateY(-8px)}
+.plank{display:flex;justify-content:space-evenly;gap:6px;background:#6b3a1c;box-shadow:inset 0 5px 0 #ffffff2e,0 7px 0 #47220d;padding:9px 0 10px;line-height:1.1}
+.plank span{flex:0 1 128px;text-align:center;color:var(--pale)}
+#cats p{margin-top:17px;text-align:center;text-wrap:balance}
+/* Bob */
+#bob{background:#55123a}
+#bob .ledge{--l:#14756f}
+#drinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:28px 34px;padding-top:40px}
+#drinks li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}
+#drinks img{width:72px;height:72px;image-rendering:pixelated}
+#drinks b{display:block;font-weight:400;font-size:25px;line-height:1.15;color:var(--gold)}
+#drinks em{font-style:normal;color:#ffc4dd;display:block;margin-top:3px}
+#pig{background:#ffb5cf;color:var(--ink);margin-top:48px;padding:clamp(22px,3.4vw,42px);display:grid;grid-template-columns:clamp(110px,17vw,190px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;font-size:clamp(20px,2vw,23px)}
+#pig img{width:100%;height:auto;image-rendering:pixelated}
+#pig h3{font:400 clamp(28px,3.6vw,42px)/1 Lucky,Lilita,sans-serif;margin-bottom:14px}
+#pig p+p{margin-top:10px}
+#door{display:flex;align-items:center;gap:24px;padding-top:44px}
+#door .card{flex:0 0 170px}
+/* Old McBums */
+#mcbums{background:linear-gradient(#2279b5,#3c9bd0)}
+#mcbums .ledge{--l:#5aa83a;height:26px}
+.field{background:#3a6b25}
+#song{padding-top:30px}
+#pick{display:flex;flex-wrap:wrap;gap:10px;margin-block:14px 18px}
+#pick button{background:#ffe27a;color:#26400f;padding:8px 18px 13px}
+#pick button:hover,#pick [aria-pressed=true]{background:#fff}
+#verse{font-size:clamp(23px,2.7vw,31px);line-height:1.3;min-height:5.3em;max-width:31em;text-wrap:pretty}
+/* everybody else */
+#rest{padding-block:clamp(46px,6vw,76px) 20px}
+#rest>h2{font:400 clamp(34px,4.6vw,54px)/1.05 Lucky,Lilita,sans-serif;color:var(--cream)}
+.place{margin-top:clamp(40px,5vw,60px)}
+.place h3{font:400 clamp(28px,3.6vw,40px)/1 Lucky,Lilita,sans-serif;color:var(--c)}
+.place>p{margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;padding-top:16px}
+.card{display:flex;flex-direction:column;background:var(--ink);text-align:center;box-shadow:0 0 0 4px var(--ink);transition:transform .12s}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 0 4px var(--c)}
+.face{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:color-mix(in srgb,var(--c) 42%,#33205f)}
+.face img{position:absolute;left:50%;width:100%;transform:translateX(-50%);height:auto}
+.face img.photo{inset:0;width:100%;height:100%;object-fit:cover;transform:none}
+.face i{position:absolute;inset:0;display:grid;place-items:center;font:400 90px/1 Lucky,Lilita;color:#ffffff80;padding-top:14px}
 .card b{font-weight:400;font-size:22px;line-height:1.1;color:var(--c);padding:12px 8px 0}
 .card em{font-style:normal;font-size:17px;line-height:1.15;padding:2px 8px 15px}
-/* a logbook, next to the cards */
-.log{grid-column:3/-1;background:var(--cream);color:var(--ink);padding:18px 24px 20px;box-shadow:0 0 0 5px var(--ink)}
-.log h3{font:400 clamp(24px,3vw,32px)/1 Lucky,Lilita,sans-serif;margin-bottom:14px}
-.log dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 18px;font-size:20px;line-height:35px;background:repeating-linear-gradient(transparent 0 33px,#2a86bd40 33px 35px)}
-.cards:has(.log){align-items:start}
-.log dt,.log dd{font-size:inherit;line-height:inherit;margin:0}
-/* one file */
-dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;padding:0;background:#f0c566;color:var(--ink);box-shadow:0 0 0 6px var(--ink);overflow:hidden auto;overscroll-behavior:contain}
+.card small{font-size:17px;line-height:1.15;margin-top:auto;background:var(--c);color:var(--ink);padding:5px 6px 8px}
+#tales{--c:#ffb3f0;padding-bottom:30px}
+#tales dt{color:var(--c);margin-top:16px}
+/* one person, and the diary */
+dialog{width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;padding:0;background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink);overflow:hidden auto;overscroll-behavior:contain}
 dialog::backdrop{background:#14021ccc}
-.tab{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2;background:var(--ink);color:var(--gold);padding:4px 4px 4px 20px;font-size:20px}
+.tab{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2;background:var(--ink);color:var(--c,var(--gold));padding:4px 4px 4px 20px}
 .tab button{min-width:52px;height:48px;font-size:26px;color:#fff}
 .tab button:hover{background:#4a1460}
-.paper{position:relative;display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;background:var(--cream);margin:18px;padding:24px}
-.paper .mug{box-shadow:0 0 0 5px #fff,0 0 0 9px var(--ink);align-self:start}
-.paper h3{font:400 clamp(30px,4.4vw,42px)/1 Lucky,Lilita,sans-serif;margin-bottom:14px;text-wrap:balance}
-dt{font-size:17px;color:#9a4a10}
-dd{font-size:23px;line-height:1.22;margin-bottom:14px}
-.stamp{display:block;width:max-content;max-width:100%;min-width:130px;min-height:58px;margin:26px auto 4px;border:6px solid var(--red);color:var(--red);font:400 34px/1 Lucky,Lilita,sans-serif;padding:12px 14px 4px;text-align:center;transform:rotate(-7deg)}
-dialog.in .stamp{animation:thump .3s .28s cubic-bezier(.3,0,.6,1) both}
-@keyframes thump{from{opacity:0;transform:rotate(-20deg) scale(2.6)}}
-.turn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 18px 18px}
+.who{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:26px}
+.who h3{font:400 clamp(30px,4.4vw,42px)/1 Lucky,Lilita,sans-serif;margin-bottom:16px;text-wrap:balance}
+.who .face{align-self:start}
+.hi{position:relative;background:var(--c);font-size:clamp(25px,3vw,31px);line-height:1.18;padding:14px 20px 19px;margin-bottom:20px;text-wrap:balance}
+.hi::before{content:"";position:absolute;right:100%;top:22px;border:10px solid transparent;border-right:16px solid var(--c)}
+dt{font-size:18px;color:#9a4a10}
+.who dd{font-size:23px;line-height:1.22;margin-bottom:14px}
+.log{padding:0 26px 26px}
+.log h4{font:400 clamp(24px,3vw,30px)/1.05 Lucky,Lilita,sans-serif;margin:0 0 12px}
+.log dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 18px;font-size:20px;line-height:35px;background:repeating-linear-gradient(transparent 0 33px,#2a86bd40 33px 35px)}
+.log dt{font-size:inherit}
+.turn{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 26px 26px}
 .turn button{background:var(--ink);color:#fff;padding:12px 14px 16px;min-height:52px}
 .turn button:hover{background:#4a1460}
-footer{padding:50px 16px 60px;text-align:center;color:#d9ccff}
-footer p{font-size:clamp(22px,3vw,30px);color:var(--pale);text-wrap:balance;margin-bottom:12px}
-.bit{position:fixed;left:0;top:0;pointer-events:none;z-index:9}
-#tales dl{grid-template-columns:minmax(0,1fr)}
-@media(max-width:1000px){.log{grid-column:1/-1}}
+.turn button:disabled{opacity:.28;cursor:default}
+#diary{--c:#ffb57a;width:min(640px,calc(100vw - 24px))}
+.page{position:relative;min-height:430px;padding:34px 30px 160px 44px;font-size:clamp(23px,2.7vw,27px);line-height:36px;background:radial-gradient(circle at 84% 15%,transparent 44px,#b5713a42 45px 51px,transparent 52px),linear-gradient(90deg,transparent 26px,#f2907266 26px 28px,transparent 28px),repeating-linear-gradient(transparent 0 34px,#c98a5a3d 34px 36px)}
+.page h3{font:400 34px/36px Lucky,Lilita,sans-serif;color:#b4500f;margin-bottom:36px}
+.page p+p{margin-top:0}
+.page img{position:absolute;right:26px;bottom:14px;height:140px;width:auto}
+#diary .turn{padding-top:20px}
+footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);color:var(--pale);text-wrap:balance}
 @media(max-width:700px){
+.intro,.flip .intro{grid-template-columns:minmax(0,1fr);gap:0}.intro>div{padding-bottom:20px}.intro>img,.flip .intro>img{order:1;width:min(58%,230px);margin:auto}
+#go a{padding:7px 13px 11px;font-size:19px}
+#pig{grid-template-columns:1fr}#pig img{width:110px}
+#door{align-items:start;gap:18px}#door .card{flex-basis:132px}
 .cards{grid-template-columns:1fr 1fr;gap:14px}.card b{font-size:20px}.card em{font-size:16px}
-.log{padding:16px 14px 18px}.log dl{column-gap:12px;font-size:19px}.drawer h2{padding:14px 16px 6px}.drawer>p{padding:8px 16px 12px}
-#row{margin-inline:-6px}#row img{width:118%;max-width:none;margin-bottom:-26%}#row span{width:95%;margin-bottom:12px;padding:8px 0 10px}
-#wall{background-size:100% 100%}
-.paper{grid-template-columns:minmax(0,1fr);gap:18px;margin:10px;padding:16px}.paper .mug{width:min(60%,220px);margin:6px auto 0}.paper h3{text-align:center}.stamp{margin-top:18px}dd{font-size:21px;margin-bottom:10px}.turn{margin:0 10px 10px}
+.who{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}.who .face{width:min(60%,220px);margin:auto}.who h3{text-align:center}.hi::before{display:none}
+.log{padding:0 18px 18px}.log dl{column-gap:12px;font-size:19px}.turn{padding:0 18px 18px}
+.page{padding:34px 18px 150px 40px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -108,79 +156,132 @@ footer p{font-size:clamp(22px,3vw,30px);color:var(--pale);text-wrap:balance;marg
   <a href="/#packs" style="--c:#d9a3ff">Packs</a>
   <a href="commands" style="--c:#9bff6b">Commands</a>
 </nav>
-<section id="wall"><div class="w">
-  <h1>Everybody here has a record</h1>
-  <p class="ask">Bart lent out his silver shaker. It came back <b>full of pickles</b>. Who did it?</p>
-  <div id="row"></div>
-</div>
-<div id="tell" role="status"><q>Take your time.</q><p>Tap a suspect.</p></div>
-</section>
-<main class="w" id="files">
-  <p class="lead">These are the town files. Tap a face to open one.<small>Kept by Sally the Secretary, who would like them back in the same order.</small></p>
-  <noscript><p>The filing cabinet needs JavaScript to open.</p></noscript>
+<header id="top" class="w">
+  <h1>Meet the town</h1>
+  <p>Who are you looking for?</p>
+  <div id="go"></div>
+</header>
+<main>
+<section id="barb" class="star"><div class="w">
+  <div class="intro">
+    <div>
+      <h2>Barb and her cats</h2>
+      <p>Barb runs the Cat Cafe. She makes the coffee. Ten cats make the rules.</p>
+      <p>She is sweet to everybody, and a tiny bit sweeter to the bartender across town.</p>
+      <button class="big" id="read" aria-haspopup="dialog">Read Barb's diary</button>
+    </div>
+    <img src="lore/barb.webp?2" width="313" height="640" alt="Barb the Barista, with red hair in a bun, gold glasses, an orange apron and a coffee cup with a cat on it">
+  </div>
+  </div><div class="ledge"></div><div class="w">
+  <div id="cats"></div>
+  <p class="game">These ten work here, lovely. For a cat to take home, <a href="/pets">go meet the ones who are looking</a>. In the game, <code>/menu</code> brings you to the cafe.</p>
+</div></section>
+<section id="bob" class="star flip"><div class="w">
+  <div class="intro">
+    <div>
+      <h2>Bob and his bar</h2>
+      <p>Bob is a simple man. He likes a clean glass, a full stool and his coffee black.</p>
+      <p>He is also the best bartender anywhere. He has no idea how. He just pours what feels right, and then it's magic.</p>
+    </div>
+    <img src="lore/bob.webp" width="313" height="640" alt="Bob the Bartender, with a moustache, a purple vest and a rainbow cocktail">
+  </div>
+  </div><div class="ledge"></div><div class="w">
+  <ul id="drinks"></ul>
+  <article id="pig"><img src="lore/drink-piggy.png" width="16" height="16" alt="A bottle of something very pink"><div>
+    <h3>The perfect Piggy Pinker</h3>
+    <p>One quiet night a piglin walked out of the Nether portal under the bar. Bob had his back turned, polishing a glass. He heard an oink, and took it for an order.</p>
+    <p>So he poured one. The piglin drank it, blinked, and said his very first word. "Delicious."</p>
+    <p>He is still a piglin, only wiser. The bar was being rebuilt, so he picked up a beam, and Bob taught him while they worked. First to talk. Then to sell. Then to help people.</p>
+    <p>Bob says he only poured a drink. Barb knows better.</p>
+  </div></article>
+  <div id="door"></div>
+  <p class="game">Thirsty? In the game, <code>/menu</code> brings you to the bar. Every drink is one coin.</p>
+</div></section>
+<section id="mcbums" class="star"><div class="w">
+  <div class="intro">
+    <div>
+      <h2>Old McBums and his farm</h2>
+      <p>He's up before the rooster, and the rooster is not happy about it.</p>
+      <p>He had a cow that could moo in two languages. Both of them were moo. He tells everybody his carrots are all ears. Then he remembers that's corn.</p>
+    </div>
+    <img src="lore/mcbums.webp" width="313" height="640" alt="Old McBums, with a white beard, a straw hat, blue overalls and a big carrot">
+  </div>
+  </div><div class="ledge"></div><div class="field"><div class="w">
+  <div id="song"><h3>And on that farm he had a...</h3><div id="pick"></div><p id="verse" role="status">He's been waiting all day for somebody to ask.</p></div>
+  <p class="game">The farm is below the Palace. <code>/menu</code> has his farm stand, and <code>/farm</code> is the field for everybody.</p>
+</div></div></section>
+<section id="rest" class="w"><h2>And everybody else</h2><p>Tap a face. Sally the Secretary wrote a little something about each of them.</p></section>
+<section id="tales" class="w place"><h3>Know a better story?</h3><p>Type <b style="font-weight:400;color:var(--gold)">/tales</b> in the game and tell us one about anybody in town. True, or nearly.</p><dl></dl></section>
+<noscript><p class="w">The rest of the town needs JavaScript to come out.</p></noscript>
 </main>
-<footer><p>Your file is in here too, sweetie. It's lovely.</p><small>Anything Sally got wrong is between you and Sally.</small></footer>
-<dialog id="file" aria-labelledby="who"></dialog>
-<script src="lore-data.js?5ff16352"></script>
+<footer>That's everybody. Oh, and you. You live here too.</footer>
+<dialog id="card" aria-labelledby="who"></dialog>
+<dialog id="diary" aria-label="Barb's diary"></dialog>
+<script src="lore-data.js?fbf3f4a9"></script>
 <script>
 {
-const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s), add=(s,h)=>$(s).insertAdjacentHTML('beforeend',h);
 /* how far down each head starts in its 640 px picture, so every face lands in the frame */
-const HEAD={evan:93,mason:41,wade:109,paul:106,peter:102,pierce:106,poppy:128,chester:47,barb:92,biologist:62,edward:2,sally:82,mario:99,juniper:65,fiona:127,charles:106,egbert:110,magnus:94,ben:62,marigold:98,marley:38,bart:106,maurice:62,sue:96,darryl:95,barry:150,kaydence:81,mcbums:106,betty:92,hattie:128,bob:105,drbum:33,morgan:62,pat:106};
+const HEAD={evan:93,mason:41,wade:109,paul:106,peter:102,pierce:106,poppy:128,chester:47,biologist:62,edward:2,sally:82,mario:99,juniper:65,fiona:127,charles:106,egbert:110,magnus:94,ben:62,marigold:79,marley:38,bart:106,maurice:62,sue:96,darryl:95,barry:150,kaydence:81,betty:92,hattie:128,drbum:33,morgan:62,pat:106};
 const PHOTO=['gubbins','pip','wizbum','finley','pedro','evil-pedro','barnaby','jojo','polly','mo','bonkers','pickles'];
-const all=DRAWERS.flatMap(([title,color,,list])=>list.map(p=>({id:p[0],name:p[1],crime:p[2],says:p[3],note:p[4],stamp:p[5],title,color})));
-const mug=(p,lazy)=>`<span class="mug">${p.id==='randy'?'<i>?</i>':`<img ${PHOTO.includes(p.id)?'class="photo" width="480" height="480"':`width="313" height="640" style="top:${8-HEAD[p.id]/313*100}%"`} src="lore/${p.id}.webp"${lazy?' loading="lazy"':''} alt="">`}</span>`;
-const split=n=>{const m=n.match(/^(.+?),? (the .+|Keeper .+|Life .+)$/);return m?[m[1],m[2]]:n==='Old McBums'?[n,'the farmer']:n==='Popcorn Polly'?[n,'the gossip']:[n,'no name given']};
+const person=(p,where,color)=>({id:p[0],name:p[1],known:p[2],says:p[3],note:p[4],log:p[5],where,color});
+const all=[...BOBS.map(p=>person(p,"Bob's Bar",'#ffc4dd')),...PLACES.flatMap(([,t,c,,l])=>l.map(p=>person(p,t,c)))];
+const face=(id,lazy)=>`<span class="face">${id==='randy'?'<i>?</i>':`<img ${PHOTO.includes(id)?'class="photo" width="480" height="480"':`width="313" height="640" style="top:${8-HEAD[id]/313*100}%"`} src="lore/${id}.webp${id==='marigold'?'?2':''}"${lazy?' loading="lazy"':''} alt="">`}</span>`;
+const split=n=>{const m=n.match(/^(.+?),? (the .+|Keeper .+|Life .+)$/);return m?[m[1],m[2]]:[n,n==='Popcorn Polly'?'the gossip':'no name given']};
+const cards=l=>l.map(p=>{const[a,b]=split(p[1]);return `<button class="card" data-id="${p[0]}" aria-haspopup="dialog">${face(p[0],1)}<b>${a}</b><em>${b}</em>${p[5]?'<small>has a notebook</small>':''}</button>`}).join('');
 
-/* ---- the drawers ---- */
-$('#files').insertAdjacentHTML('beforeend',DRAWERS.map(([t,c,line,list,log])=>`<section class="drawer" style="--c:${c}"><h2>${t}</h2><p>${line}</p><div class="cards">${
- list.map(p=>{const[a,b]=split(p[1]);return `<button class="card" data-id="${p[0]}" aria-haspopup="dialog">${mug({id:p[0]},1)}<b>${a}</b><em>${b}</em></button>`}).join('')}${log?`<div class="log"><h3>${log[0]}</h3><dl>${log[1].map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl></div>`:''}</div></section>`).join(''));
+/* ---- the page ---- */
+add('#go',[['barb',"Barb and her cats",'#ffb57a'],['bob','Bob and his bar','#ff9fd0'],['mcbums','Old McBums','#a9dd7c'],...PLACES].map(([id,t,c])=>`<a href="#${id}" style="--c:${c}">${t}</a>`).join(''));
+add('#cats',CATS.map(([t,l])=>`<div><ul class="sit">${l.map(n=>`<li><img src="lore/cat-${n.toLowerCase()}.webp" height="300" loading="lazy" alt=""></li>`).join('')}</ul><div class="plank">${l.map(n=>`<span>${n}</span>`).join('')}</div><p>${t}</p></div>`).join(''));
+add('#drinks',DRINKS.map(([n,i,how,does])=>`<li><img src="lore/drink-${i}.png" width="16" height="16" alt=""><div><b>${n}</b>${how}<em>${does}</em></div></li>`).join(''));
+$('#door').style.setProperty('--c','#ffc4dd');
+add('#door',cards(BOBS)+"<p>Bob's used to be a place to put your boots out after the Nether. Then he had dinner somewhere very fancy, and came home with a plan and a napkin full of notes. Tap Magnus to read them.</p>");
+add('#rest',PLACES.map(([id,t,c,line,l])=>`<section class="place" id="${id}" style="--c:${c}"><h3>${t}</h3><p>${line}</p><div class="cards">${cards(l)}</div></section>`).join(''));
+if(TALES.length)for(const t of TALES)t.forEach((x,i)=>{const e=document.createElement(i?'dd':'dt');e.textContent=x;$('#tales dl').append(e)});
 
-/* ---- what friends told ---- */
-$('#files').insertAdjacentHTML('beforeend',`<section class="drawer" id="tales" style="--c:#ffb3f0"><h2>Tall tales</h2><p>Told by friends. Sally only does the filing.</p><div class="log"><h3>Know something Sally doesn't?</h3><dl><dt>/tales</dt><dd>Type it in the game and tell us a story about anybody in town. True, or nearly.</dd></dl></div></section>`);
-/* a browser may still have a lore-data.js from before TALES */
-for(const [who,words] of typeof TALES==='undefined'?[]:TALES)for(const [tag,x] of [['dt',who],['dd',words]]){const e=document.createElement(tag);e.textContent=x;$('#tales dl').append(e)}
+/* ---- Old McBums sings ---- */
+add('#pick',SONG.map(([a])=>`<button aria-pressed="false">${a[0].toUpperCase()+a.slice(1)}</button>`).join(''));
+document.querySelectorAll('#pick button').forEach((b,i,l)=>b.onclick=()=>{const[a,n]=SONG[i];l.forEach(x=>x.ariaPressed=x===b);
+  $('#verse').textContent=`And on that farm he had a ${a}, E-I-E-I-OH! With a ${n} ${n} here, and a ${n} ${n} there, here a ${n}, there a ${n}... Everybody! No? Just me? Alright.`});
 
-/* ---- one file ---- */
-const box=$('#file'); let at=0, from;
+/* ---- a window that opens over the page ---- */
+function open(d){if(!d.open){d.from=document.activeElement;d.showModal();document.documentElement.style.overflow='hidden'} d.scrollTop=0}
+for(const d of document.querySelectorAll('dialog')){
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.tab button'))d.close()});
+  d.addEventListener('close',()=>{document.documentElement.style.overflow='';history.replaceState(null,'',location.pathname);
+    const c=d.id==='card'?$(`[data-id="${all[at].id}"]`):$('#read');c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'})});
+  d.addEventListener('keydown',e=>{const b=d.querySelectorAll('.turn button')[e.key==='ArrowRight'?1:e.key==='ArrowLeft'?0:9];if(b){b.click()}});
+}
+const turn=(d,f)=>d.querySelectorAll('.turn button').forEach((b,i)=>b.onclick=()=>{f(i?1:-1);const n=d.querySelectorAll('.turn button');(n[i].disabled?n[1-i]:n[i]).focus()});
+
+/* ---- one person ---- */
+let at=0;
 function show(i){
-  at=(i+all.length)%all.length; const p=all[at], egg=p.id==='egbert';
-  box.style.setProperty('--c',p.color);
-  box.innerHTML=`<div class="tab"><span>File ${at+1} of ${all.length}</span><button aria-label="Close the file">X</button></div>
-  <div class="paper"><div>${mug(p)}<span class="stamp">${p.stamp}</span></div><div><h3 id="who">${p.name}</h3><dl>
-  <dt>${egg?'egg':'In here for'}</dt><dd>${p.crime}</dd><dt>${egg?'egg':'Says'}</dt><dd>"${p.says}"</dd><dt>${egg?'egg':"Sally's note"}</dt><dd>${p.note}</dd></dl></div></div>
-  <div class="turn"><button>Previous file</button><button>Next file</button></div>`;
-  const [x,back,next]=box.querySelectorAll('button');
-  x.onclick=()=>box.close(); back.onclick=()=>{show(at-1);box.querySelector('.turn button').focus()}; next.onclick=()=>{show(at+1);box.querySelectorAll('.turn button')[1].focus()};
-  box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
-  if(!box.open){from=document.activeElement;box.showModal();document.documentElement.style.overflow='hidden'} box.scrollTop=0;
-  history.replaceState(null,'','#'+p.id);
+  at=(i+all.length)%all.length; const d=$('#card'), p=all[at], egg=p.id==='egbert';
+  d.style.setProperty('--c',p.color);
+  d.innerHTML=`<div class="tab"><span>${p.where}</span><button aria-label="Close">X</button></div>
+  <div class="who">${face(p.id)}<div><h3 id="who">${p.name}</h3><p class="hi">"${p.says}"</p><dl>
+  <dt>${egg?'egg':'Known for'}</dt><dd>${p.known}</dd><dt>${egg?'egg':'Sally says'}</dt><dd>${p.note}</dd></dl></div></div>
+  ${p.log?`<div class="log"><h4>${p.log[0]}</h4><dl>${p.log[1].map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl></div>`:''}
+  <div class="turn"><button>Back</button><button>Who's next?</button></div>`;
+  turn(d,n=>show(at+n)); open(d); history.replaceState(null,'','#'+p.id);
 }
-box.addEventListener('close',()=>{document.documentElement.style.overflow='';history.replaceState(null,'',location.pathname);const c=$(`[data-id="${all[at].id}"]`);(c||from)?.focus({preventScroll:true});c?.scrollIntoView({block:'nearest'})});
-box.addEventListener('click',e=>{if(e.target===box)box.close()});
-box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
-$('#files').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(all.findIndex(p=>p.id===b.dataset.id))});
-const open=()=>{const i=all.findIndex(p=>p.id===location.hash.slice(1).toLowerCase());if(i>=0)show(i)}; addEventListener('hashchange',open); open();
+document.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(all.findIndex(p=>p.id===b.dataset.id))});
 
-/* ---- the line-up ---- */
-$('#row').innerHTML=SUSPECTS.map(([id])=>`<button><img src="lore/${id}.webp" width="313" height="640" alt=""><span>${split(all.find(p=>p.id===id).name)[0]}</span></button>`).join('');
-const row=[...document.querySelectorAll('#row button')];
-row.forEach((b,i)=>b.addEventListener('click',()=>{
-  const [id,q,v]=SUSPECTS[i], did=id==='ben';
-  row.forEach(r=>r.classList.remove('on')); b.classList.add('on',did?'won':'no');
-  $('#tell').innerHTML=`<q>"${q}"</q><p>${v}</p>`;
-  $('#tell').scrollIntoView({block:'nearest'});
-  if(did){row.forEach(r=>r!==b&&r.classList.add('no'));const r=b.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height*.4)}
-}));
-function pop(x,y){
-  if(still)return; const cols=['#6fbf3a','#8be04e','#4f8a2c','#ffc842','#fff'];
-  for(let i=0;i<60;i++){
-    const b=document.createElement('i'), s=8+Math.random()*12|0, a=Math.random()*6.283, r=60+Math.random()*170;
-    b.className='bit'; b.style.cssText=`width:${s*(i%5<3?2:1)}px;height:${s}px;background:${cols[i%5]}`; document.body.append(b);
-    const tx=x+Math.cos(a)*r, ty=y+Math.sin(a)*r;
-    b.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${tx}px,${ty-50}px) rotate(120deg)`,offset:.45},{transform:`translate(${tx+Math.cos(a)*40}px,${ty+230}px) rotate(300deg)`,opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.2,.7,.5,1)'}).onfinish=()=>b.remove();
-  }
+/* ---- the diary ---- */
+let day=0;
+function read(i){
+  day=i; const d=$('#diary'), [when,words,cat]=DIARY[i];
+  d.innerHTML=`<div class="tab"><span>Barb's diary. Private! (Cats may read it.)</span><button aria-label="Close the diary">X</button></div>
+  <div class="page" role="status"><h3>${when}</h3>${words.map(w=>`<p>${w}</p>`).join('')}<img src="lore/cat-${cat}.webp" height="300" alt=""></div>
+  <div class="turn"><button${i?'':' disabled'}>Back</button><button${i<DIARY.length-1?'':' disabled'}>Turn the page</button></div>`;
+  turn(d,n=>read(day+n)); open(d); history.replaceState(null,'','#diary');
 }
+$('#read').onclick=()=>read(0);
+
+/* ---- mcbums.net/lore#somebody ---- */
+const go=()=>{const h=location.hash.slice(1).toLowerCase(), i=all.findIndex(p=>p.id===h);if(i>=0)show(i);else if(h==='diary')read(0);else if(h)document.getElementById(h)?.scrollIntoView({behavior:'instant'})};
+addEventListener('hashchange',go); go(); document.fonts.ready.then(()=>{if(scrollY&&!document.querySelector('dialog[open]'))go()});
 }
 </script>
 </body>
