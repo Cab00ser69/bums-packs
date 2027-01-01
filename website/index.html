@@ -257,7 +257,7 @@ footer small{font-size:15px}
   <p class="snow">Minecraft Java 26.4.1. No mods needed.</p>
 </section>
 
-<a id="party" href="events"><span>New Year’s Eve, all day on <b>December 31</b></span><i>See the party</i></a>
+<a id="party" href="events"><span>What a night. Happy 2027!</span><i>Look back</i></a>
 
 <section id="games">
   <h2>Bums is its own kind of magic</h2>
@@ -355,7 +355,6 @@ footer small{font-size:15px}
 </footer>
 
 <script src="games-data.js?6769a0b6"></script>
-<script src="events-data.js?256e85d0"></script>
 <script>
 {
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -473,13 +472,6 @@ go.addEventListener('click',()=>{
 });
 
 for(const a of document.querySelectorAll('.get'))a.addEventListener('click',e=>{const r=a.getBoundingClientRect();pop(e.clientX||r.left+r.width/2,e.clientY||r.top,party,50)});
-
-/* ---- the party band: whose midnight is next, and the album once it's over ---- */
-const band=$('#party'), partyNow=()=>{
-  const {on,next,over}=newYear(), key=on?on.name:next?.name; if(band.k!==(over?'over':key)){band.k=over?'over':key;
-    band.firstChild.innerHTML=over?'What a night. Happy '+YEAR+'!':on?`<b>Happy New Year, ${on.name}!</b>`:`${next===MIDNIGHTS[0]?'New Year’s Eve starts in':'Midnight in '+next.name+' in'} <b></b>`; if(over)band.lastChild.textContent='Look back'}
-  if(!on&&!over)band.querySelector('b').textContent=until(next.at-Date.now());
-}; partyNow(); setInterval(partyNow,1000);
 
 /* ---- the bar at the top lights up where you are ---- */
 const links=[...document.querySelectorAll('.nav a')], parts=['games','world','lore','join','packs'].map(id=>document.getElementById(id));
