@@ -33,6 +33,15 @@ const DRINKS = [
 /* Old McBums's song: [the animal, the noise it makes], the same ones he sings in the game */
 const SONG = [['cow', 'moo'], ['goat', 'AAAAH'], ['duck', 'quack'], ['creeper', 'sss'], ['penguin', 'honk'], ['tractor', 'putt'], ['teenager', 'ugh']];
 
+/* Pemberton the Piglin's five shelves: [the sign on it, what stands there, what he says about it]. The same things and words as in the game. */
+const SHELVES = [
+  ['Blocks', 'Magma Blocks', 'My cousins run over it. My cousins say ow a lot.'],
+  ['Plants', 'Warped Fungus', 'Hoglins hate this one. So it is a good one.'],
+  ['Useful things', 'Saddle', 'It is for the strider. Please do not look at me like that.'],
+  ['Mini buildings', 'Portal', 'It does not open. I checked twice, and I knocked.'],
+  ['Rare things', 'Dried Ghast', 'It looks sad. It is not sad. It is a raisin.'],
+];
+
 /* Who stands in Bob's section next to him */
 const BOBS = [
     ["magnus", "Magnus the Maitre d'", "Making a whole room sit up straighter.", "Ben carries the ice. I carry the room.", "The ad asked for one may true dee. Ben applied too. He thought it was a sandwich. Sit down at Bob's in town and ask Magnus for the whole story.", ["Bob's notes from the fancy French restaurant", [
