@@ -1,9 +1,9 @@
 /* Every game on the front page's list, one entry each: the table, the pictures on top and what opens under a row all come from here.
    name, color, joke: as you see them. icon: its place in games.png, counted from 0. kind: one of KINDS below, the same as in the game's own /games, and pop for the little ones that start wherever you stand.
-   played: how often friends really played it (see PLAYED BY below). It decides the order, the rank and which six get their picture on top. 0 reads "Be the first!", null means nobody counts it (pop-up games write no rounds).
+   played: how often friends really played it (see PLAYED BY below). It decides the order, the rank and which six get their picture on top. 0 reads "Be the first!", null means nobody counts it (pop-up games write no rounds, and Speedrun got its own door after the count: "New!").
    pic: a 720x540 picture and what's on it, if there is one. No names, chat or scores of friends in it.
    join: the command. who: '1 or 2' or '2 or more'. time: '10 minutes', or '' for as long as you like. how: three short steps. solo: on your own, or ''.
-   A new game: an entry here, its logo at the end of games.png (raise the ?57 and the widths in index.html), the 57 in index.html (twice), then `node tests/games.mjs`.
+   A new game: an entry here, its logo at the end of games.png (raise the ?58 and the widths in index.html and commands.html), the 58 in index.html (twice), then `node tests/games.mjs`.
    mcbums.net/#game-golf opens a game straight away.
    Keep it short, and true: the game's own Rules and How to Play books say the same.
    No numbers that a game's settings can change. No friends' names: anybody can read this file.
@@ -190,7 +190,13 @@ manhunt:{name:'Manhunt',color:'#ff8080',icon:11,kind:'hide',played:38,joke:'Run 
   how:['Dragon fight: all together on one side, straight to the dragon. Fall, and you’re right back. Long chase: one runs and has to beat the dragon, the others hunt. Quick chase: stay free for 15 minutes.',
     'Hunters follow their compass. Knocked out? You come back not far from the chase.',
     'Nobody wants to run? The dice pick. More choices in the settings: armor, wings, beds, flying hunters.'],
-  solo:'Short of friends? Bots hunt along, or one runs for the dragon and you stop it in time. Or try a solo speedrun: the bar at the top points back to your portal, and after a while you hear which way the fortress is. Beat the dragon alone and a giant you dances right there.'},
+  solo:'Short of friends? Bots hunt along, or one runs for the dragon and you stop it in time. Just you and the clock? That’s <a href="#game-speedrun">Speedrun</a>.'},
+speedrun:{name:'Speedrun',color:'#3de8d0',icon:57,kind:'race',played:null,joke:'The dragon has no idea how fast you are.',
+  join:'/speedrun',who:'1 or more',time:'',
+  how:['Pick this week’s race, where everybody gets the very same land, or random land that nobody knows. A village is a short walk away.',
+    'The clock starts with your first step. Nether, blaze rod, the End, dragon: every stop gets its own time, next to your best run.',
+    'Beat the dragon as fast as you can! Fall, and you’re back at the start with empty pockets while the clock runs on. Click a bed on the way, and you come back there.'],
+  solo:'Made for one, and friends can watch. Need a break? Press pause, and your run waits for you. The bar at the top points back to your portal. Practice the dragon first if you like. Beat it in a run, and a giant you dances right there.'},
 spleef:{name:'Spleef Chaos',color:'#cff4ff',icon:3,kind:'last',played:37,joke:'Who needs a floor?',
   pic:['g-spleef.jpg','Two players running across a big floor of snow with shovels, past the holes they dug'],
   join:'/spleef join',who:'2 or more',time:'4 minutes',
