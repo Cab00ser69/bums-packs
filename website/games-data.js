@@ -16,7 +16,7 @@ hideseek:{name:'Hide & Seek',color:'#7cffcb',icon:17,kind:'hide',played:31,joke:
   join:'/hns join',who:'2 or more',time:'30 minutes',
   how:['One hides, everybody else hunts. Then you swap.',
     'Seekers ask questions, and the answers are always true. Every question shows its price first: seconds for the hider, or a challenge you do before the answer. Where nobody can be goes dark, too high or too low as well. Hiding? Sneak to toot your whoopee cushion, if you dare.',
-    'Found them? Click them! Longest time hidden wins. Come late? You seek right away and hide after the others.'],
+    'Found them? Click them! Longest time hidden wins. Come late? You seek right away and hide after the others. Miss picking cards? Turn on Hider’s cards in the lobby: time, a trick or some help.'],
   solo:'Too few friends? Press Bots in the lobby. Or stroll around the maps and look for good spots. In BUMS Town, say hi to Bob, Barb and the cats.'},
 guesswho:{name:'Guess Who',color:'#8de1ff',icon:22,kind:'table',played:4,joke:'Is it a sheep? Good start.',
   pic:['g-sheep.jpg','A red sheep on a pedestal with rows of colorful sheep behind it'],
