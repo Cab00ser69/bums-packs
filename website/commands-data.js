@@ -163,7 +163,7 @@ const SECTIONS=[
  ['/coins','Your coins.',[['/coins pay NAME 5','Give some to a friend'],['/coins hold 10','Take some out to hold'],['/coins put','Put them all back']]],
  ['/bank','A savings jar, coins for a friend, the town pot.',[['/bank jar','Your savings jar'],['/bank send','Coins to a friend, also when they’re away'],['/bank pot','Vote for the next town treat'],['/bank tills','What each place in town sold']]],
  ['/forge','Dream up something of your own.',[['/forge dream WORDS','Say what you’re dreaming of'],['/forge ideas','Some ideas'],['/forge wilder','Make it wilder!'],['/forge make','Yes, that one'],['/forge claim','A dream of yours is finished? Take it']]],
- ['/gubbins','Gubbins the Goblin. Three odd things a day.',[['/gubbins haggle','Try it'],['/gubbins tale','A story'],['/gubbins found','What you got from him so far']]],
+ ['/gubbins','Gubbins the Goblin. Three odd things a day.',[['/gubbins haggle','Try it'],['/gubbins tale','A story'],['/gubbins found','What you got from him so far'],['Grub’s Pawnshop','Next to Gubbins at the Riverside Market. He buys your plain things for coins, the same price for everybody, up to 100 coins a day. In the compass: Shops']]],
  ['/edward','Enchants, more and bigger than you know them. Try Toot Toot trousers: sneak, jump, and up you go!',[['/edward sets','Sets of armor that go together'],['/edward save','Put your enchanted books in the library']]],
  ['/gift','Give a friend a look from the shop.',[['/unwrap','Open one you got']]],
  ['/trash','Randy the Raccoon takes what you don’t want. He only asks about very special things.']
