@@ -20,6 +20,8 @@ const DIARY = [
   ['Saturday', ['Looked at the real stars with Bob, out on his deck. I said that one looks like Nutmeg.', "He said Nutmeg is all the dark bits in between, keeping the stars from falling out.", 'I had to look at my shoes for a while.'], 'nutmeg'],
   ['Sunday', ['Bob walked me home the long way. Past the fountain. One slow dance. Good night at my door.', 'Told the cats all about it. Butterscotch wanted to hear it twice.'], 'butterscotch'],
   ['Monday again', ['Magnus says Bob drinks his coffee black. He always has.', 'He has ordered a latte here every single day.', "Made a heart in today's. Didn't say it was a cat."], 'toffee'],
+  ['Tuesday again', ['The whole town is talking about Bob. A piglin walked into his bar, and Bob taught him to talk.', 'I told him he was a hero. He said he only poured a drink, and went to wash a glass.', 'The glass was clean. His ears were pink.'], 'waffles'],
+  ['Wednesday again', ["Pemberton's shop is open! Bob helped with all of it, then told everybody Pemberton did it himself. Bob clapped the longest.", 'Tonight I started a list of everything that is wrong with Bob.', 'The list is empty. Cinnamon is asleep on it.'], 'cinnamon'],
 ];
 
 /* A few of Bob's drinks: [name, picture, how it happened, what it does in the game] */
