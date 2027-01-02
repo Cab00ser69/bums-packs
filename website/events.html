@@ -49,9 +49,10 @@ code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;w
 .film{border:6px solid var(--gold);background:#000;align-self:start}
 .film video{display:block;width:100%;height:auto}
 .film figcaption{background:var(--gold);color:var(--ink);padding:9px 16px 12px;font-size:clamp(18px,1.9vw,22px);line-height:1.2}
-.steps{list-style:none;padding:0;display:grid;gap:22px}
-.steps b{display:block;font-weight:400;color:var(--gold);font-size:clamp(25px,2.7vw,32px);line-height:1.1}
-.steps li{font-size:20px;line-height:1.3;max-width:26em}
+.us{text-align:center;font-size:clamp(21px,2.2vw,25px);line-height:1.3}
+.us p{text-wrap:balance;margin-top:16px}
+.us .big{font-family:Lucky,Lilita,sans-serif;font-size:clamp(110px,15vw,190px);line-height:.85;color:var(--gold);margin:0;-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .05em 0 var(--ink))}
+.us .of{font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--pale);margin-top:10px}
 .top,.flags{grid-column:1/-1}
 .flags h3{font-size:clamp(26px,3.4vw,40px);line-height:1.1;color:var(--gold)}.flags p{margin-top:6px;line-height:1.3}
 .flags>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}
@@ -61,7 +62,10 @@ code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;w
 
 /* the 26 */
 #hours{background:var(--deep)}
-#hours h2{color:var(--cream)}
+#hours{padding-block:clamp(36px,4.5vw,60px)}
+summary{display:table;margin:auto;cursor:pointer;list-style:none;background:var(--gold);color:var(--ink);font-size:clamp(22px,2.4vw,28px);line-height:1.1;padding:11px 24px 18px;box-shadow:inset 0 5px 0 var(--pale),inset 0 -8px 0 #d68c28}
+summary::-webkit-details-marker{display:none}summary:hover{background:#ffd566}
+details[open]>summary{margin-bottom:26px}
 .flag{display:inline-block;width:30px;height:18px;image-rendering:pixelated;margin-left:9px;vertical-align:.02em}.flag.little{width:20px;height:12px;image-rendering:auto;vertical-align:.12em}
 .lead{font-size:clamp(21px,2.4vw,27px);line-height:1.3;margin-top:12px;max-width:32em;text-wrap:pretty}
 #list{list-style:none;padding:0;margin-top:34px;columns:3;column-gap:34px}
@@ -70,7 +74,7 @@ code{font:inherit;background:var(--ink);color:var(--gold);padding:1px 10px 3px;w
 #list b{font-weight:400;font-size:23px}
 #list small{grid-column:2;font-size:16.5px;color:#c3c5ff}
 #list .day{grid-column:1/-1;color:#c3c5ff;font-size:17px;padding-bottom:5px}
-.too{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px}
+.too{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),600px));justify-content:center;gap:28px;margin-top:44px}
 .card{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink)}
 .card img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .card>div{padding:20px 22px 24px}
@@ -101,7 +105,7 @@ footer{padding:44px max(5vw,16px) 56px;text-align:center;color:#c3c5ff}
 footer p{font-size:clamp(23px,3vw,32px);line-height:1.25;color:var(--pale);text-wrap:balance;margin-bottom:12px}
 footer small{font-size:16px}
 [hidden]{display:none!important}
-@media(max-width:1000px){#show .w{grid-template-columns:minmax(0,1fr)}#list{columns:2}.too{grid-template-columns:1fr}}
+@media(max-width:1000px){#show .w{grid-template-columns:minmax(0,1fr)}#list{columns:2}}
 @media(max-width:700px){
 #newyear{min-height:540px;height:calc(88svh - var(--bar))}
 .next{gap:8px 22px;padding-block:14px 20px}
@@ -137,18 +141,18 @@ footer small{font-size:16px}
 </section>
 
 <section id="show"><div class="w">
-  <div class="top"><h2>How New Year’s Eve was</h2>
-  <p class="lead">It was midnight 26 times, once for every time zone. We rang in every single one.</p></div>
+  <div class="top"><h2>It was midnight 26 times</h2>
+  <p class="lead">Once for every time zone, one little hill. Some of us watched the sky. Some of us were mid-race, mid-build or fast asleep. It was still ours.</p></div>
   <figure class="film"><video src="events/peek.mp4" poster="events/peek.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="A glittering ball sinks onto the palace dome, the numbers 2027 light up in rainbow colors, and fireworks burst around them"></video><figcaption>Filmed at a rehearsal. Yes, we rehearsed.</figcaption></figure>
-  <ol class="steps">
-    <li><b>The ball dropped</b>As big as a house, down a golden beam onto the Palace dome. Then up again for the next one.</li>
-    <li><b>We counted</b>Ten, nine, eight. Every hour, from 3 AM to 4 AM the next day, Mountain time.</li>
-    <li><b>The sky said 2027</b>In rainbow, with a minute and a half of fireworks each time.</li>
-    <li><b>Bob poured</b>A fresh glass of bubbly was waiting at every midnight. His arm is fine.</li>
-  </ol>
+  <div class="us">
+    <p class="big">49</p>
+    <p class="of">hours of us, in a 25-hour party</p>
+    <p>That’s everybody’s time in the game, all added up. Since Christmas Eve it’s more than 220.</p>
+    <p>Nobody saw all of it. It was magic anyway.</p>
+  </div>
   <div class="flags">
     <h3>43 flags, drawn in sparks</h3>
-    <p>One for every country on the list. These five were the biggest.</p>
+    <p>Everybody’s home got its moment over the Palace. Bob poured bubbly at every single midnight. His arm is fine.</p>
     <div>
       <figure><img src="events/flag-australia.jpg" width="480" height="300" loading="lazy" alt="The flag of Australia drawn in glowing sparks in the night sky over the palace dome"><figcaption>Australia</figcaption></figure>
       <figure><img src="events/flag-georgia.jpg" width="480" height="300" loading="lazy" alt="The flag of Georgia drawn in glowing sparks in the night sky over the palace dome"><figcaption>Georgia</figcaption></figure>
@@ -160,9 +164,9 @@ footer small{font-size:16px}
 </div></section>
 
 <section id="hours"><div class="w">
-  <h2>26 midnights, 26 shows</h2>
+  <details><summary>See all 26 midnights</summary>
   <p class="lead" id="yours">Every one got the whole show, from 3 AM on December 31 to 4 AM on January 1, Mountain time.</p>
-  <ol id="list"></ol>
+  <ol id="list"></ol></details>
   <noscript><p class="lead">The list needs JavaScript.</p></noscript>
   <div class="too">
     <div class="card" id="tree"><img src="events/newtree.jpg" width="420" height="505" loading="lazy" alt="The tall tree in the town park, now midnight blue and gold, with 2027 glowing above its star"><div><h3>The tree got dressed up</h3><p>Midnight blue and gold, until the end of January 1. If you haven’t opened your present yet, it’s still under there.</p><code>/tree</code></div></div>
