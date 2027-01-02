@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS</title>
-<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. Pictures of its six most played games, one little pop-up game that changes every day, a sortable table of all 57 games with pixel logos where every row opens and explains how the game goes, and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a row of silly villagers with a button to the page about everybody in town, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
+<meta name="claude:search" content="Home page of mcbums.net, a friends-only Minecraft server. Pictures of its six most played games, one little pop-up game that changes every day, a sortable table of all 58 games with pixel logos where every row opens and explains how the game goes (Speedrun shows a little runner on a track and counts down to the week's new land), and a button that picks a game, pictures of the world, a block to punch, how to join on Java or on a phone with copy buttons, a bar of links at the top, a row of silly villagers with a button to the page about everybody in town, a button to a page of all commands, and four optional packs (Feather, Feather Build, Dream, Dream Build) for Lunar and CurseForge, with a button to a pack picker. Bright pixel-art rainbow beams and a red present. A Minecraft server website or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Welcome home. Bums is its own kind of magic.">
 <meta name="robots" content="noindex">
@@ -78,14 +78,14 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .today{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;gap:0 34px;max-width:940px!important;margin-block:8px 52px;padding:22px 26px 26px 22px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 6px var(--ink);text-align:left}
 .today[hidden]{display:none}
 .today>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 0 0 5px var(--ink)}
-.today>i{justify-self:center;width:192px;height:192px;background:url(games.png?57) calc(var(--n)*-192px) 0/10944px 192px;image-rendering:pixelated}
+.today>i{justify-self:center;width:192px;height:192px;background:url(games.png?58) calc(var(--n)*-192px) 0/11136px 192px;image-rendering:pixelated}
 .today p{margin:0;font-size:20px;line-height:1.3}.today small{font-size:19px;color:#a02a6a}
 #games .today h3{margin:2px 0 6px;font-size:clamp(30px,3.6vw,42px)}
 .today .f label{grid-column:1/-1}
 .today .f{margin:16px 0 14px;grid-template-columns:minmax(0,1fr) auto}
 .today .all{background:none;color:#7a1f8a;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px;font-size:19px;text-align:left}
 .today .all:hover{color:var(--ink)}
-@media(max-width:700px){.today{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 16px 14px}.today>img{aspect-ratio:3/2}.today>i{width:128px;height:128px;background-size:7296px 128px;background-position-x:calc(var(--n)*-128px)}}
+@media(max-width:700px){.today{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 16px 14px}.today>img{aspect-ratio:3/2}.today>i{width:128px;height:128px;background-size:7424px 128px;background-position-x:calc(var(--n)*-128px)}}
 .kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-block:22px 26px}
 .kinds button{background:var(--ink);color:var(--c);padding:7px 16px 11px;min-height:44px;font-size:19px;line-height:1.2}
 .kinds button:hover{background:#4a1460}
@@ -106,7 +106,7 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .rank i{display:block;height:8px;background:linear-gradient(var(--gold),var(--gold)) 0/var(--w) 100% no-repeat #5a2a70}
 .rank span{color:#d9ccff;font-size:17px}
 .name>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;align-items:center;font-size:18px;color:#efe6ff}
-.name i{grid-row:1/3;width:64px;height:64px;background:url(games.png?57) calc(var(--n)*-64px) 0/3648px 64px;image-rendering:pixelated}
+.name i{grid-row:1/3;width:64px;height:64px;background:url(games.png?58) calc(var(--n)*-64px) 0/3712px 64px;image-rendering:pixelated}
 .name button{padding:0;align-self:end;justify-self:start;text-align:left;font-size:26px;line-height:1.1;color:var(--c)}
 .name span{align-self:start;margin-top:3px}
 .kind{color:var(--k)}
@@ -120,7 +120,17 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .tale li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:center}
 .tale li::before{content:counter(s);background:var(--ink);color:var(--c);height:38px;display:grid;place-items:center;font-size:23px;line-height:1;padding-bottom:3px}
 .solo{margin-top:18px;font-size:19px;line-height:1.3;color:#5a3c68;max-width:46em}
-.solo b{font-weight:400;color:var(--ink)}
+.solo b{font-weight:400;color:var(--ink)}.solo a{color:#a3172a;text-underline-offset:3px}
+/* Speedrun: the run as a little track, and when the week's land changes */
+.track{--u:4px;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;height:164px;padding:0;overflow:hidden;box-shadow:0 0 0 5px var(--ink);color:#fff;text-align:right}
+.zone{position:relative;padding:9px 12px;font-size:20px;line-height:1.1;text-shadow:0 2px 0 var(--ink),0 0 6px var(--ink);background:repeating-linear-gradient(90deg,#0002 0 calc(var(--u)*4),#0000 0 calc(var(--u)*8)) 0 100%/100% 32px no-repeat,linear-gradient(0deg,var(--low) 24px,var(--top) 24px 32px,var(--air) 32px)}
+.track i{position:absolute;bottom:32px;image-rendering:pixelated;background-size:auto 100%;height:calc(var(--u)*12)}
+.zone i{right:14px;width:calc(var(--u)*12)}
+.runner{left:10px;width:calc(var(--u)*10)}
+.runner.dash::before{content:"";position:absolute;right:100%;top:25%;width:60px;height:50%;background:repeating-linear-gradient(#3de8d0 0 4px,#0000 0 10px);mask:linear-gradient(90deg,#0000,#000)}
+.land{margin-top:20px;font-size:19px;line-height:1.3;color:#5a3c68}
+.land b{display:block;font-weight:400;font-size:clamp(23px,2.6vw,30px);line-height:1.15;color:var(--ink);margin-bottom:4px;text-wrap:balance}
+@media(max-width:700px){.track{--u:3px;height:128px}.zone{padding:8px 7px;font-size:16px}.zone i{right:7px}}
 .tale .f{margin-top:20px;grid-template-columns:auto minmax(0,1fr) auto;max-width:640px}
 @media(max-width:900px){.tale.pic{grid-template-columns:minmax(0,1fr)}.tale img{aspect-ratio:2/1}.kind,.list th.k{display:none}}
 @media(max-width:700px){
@@ -133,7 +143,7 @@ section{position:relative;padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .row{display:grid;grid-template-columns:auto auto minmax(0,1fr) 34px;gap:0 14px;padding:12px 12px 13px;border-top:2px solid #4a1460;align-items:center}
 .row td{padding:0;border:0}
 .row .name{grid-column:1/4}.row .arrow{grid-area:1/4;padding:0 6px 0 0}
-.name>div{grid-template-columns:52px minmax(0,1fr);gap:0 12px;font-size:16.5px}.name i{width:52px;height:52px;background-size:2964px 52px;background-position-x:calc(var(--n)*-52px)}
+.name>div{grid-template-columns:52px minmax(0,1fr);gap:0 12px;font-size:16.5px}.name i{width:52px;height:52px;background-size:3016px 52px;background-position-x:calc(var(--n)*-52px)}
 .name button{font-size:23px}
 .rank,.who,.time{grid-row:2;margin-top:6px;font-size:16px;color:#d9ccff}
 .rank{width:52px;text-align:center;order:-1}.rank b{font-size:20px;margin:0}.who::after{content:" players"}.rank i{display:none}.rank span{display:block;width:52px;font-size:13px;line-height:1}
@@ -261,7 +271,7 @@ footer small{font-size:15px}
 
 <section id="games">
   <h2>Bums is its own kind of magic</h2>
-  <p class="count"><b>57</b> games. Zero homework.</p>
+  <p class="count"><b>58</b> games. Zero homework.</p>
   <h3>Friends play these most</h3>
   <div class="stars"></div>
   <button id="pick">Pick one for me!</button>
@@ -354,7 +364,7 @@ footer small{font-size:15px}
   <small>Made with love and BUMS magic: friends, big ideas and a helpful AI, all together. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</small>
 </footer>
 
-<script src="games-data.js?6769a0b6"></script>
+<script src="games-data.js?93f01487"></script>
 <script>
 {
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -411,20 +421,54 @@ $('.stars').innerHTML=loved.filter(id=>GAMES[id].pic).slice(0,6).map(id=>{const 
 for(const id of loved){
   const x=GAMES[id], k=KINDS[x.kind], tr=document.createElement('tr'), more=document.createElement('tr');
   tr.className='row'; more.className='more'; more.hidden=true; more.id='how-'+id; tr.setAttribute('role','row'); more.setAttribute('role','row'); tr.style.setProperty('--c',x.color); more.style.setProperty('--c',x.color);
-  tr.innerHTML=`<td role="cell" class="rank" style="--w:${Math.max(4,Math.round(x.played/top*100))}%">${x.played?(place(id)>10?'':`<b>#${place(id)}</b>`)+'<i></i>':x.played===0?'<span>Be the first!</span>':x.kind==='pop'?'<span>Anywhere</span>':''}</td>
+  tr.innerHTML=`<td role="cell" class="rank" style="--w:${Math.max(4,Math.round(x.played/top*100))}%">${x.played?(place(id)>10?'':`<b>#${place(id)}</b>`)+'<i></i>':x.played===0?'<span>Be the first!</span>':`<span>${x.kind==='pop'?'Anywhere':'New!'}</span>`}</td>
   <td role="cell" class="name"><div>${icon(x)}<button aria-expanded="false" aria-controls="how-${id}">${x.name}</button><span>${x.joke}</span></div></td>
   <td role="cell" class="kind" style="--k:${k[1]}">${k[0]}</td><td role="cell" class="who">${x.who}</td><td role="cell" class="time">${x.time||'As long as you like'}</td><td role="cell" class="arrow"></td>`;
   tr.addEventListener('click',()=>open(id,more.hidden));
   rows[id]=[tr,more];
 }
+/* Speedrun's row: the four stops of a run with somebody dashing past them, and when the weekly race gets new land.
+   That is Monday 0:00 in Denver, as in the game (Week.java in bums-manhunt). node tests/speedrun.mjs checks it */
+const newLand=(now,at=t=>Date.parse(new Date(t).toLocaleString('sv-SE',{timeZone:'America/Denver'}).replace(' ','T')+'Z'))=>{now-=now%1e3;const D=864e5,wall=at(now),monday=(Math.floor((wall/D-4)/7)*7+11)*D,t=now+monday-wall;return t+monday-at(t)};
+const howLong=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),d=m/1440|0,h=(m%1440)/60|0,say=(n,w)=>n?`${n} ${w}${n>1?'s':''} `:'';return (say(d,'day')+say(h,'hour')+(d?'':say(m%60,'minute'))).trim()};
+const INK={k:'#1a1026',o:'#3b2a5c',v:'#a04df0',p:'#e0a8ff',y:'#ffd84a',n:'#ff9a2c',w:'#ffffff',e:'#1d8f7c',t:'#3de8d0',s:'#ffcf9e',h:'#6b3f1d',b:'#3a55c8',g:'#b9b0cc'};
+const sprite=rows=>{const c=document.createElement('canvas'),l=rows.split('|'),q=c.getContext('2d');c.width=l[0].length;c.height=l.length;l.forEach((r,y)=>[...r].forEach((k,x)=>{if(INK[k]){q.fillStyle=INK[k];q.fillRect(x,y,1,1)}}));return `background-image:url(${c.toDataURL()})`};
+const STOPS=[
+['Nether','#7cc8ff','#62b83c','#8a5c3a','.oooooooooo.|.okoooookoo.|.oovvpvvvoo.|.oovpvvvvko.|.oovvvvpvoo.|.okvvvpvvoo.|.oopvvvvvoo.|.oovvpvvvko.|.oovvvvvpoo.|.okvpvvvvoo.|.ooooookooo.|.oooooooooo.'],
+['Blaze rod','#5e1420','#a8323c','#6e1f2a','..........w.|.........yyw|........yyyn|.......yyyn.|......yywn..|.....yyyn...|....yyyn....|...yywn.....|..yyyn......|.yyyn.......|.nyn........|..n.........'],
+['The End','#4a5064','#9a9aa4','#74747e','............|....eeee....|..eettttee..|..etwttkte..|.ettwkkktte.|.etttkwktte.|.etttkkktte.|.etttkkktte.|..ettkktte..|..eettttee..|....eeee....|............'],
+['Dragon','#43277a','#f0efb4','#cfce8e','......g...g.|.....gg..gg.|....kkkkkkk.|..kkkkkkkkkk|.kkvpkkkvpkk|kkkkkkkkkkkk|kgkkgkkkkkkk|kkkkkkkkkkk.|.w.w.w.kkkk.|..kkkkkkkkkk|.kkkkkkkkkkk|..........kk']];
+const TRACK=`<div><${still?'div role="img"':'button'} class="track" aria-label="The run: into the Nether, a blaze rod, the End, and then the dragon.${still?'':' Press to run it again.'}">${STOPS.map(([n,air,top,low,art])=>`<span class="zone" style="--air:${air};--top:${top};--low:${low}">${n}<i style="${sprite(art)}"></i></span>`).join('')}<i class="runner" style="${sprite('...hhhh......hhhh...|...hsss......hsss...|...hsks......hsks...|...ssss......ssss...|..tttt.s....tttt....|.stttts.....tttt....|.s.ttt......tsst....|...ttt......tttt....|...bbbb......bbb....|..bb..bb.....bbb....|.bb....b.....bb.....|.k.....kk....kkk....')}"></i></${still?'div':'button'}>
+    <p class="land"><b></b><span></span></p></div>`;
+function race(more){
+  const track=more.querySelector('.track'), man=track.querySelector('.runner'), stops=[...track.querySelectorAll('.zone i')], [big,small]=more.querySelector('.land').children;
+  const tell=()=>{const t=newLand(Date.now()),d=new Date(t); big.textContent=`New land for the weekly race in ${howLong(t-Date.now())}`;
+    small.textContent=`Until then everybody runs the very same one. On your clock that’s ${d.toLocaleDateString('en-US',{weekday:'long'})} at ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.`};
+  tell(); setInterval(tell,2e4); if(still)return;
+  const dash=()=>{
+    track.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    const from=man.offsetLeft, x=stops.map(s=>s.parentNode.offsetLeft+s.offsetLeft), far=x[3]-man.offsetWidth-from, time=2600, w=man.offsetWidth;
+    man.classList.add('dash'); man.animate([{backgroundPositionX:'0'},{backgroundPositionX:-2*w+'px'}],{duration:260,easing:'steps(2)',iterations:time/260});
+    stops.forEach((s,i)=>{const delay=time*Math.min(1,(x[i]-from)/far);
+      s.animate([{filter:'brightness(.7)',transform:'none'},{filter:'brightness(1.6)',transform:'translateY(-22px) scale(1.25)',offset:.4},{filter:'none',transform:'none'}],{duration:420,delay,fill:'backwards',easing:'ease-out'});
+      if(i<3)man.animate([{translate:'0 0'},{translate:'0 -26px'},{translate:'0 0'}],{duration:380,delay:delay-120,easing:'ease-in-out'})});
+    man.animate([{transform:'none'},{transform:`translateX(${far}px)`}],{duration:time,fill:'forwards'}).onfinish=()=>{
+      man.classList.remove('dash'); if(more.hidden)return;
+      const r=stops[3].getBoundingClientRect(); pop(r.left+r.width/2,r.top+r.height/2,['#3de8d0','#fff',...party],40);
+      man.animate([{translate:'0 0'},{translate:'0 -18px'},{translate:'0 0'}],{duration:300,iterations:3})};
+  };
+  track.onclick=dash;
+  new IntersectionObserver((e,o)=>{if(e.at(-1).isIntersecting){o.disconnect();dash()}},{threshold:.9}).observe(track);
+}
 function open(id,yes=true){
   const x=GAMES[id], [tr,more]=rows[id];
   if(yes&&!more.firstChild){
-    more.innerHTML=`<td role="cell" colspan="6"><div class="tale${x.pic?' pic':''}"><div><ol>${x.how.map(s=>`<li>${s}</li>`).join('')}</ol>
+    more.innerHTML=`<td role="cell" colspan="6"><div class="tale${x.pic?' pic':''}">${id==='speedrun'?TRACK:''}<div><ol>${x.how.map(s=>`<li>${s}</li>`).join('')}</ol>
     ${x.solo?`<p class="solo"><b>All by yourself?</b> ${x.solo}</p>`:''}
     <div class="f"><label>Type this in the game</label><output>${x.join}</output><button data-copy="${x.join}">Copy</button></div></div>
     ${x.pic?`<img src="${x.pic[0]}" alt="${x.pic[1]}">`:''}</div></td>`;
-    copier(more.querySelector('[data-copy]'));
+    copier(more.querySelector('[data-copy]')); if(id==='speedrun')race(more);
+    more.querySelectorAll('.solo a').forEach(a=>a.onclick=e=>{e.preventDefault();visit(a.hash.slice(6),true)});
   }
   more.hidden=!yes; tr.classList.toggle('open',yes); tr.querySelector('button').setAttribute('aria-expanded',yes);
   history.replaceState(null,'',yes?'#game-'+id:location.pathname);
@@ -492,7 +536,7 @@ const pops=ids.filter(id=>GAMES[id].kind==='pop'), day=new Date(), pick=pops[Mat
 box.innerHTML=`${x.pic?`<img src="${x.pic[0]}" loading="lazy" alt="${x.pic[1]}">`:icon(x)}<div><small>Today’s pop-up game</small><h3>${x.name}</h3><p>${x.how[0]} ${x.how[1]}</p>
 <div class="f"><label>Type this wherever you stand</label><output>${x.join}</output><button data-copy="${x.join}">Copy</button></div><button class="all">See all ${pops.length} pop-up games</button></div>`;
 box.querySelector('.all').onclick=()=>{only('pop'); scrollTo({top:chips.getBoundingClientRect().top+scrollY-$('.nav').offsetHeight-20,behavior:still?'auto':'smooth'}); chips.querySelector('[data-k=pop]').focus({preventScroll:true})}}
-document.querySelectorAll('[data-copy]').forEach(copier); byLink();
+document.querySelectorAll('[data-copy]').forEach(copier); document.fonts.ready.then(byLink); // with the real letters in, the list keeps its height
 
 /* ---- the One Block: every texture is painted here ---- */
 const noise=(cols,extra)=>shade=>{

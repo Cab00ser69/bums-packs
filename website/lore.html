@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MC BUMS lore</title>
-<meta name="claude:search" content="Lore page of mcbums.net, a friends-only Minecraft server, titled Meet the town. Three big sections come first: Barb the barista with her ten blocky cats on wooden shelves and a diary that opens, Bob the bartender with four potion bottles and the Piggy Pinker story, and Old McBums the farmer with a song you pick the animal for. Then the police, with a station log and six folders of silly small cases that open with a red stamp. Then everybody else in town grouped by where they work, as faces that open a little card. Characters, cast page or villager backstories.">
+<meta name="claude:search" content="Lore page of mcbums.net, a friends-only Minecraft server, titled Meet the town. Three big sections come first: Barb the barista with her ten blocky cats on wooden shelves and a diary that opens, Bob the bartender with four potion bottles the Piggy Pinker story and Pemberton the Piglin who lives under the bar, and Old McBums the farmer with a song you pick the animal for. Then the police, with a station log and six folders of silly small cases that open with a red stamp. Then everybody else in town grouped by where they work, as faces that open a little card. Characters, cast page or villager backstories.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Barb and her ten cats, Bob and his bar, Old McBums and his farm, and everybody else in town.">
 <meta name="robots" content="noindex">
@@ -76,6 +76,14 @@ h1{font-size:clamp(46px,7vw,84px)}
 #pig h3{font:400 clamp(28px,3.6vw,42px)/1 Lucky,Lilita,sans-serif;margin-bottom:14px}
 #pig p+p{margin-top:10px}
 #pig .now{margin-top:18px;padding-top:16px;border-top:4px solid #e0709a}
+#haggler{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,30vw,350px);gap:clamp(18px,4vw,48px);align-items:center;margin-top:44px}
+#haggler img{display:block;width:100%;height:auto;box-shadow:0 0 0 5px var(--ink)}
+#haggler h3{font:400 clamp(28px,3.6vw,42px)/1 Lucky,Lilita,sans-serif;color:#ffb5cf;margin-bottom:12px}
+#haggler p+p{margin-top:10px}
+#shelves{margin-top:22px;list-style:none;padding:0}
+#shelves li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center;padding:10px 0 12px;border-bottom:7px solid #8c2f45;line-height:1.25}
+#shelves span{background:#6b2136;color:#ffe3c2;text-align:center;padding:5px 6px 8px;box-shadow:0 4px 0 #3b0d1f}
+#shelves b{display:block;font-weight:400;color:var(--gold)}
 #door{display:flex;align-items:center;gap:24px;padding-top:44px}
 #door .card{flex:0 0 170px}
 /* Old McBums */
@@ -157,7 +165,7 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
 @media(max-width:700px){
 .intro,.flip .intro{grid-template-columns:minmax(0,1fr);gap:0}.intro>div{padding-bottom:20px}.intro>img,.flip .intro>img{order:1;width:min(58%,230px);margin:auto}
 #go a{padding:7px 13px 11px;font-size:19px}
-#pig{grid-template-columns:1fr}
+#pig,#haggler{grid-template-columns:minmax(0,1fr)}#haggler img{order:-1}#shelves li{grid-template-columns:96px minmax(0,1fr);gap:12px}
 #police .cards{gap:12px 10px}#police .card b{font-size:17px;padding-top:8px}#police .card em{font-size:13.5px;padding-inline:3px}#desk{grid-template-columns:minmax(0,1fr)}#book{padding:20px 14px 16px}#cases{gap:22px 14px}.case{font-size:20px;padding:14px 12px 16px}
 #door{align-items:start;gap:18px}#door .card{flex-basis:132px}
 .cards,#rest .cards{grid-template-columns:repeat(3,1fr);gap:12px}#rest .card b,.card b{font-size:18px;padding-inline:4px}#rest .card em,.card em{font-size:14.5px;padding-inline:4px}.card small{font-size:14.5px}
@@ -219,8 +227,15 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
     <p>Bob says he only poured a drink. <a href="#barb">Barb</a> knows better.</p>
     <p class="now">It's on the menu now. For eight minutes you don't burn, you hit a little harder, and piglins think you're family. Brutes don't.</p>
   </div></article>
+  <article id="haggler"><div>
+    <h3>Pemberton the Piglin</h3>
+    <p>That's him. He's the first pig who ever learned English, and the first one to live up here. He stayed right where he walked in, downstairs under the bar.</p>
+    <p>Bob calls him sir, so he thinks he's rather fancy. Give him a minute and he'll mention Bob again. Villagers are still a bit of a mystery to him. One of them said "hrmm", he said "hrmm" back, and now he thinks he may have bought a library.</p>
+    <p>In the game he's under Bob's Bar, in his own little shop. It's called the Nether Nook. He takes gold, never coins. Don't ask to buy his gold, that's his money. A few things from his shelves:</p>
+    <ul id="shelves"></ul>
+  </div><img src="lore/haggler.webp" width="540" height="680" loading="lazy" alt="A piglin in a small brown hat with a teal feather, a golden monocle and a red vest, holding a ledger in front of a Nether portal"></article>
   <div id="door"></div>
-  <p class="game">Thirsty? In the game, <code>/menu</code> brings you to the bar. Every drink is one coin.</p>
+  <p class="game">Thirsty? In the game, <code>/menu</code> brings you to the bar, where every drink is one coin, and to the Nether Nook below it.</p>
 </div></section>
 <section id="mcbums" class="star"><div class="w">
   <div class="intro">
@@ -249,7 +264,7 @@ footer{padding:30px 16px 60px;text-align:center;font-size:clamp(22px,3vw,30px);c
 <dialog id="card" aria-labelledby="who"></dialog>
 <dialog id="file" aria-labelledby="title"></dialog>
 <dialog id="diary" aria-label="Barb's diary"></dialog>
-<script src="lore-data.js?e48b554c"></script>
+<script src="lore-data.js?d8a8d626"></script>
 <script>
 {
 const $=s=>document.querySelector(s), add=(s,h)=>$(s).insertAdjacentHTML('beforeend',h);
@@ -266,6 +281,7 @@ const cards=l=>l.map(p=>{const[a,b]=split(p[1]);return `<button class="card" dat
 add('#go',[['barb',"Barb and her cats",'#ffb57a'],['bob','Bob and his bar','#ff9fd0'],['mcbums','Old McBums','#a9dd7c'],['police','Bums PD','#7dc0ff'],['rest','Everybody else','#d9a3ff']].map(([id,t,c])=>`<a href="#${id}" style="--c:${c}">${t}</a>`).join(''));
 add('#cats',CATS.map(([t,l])=>`<div><ul class="sit">${l.map(n=>`<li><img src="lore/cat-${n.toLowerCase()}.webp" height="300" loading="lazy" alt=""></li>`).join('')}</ul><div class="plank">${l.map(n=>`<span>${n}</span>`).join('')}</div><p>${t}</p></div>`).join(''));
 add('#drinks',DRINKS.map(([n,i,how,does])=>`<li><img src="lore/drink-${i}.png" width="16" height="16" alt=""><div><b>${n}</b>${how}<em>${does}</em></div></li>`).join(''));
+add('#shelves',SHELVES.map(([s,n,t])=>`<li><span>${s}</span><div><b>${n}</b>${t}</div></li>`).join(''));
 $('#door').style.setProperty('--c','#ffc4dd');
 add('#door',cards(BOBS)+"<p>Magnus brings the drinks. Bob hired him after one dinner at a very fancy restaurant. Tap Magnus to read what Bob wrote down that night.</p>");
 const book=([t,l])=>`<h4>${t}</h4><dl>${l.map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl>`;

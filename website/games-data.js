@@ -1,9 +1,9 @@
 /* Every game on the front page's list, one entry each: the table, the pictures on top and what opens under a row all come from here.
    name, color, joke: as you see them. icon: its place in games.png, counted from 0. kind: one of KINDS below, the same as in the game's own /games, and pop for the little ones that start wherever you stand.
-   played: how often friends really played it (see PLAYED BY below). It decides the order, the rank and which six get their picture on top. 0 reads "Be the first!", null means nobody counts it (pop-up games write no rounds).
+   played: how often friends really played it (see PLAYED BY below). It decides the order, the rank and which six get their picture on top. 0 reads "Be the first!", null means nobody counts it (pop-up games write no rounds, and Speedrun got its own door after the count: "New!").
    pic: a 720x540 picture and what's on it, if there is one. No names, chat or scores of friends in it.
    join: the command. who: '1 or 2' or '2 or more'. time: '10 minutes', or '' for as long as you like. how: three short steps. solo: on your own, or ''.
-   A new game: an entry here, its logo at the end of games.png (raise the ?57 and the widths in index.html), the 57 in index.html (twice), then `node tests/games.mjs`.
+   A new game: an entry here, its logo at the end of games.png (raise the ?58 and the widths in index.html and commands.html), the 58 in index.html (twice), then `node tests/games.mjs`.
    mcbums.net/#game-golf opens a game straight away.
    Keep it short, and true: the game's own Rules and How to Play books say the same.
    No numbers that a game's settings can change. No friends' names: anybody can read this file.
@@ -15,7 +15,7 @@ hideseek:{name:'Hide & Seek',color:'#7cffcb',icon:17,kind:'hide',played:31,joke:
   pic:['g-cake.jpg','A strawberry cake sitting on a purple path, which is really a hiding player'],
   join:'/hns join',who:'2 or more',time:'30 minutes',
   how:['One hides, everybody else hunts. Then you swap.',
-    'Seekers ask questions. The answers are always true. Where nobody can be goes dark, too high or too low as well. Hiding? Sneak to toot your whoopee cushion, if you dare.',
+    'Seekers ask questions, and the answers are always true. Every question shows its price first: seconds for the hider, or a challenge you do before the answer. Where nobody can be goes dark, too high or too low as well. Hiding? Sneak to toot your whoopee cushion, if you dare.',
     'Found them? Click them! Longest time hidden wins. Come late? You seek right away and hide after the others.'],
   solo:'Too few friends? Press Bots in the lobby. Or stroll around the maps and look for good spots. In BUMS Town, say hi to Bob, Barb and the cats.'},
 guesswho:{name:'Guess Who',color:'#8de1ff',icon:22,kind:'table',played:4,joke:'Is it a sheep? Good start.',
@@ -108,7 +108,7 @@ cheeseroll:{name:'Great Cheese Roll',color:'#ffc83d',icon:35,kind:'race',played:
   join:'/cheeseroll join',who:'1 or more',time:'5 minutes',
   how:['A giant cheese rolls down a very steep hill. Run after it!',
     'The faster you go, the wobblier your legs. Tap sneak to steady them.',
-    'First one down gets the cheese. Hit a friend and THEIR legs wobble.'],
+    'First one down gets the cheese. Or roll down in a hamster ball: pick it in your hotbar.'],
   solo:'It’s you against the cheese. Or press Bots, and they tumble down with you.'},
 boogie:{name:'Boogie Bums',color:'#ff7ad9',icon:38,kind:'sport',played:6,joke:'Left! Right! Other left!',
   join:'/boogie join',who:'1 or more',time:'3 minutes',
@@ -190,7 +190,13 @@ manhunt:{name:'Manhunt',color:'#ff8080',icon:11,kind:'hide',played:38,joke:'Run 
   how:['Dragon fight: all together on one side, straight to the dragon. Fall, and you’re right back. Long chase: one runs and has to beat the dragon, the others hunt. Quick chase: stay free for 15 minutes.',
     'Hunters follow their compass. Knocked out? You come back not far from the chase.',
     'Nobody wants to run? The dice pick. More choices in the settings: armor, wings, beds, flying hunters.'],
-  solo:'Short of friends? Bots hunt along, or one runs for the dragon and you stop it in time. Or try a solo speedrun: the bar at the top points back to your portal, and after a while you hear which way the fortress is. Beat the dragon alone and a giant you dances right there.'},
+  solo:'Short of friends? Bots hunt along, or one runs for the dragon and you stop it in time. Just you and the clock? That’s <a href="#game-speedrun">Speedrun</a>.'},
+speedrun:{name:'Speedrun',color:'#3de8d0',icon:57,kind:'race',played:null,joke:'The dragon has no idea how fast you are.',
+  join:'/speedrun',who:'1 or more',time:'',
+  how:['Pick this week’s race, where everybody gets the very same land, or random land that nobody knows. A village is a short walk away.',
+    'The clock starts with your first step. Nether, blaze rod, the End, dragon: every stop gets its own time, next to your best run.',
+    'Beat the dragon as fast as you can! Fall, and you’re back at the start with empty pockets while the clock runs on. Click a bed on the way, and you come back there.'],
+  solo:'Made for one, and friends can watch. Need a break? Press pause, and your run waits for you. The bar at the top points back to your portal. Practice the dragon first if you like. Beat it in a run, and a giant you dances right there.'},
 spleef:{name:'Spleef Chaos',color:'#cff4ff',icon:3,kind:'last',played:37,joke:'Who needs a floor?',
   pic:['g-spleef.jpg','Two players running across a big floor of snow with shovels, past the holes they dug'],
   join:'/spleef join',who:'2 or more',time:'4 minutes',
